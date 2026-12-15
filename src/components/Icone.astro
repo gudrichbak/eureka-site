@@ -1,6 +1,6 @@
 ---
 interface Props {
-  nom: 'message' | 'email' | 'telephone' | 'globe';
+  nom: 'message' | 'email';
   taille?: number;
 }
 const { nom, taille = 18 } = Astro.props;
@@ -19,6 +19,4 @@ const { nom, taille = 18 } = Astro.props;
 >
   {nom === 'message' && <path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z" />}
   {nom === 'email' && <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>}
-  {nom === 'telephone' && <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />}
-  {nom === 'globe' && <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" /></>}
 </svg>

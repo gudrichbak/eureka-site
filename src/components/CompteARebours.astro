@@ -1,0 +1,108 @@
+---
+import { OUVERTURE } from '../config';
+import { TEXTES, type Langue } from '../i18n/textes';
+
+const { langue } = Astro.props as { langue: Langue };
+const t = TEXTES[langue];
+const date = new Date(OUVERTURE).toLocaleDateString(langue === 'fr' ? 'fr-FR' : 'en-GB', {
+  dateStyle: 'long',
+  timeZone: 'Africa/Brazzaville',
+});
+---
+
+<div class="compte" data-ouverture={OUVERTURE}>
+  {/* Les lecteurs d'écran lisent la date, pas les secondes qui défilent */}
+  <p class="lecteur">{t.ouverture} {date}</p>
+  <div class="cases" aria-hidden="true">
+    {
+      t.unites.map((u) => (
+        <div class="case">
+          <span class="nombre">--</span>
+          <span class="etiquette">{u}</span>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const compte = document.querySelector<HTMLElement>('.compte')!;
+  const nombres = compte.querySelectorAll('.nombre');
+  const ouverture = new Date(compte.dataset.ouverture!).getTime();
+
+  function afficher() {
+    const s = Math.floor((ouverture - Date.now()) / 1000);
+    if (s <= 0) {
+      compte.hidden = true;
+      clearInterval(horloge);
+      return;
+    }
+    const valeurs = [s / 86400, (s % 86400) / 3600, (s % 3600) / 60, s % 60];
+    valeurs.forEach((v, i) => (nombres[i].textContent = String(Math.floor(v)).padStart(2, '0')));
+  }
+
+  const horloge = setInterval(afficher, 1000);
+  afficher();
+</script>
+
+<style>
+  .compte {
+    margin-top: 10px;
+  }
+  .lecteur {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .cases {
+    display: flex;
+    justify-content: center;
+  }
+  .case {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 77px;
+  }
+  .case + .case {
+    border-left: 1px solid rgb(20 19 23 / 0.18);
+  }
+  .nombre {
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .etiquette {
+    color: var(--etiquette);
+    font-size: 10px;
+    line-height: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 359px) {
+    .case {
+      width: 68px;
+    }
+  }
+  @media (min-width: 768px) {
+    .compte {
+      margin-top: 18px;
+    }
+    .case {
+      width: 141px;
+    }
+    .nombre {
+      font-size: 60px;
+    }
+    .etiquette {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+    }
+  }
+</style>

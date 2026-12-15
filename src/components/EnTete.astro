@@ -1,10 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import Icone from './Icone.astro';
-import { THEME } from '../config';
 import { TEXTES, type Langue } from '../i18n/textes';
-import logoNoir from '../assets/logos/eureka-noir.png';
-import logoBlanc from '../assets/logos/eureka-blanc.png';
+import logo from '../assets/logos/eureka-noir.png';
 
 const { langue } = Astro.props as { langue: Langue };
 const t = TEXTES[langue];
@@ -12,15 +9,13 @@ const choix = [
   { code: 'fr', sigle: 'FR', nom: 'Français', lien: '/' },
   { code: 'en', sigle: 'EN', nom: 'English', lien: '/en/' },
 ] as const;
-const autre = choix.find((c) => c.code !== langue)!;
 ---
 
 <header>
   <a href={langue === 'fr' ? '/' : '/en/'} aria-label={t.accueil}>
-    <Image class="logo" src={THEME === 'clair' ? logoNoir : logoBlanc} alt="Eureka" width={432} loading="eager" />
+    <Image class="logo" src={logo} alt="Eureka" width={477} loading="eager" />
   </a>
-
-  <nav class="large" aria-label={t.langue}>
+  <nav aria-label={t.langue}>
     {
       choix.map((c) => (
         <a href={c.lien} lang={c.code} hreflang={c.code} aria-label={c.nom} aria-current={c.code === langue ? 'page' : undefined}>
@@ -29,10 +24,6 @@ const autre = choix.find((c) => c.code !== langue)!;
       ))
     }
   </nav>
-
-  <a class="compact" href={autre.lien} lang={autre.code} hreflang={autre.code} aria-label={autre.nom}>
-    <Icone nom="globe" taille={16} />{autre.sigle}
-  </a>
 </header>
 
 <style>
@@ -40,54 +31,37 @@ const autre = choix.find((c) => c.code !== langue)!;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 72px;
+    height: 76px;
   }
   .logo {
     width: auto;
     height: 34px;
   }
-  .large {
-    display: none;
+  nav {
+    display: flex;
     padding: 3px;
-    border: 1px solid var(--filet);
+    border: 1px solid rgb(20 19 23 / 0.3);
     border-radius: 999px;
     font-size: 13px;
     font-weight: 600;
   }
-  .large a {
+  nav a {
     display: grid;
     place-items: center;
     width: 40px;
     height: 30px;
     border-radius: 999px;
   }
-  .large a[aria-current] {
+  nav a[aria-current] {
     background: var(--bouton-fond);
     color: var(--bouton-texte);
   }
-  .compact {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 44px;
-    padding: 0 12px;
-    border: 1.5px solid var(--filet);
-    border-radius: var(--rayon-s);
-    font-size: 13px;
-    font-weight: 600;
-  }
   @media (min-width: 768px) {
     header {
-      height: 88px;
+      height: 104px;
     }
     .logo {
-      height: 40px;
-    }
-    .large {
-      display: flex;
-    }
-    .compact {
-      display: none;
+      height: 44px;
     }
   }
 </style>

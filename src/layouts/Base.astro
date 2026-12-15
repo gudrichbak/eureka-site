@@ -1,10 +1,9 @@
 ---
-// Enveloppe commune à toutes les pages : balises <head>, police, thème.
+// Enveloppe commune à toutes les pages : balises <head>, police.
 import '@fontsource/poppins/latin-400.css';
-import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-300.css';
 import '@fontsource/poppins/latin-600.css';
 import '../styles/global.css';
-import { THEME } from '../config';
 import type { Langue } from '../i18n/textes';
 
 interface Props {
@@ -20,13 +19,13 @@ const partage = url('/partage.png');
 ---
 
 <!doctype html>
-<html lang={langue} data-theme={THEME}>
+<html lang={langue}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content={THEME === 'clair' ? '#ffffff' : '#141317'} />
+    <meta name="theme-color" content="#f0eff2" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {

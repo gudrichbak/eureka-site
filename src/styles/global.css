@@ -20,24 +20,17 @@
   --police: Poppins, 'Helvetica Neue', Arial, sans-serif;
 }
 
-[data-theme='clair'] {
+:root {
   color-scheme: light;
-  --fond: #ffffff;
+  --fond: #f0eff2;
   --texte: var(--ink);
-  --texte-doux: #5d5a63;
-  --filet: #e3e3e8;
+  --texte-doux: #3d3a42;
+  --etiquette: #5d5a63;
+  --filet: rgb(20 19 23 / 0.22);
   --bouton-fond: var(--ink);
   --bouton-texte: #ffffff;
-}
-
-[data-theme='sombre'] {
-  color-scheme: dark;
-  --fond: var(--ink);
-  --texte: #ffffff;
-  --texte-doux: #d6d3db;
-  --filet: #34323a;
-  --bouton-fond: #ffffff;
-  --bouton-texte: #000000;
+  /* Voile blanc posé sur la photo : plus il est fort, plus le texte est lisible */
+  --voile: rgb(255 255 255 / 0.58);
 }
 
 /* 2. Base */
@@ -83,7 +76,8 @@ a {
   justify-content: center;
   gap: var(--espace-2);
   min-height: 48px;
-  padding: 0 var(--espace-4);
+  padding: 0 26px;
+  background: rgb(255 255 255 / 0.5);
   border: 1.5px solid var(--texte);
   border-radius: var(--rayon-s);
   font-size: 15px;

@@ -18,10 +18,11 @@ Le site se recharge tout seul à chaque fichier enregistré. `Ctrl + C` pour arr
 
 | Je veux changer | Fichier |
 | --- | --- |
-| Un numéro, l'e-mail, un réseau social, le thème clair ou sombre | `src/config.ts` |
+| Un numéro, l'e-mail, un réseau social, la date d'ouverture | `src/config.ts` |
 | Un texte, en français ou en anglais | `src/i18n/textes.ts` |
 | Une couleur, un espacement | `src/styles/global.css` |
-| Les bandes des pôles | `src/components/Poles.astro` |
+| La photo de fond | `src/assets/fond/fond.jpg` |
+| Le compte à rebours | `src/components/CompteARebours.astro` |
 | La mise en page | `src/components/Bientot.astro` |
 
 ## Commandes
@@ -48,6 +49,8 @@ Le site se recharge tout seul à chaque fichier enregistré. `Ctrl + C` pour arr
 
 ## Avant d'annoncer l'adresse
 
+- [ ] Photo de fond déposée
+- [ ] Date d'ouverture confirmée
 - [ ] Numéro WhatsApp confirmé
 - [ ] contact@eureka-cg.com créé et testé (il n'existe pas tant que le domaine n'est pas réservé)
 - [ ] Liens des réseaux ajoutés dans `src/config.ts`
