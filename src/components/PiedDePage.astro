@@ -1,9 +1,9 @@
 ---
+import IconeReseau from './IconeReseau.astro';
 import { CONTACT, RESEAUX } from '../config';
-const reseaux = RESEAUX.filter((r) => r.url);
 ---
 
-<footer class:list={{ sansReseaux: reseaux.length === 0 }}>
+<footer>
   <ul class="telephones">
     {
       CONTACT.telephones.map((n) => (
@@ -13,19 +13,23 @@ const reseaux = RESEAUX.filter((r) => r.url);
       ))
     }
   </ul>
-  {
-    reseaux.length > 0 && (
-      <ul class="reseaux">
-        {reseaux.map((r) => (
-          <li>
+  <ul class="reseaux">
+    {
+      RESEAUX.map((r) => (
+        <li>
+          {r.url ? (
             <a href={r.url} aria-label={r.nom} rel="me noopener">
-              {r.sigle}
+              <IconeReseau nom={r.nom} />
             </a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+          ) : (
+            <span role="img" aria-label={r.nom}>
+              <IconeReseau nom={r.nom} />
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
   <a class="email" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
 </footer>
 
@@ -54,15 +58,18 @@ const reseaux = RESEAUX.filter((r) => r.url);
     gap: 8px;
     margin-bottom: 10px;
   }
-  .reseaux a {
+  .reseaux a,
+  .reseaux span {
     display: grid;
     place-items: center;
     width: 36px;
     height: 36px;
     border: 1px solid var(--filet);
     border-radius: 50%;
-    font-size: 11px;
-    font-weight: 600;
+  }
+  .reseaux a:hover {
+    background: var(--bouton-fond);
+    color: var(--bouton-texte);
   }
   @media (min-width: 768px) {
     footer {
@@ -70,9 +77,6 @@ const reseaux = RESEAUX.filter((r) => r.url);
       grid-template-columns: 1fr auto 1fr;
       min-height: 88px;
       padding: 0;
-    }
-    footer.sansReseaux {
-      grid-template-columns: 1fr 1fr;
     }
     .telephones {
       display: flex;

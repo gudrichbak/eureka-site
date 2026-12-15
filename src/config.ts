@@ -1,7 +1,7 @@
 // Réglages du site : c'est ici qu'on change un numéro, un lien ou la date d'ouverture.
 
 /** Fin du compte à rebours, à l'heure de Brazzaville (+01:00). Après cette date, il disparaît. */
-export const OUVERTURE = '2027-02-01T09:00:00+01:00';
+export const OUVERTURE = '2027-01-01T09:00:00+01:00';
 
 export const CONTACT = {
   email: 'contact@eureka-cg.com',
@@ -13,11 +13,13 @@ export const CONTACT = {
   ],
 };
 
-/** Un réseau dont l'adresse est vide n'apparaît pas sur le site. */
-export const RESEAUX = [
-  { nom: 'Instagram', sigle: 'IG', url: '' },
-  { nom: 'Facebook', sigle: 'FB', url: '' },
-  { nom: 'YouTube', sigle: 'YT', url: '' },
-  { nom: 'TikTok', sigle: 'TT', url: '' },
-  { nom: 'LinkedIn', sigle: 'IN', url: '' },
+export type NomReseau = 'Instagram' | 'Facebook' | 'YouTube' | 'TikTok' | 'LinkedIn';
+
+/** Coller l'adresse complète entre les guillemets de `url`. Tant qu'elle est vide, l'icône s'affiche mais n'est pas cliquable. */
+export const RESEAUX: { nom: NomReseau; url: string }[] = [
+  { nom: 'Instagram', url: '' },
+  { nom: 'Facebook', url: '' },
+  { nom: 'YouTube', url: '' },
+  { nom: 'TikTok', url: '' },
+  { nom: 'LinkedIn', url: '' },
 ];

@@ -1,0 +1,19 @@
+---
+// Logos des réseaux, fournis par Font Awesome Free (licence CC BY 4.0).
+import { faFacebookF, faInstagram, faLinkedinIn, faTiktok, faYoutube } from '@fortawesome/free-brands-svg-icons';
+import type { NomReseau } from '../config';
+
+const icones = {
+  Instagram: faInstagram,
+  Facebook: faFacebookF,
+  YouTube: faYoutube,
+  TikTok: faTiktok,
+  LinkedIn: faLinkedinIn,
+};
+const { nom } = Astro.props as { nom: NomReseau };
+const [largeur, hauteur, , , trace] = icones[nom].icon;
+---
+
+<svg viewBox={`0 0 ${largeur} ${hauteur}`} height="16" fill="currentColor" aria-hidden="true">
+  <path d={String(trace)} />
+</svg>
