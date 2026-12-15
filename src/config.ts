@@ -1,7 +1,7 @@
-// Réglages du site : c'est ici qu'on change un numéro, un lien ou le thème.
+// Réglages du site : c'est ici qu'on change un numéro, un lien ou la date d'ouverture.
 
-/** 'clair' ou 'sombre' : les deux versions de la maquette. */
-export const THEME: 'clair' | 'sombre' = 'clair';
+/** Fin du compte à rebours, à l'heure de Brazzaville (+01:00). Après cette date, il disparaît. */
+export const OUVERTURE = '2027-02-01T09:00:00+01:00';
 
 export const CONTACT = {
   email: 'contact@eureka-cg.com',
