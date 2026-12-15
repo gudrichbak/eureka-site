@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { TEXTES } from '../i18n/textes';
+const { fr, en } = TEXTES;
+---
+
+<Base langue="fr" titre={`Eureka - ${fr.introuvable}`} description={fr.introuvable} indexer={false}>
+  <main>
+    <h1>{fr.introuvable}</h1>
+    <p lang="en">{en.introuvable}</p>
+    <a class="bouton plein" href="/">{fr.retour}</a>
+  </main>
+</Base>
+
+<style>
+  main {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--espace-3);
+    min-height: 100dvh;
+    padding: var(--marge);
+    text-align: center;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 600;
+  }
+  p {
+    color: var(--texte-doux);
+  }
+</style>

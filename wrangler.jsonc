@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Nom du projet chez Cloudflare : donne l'adresse provisoire eureka-site.<compte>.workers.dev
+  "name": "eureka-site",
+  "compatibility_date": "2026-12-01",
+  // Site statique : Cloudflare sert le dossier dist/ fabriqué par Astro
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

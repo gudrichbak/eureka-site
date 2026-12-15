@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eureka-cg.com/sitemap-index.xml

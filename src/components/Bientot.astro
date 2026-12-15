@@ -1,0 +1,107 @@
+---
+// La page « Bientôt disponible », commune au français et à l'anglais.
+import Base from '../layouts/Base.astro';
+import EnTete from './EnTete.astro';
+import Icone from './Icone.astro';
+import PiedDePage from './PiedDePage.astro';
+import Poles from './Poles.astro';
+import { CONTACT } from '../config';
+import { TEXTES, type Langue } from '../i18n/textes';
+
+const { langue } = Astro.props as { langue: Langue };
+const t = TEXTES[langue];
+---
+
+<Base langue={langue} titre={t.titrePage} description={t.description}>
+  <div class="page">
+    <EnTete langue={langue} />
+    <main>
+      <div class="message">
+        <h1>{t.titre[0]}<br />{t.titre[1]}</h1>
+        <p>{t.intro}</p>
+        <div class="actions">
+          <a class="bouton plein" href={`https://wa.me/${CONTACT.whatsapp}`}><Icone nom="message" />{t.whatsapp}</a>
+          <a class="bouton" href={`mailto:${CONTACT.email}`}><Icone nom="email" />{t.email}</a>
+        </div>
+      </div>
+      <Poles langue={langue} />
+    </main>
+    <PiedDePage />
+  </div>
+</Base>
+
+<style>
+  /* Mobile d'abord : une colonne */
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--marge);
+  }
+  main {
+    flex: 1;
+    display: grid;
+    gap: var(--espace-5);
+    align-content: center;
+    padding: 40px 0 var(--espace-5);
+  }
+  .message {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+  }
+  h1 {
+    font-size: 48px;
+    line-height: 52px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  p {
+    max-width: 500px;
+    color: var(--texte-doux);
+  }
+  .actions {
+    display: grid;
+    gap: 12px;
+    margin-top: var(--espace-1);
+  }
+
+  /* Tablette */
+  @media (min-width: 768px) {
+    .page {
+      padding: 0 var(--espace-6);
+    }
+    main {
+      padding: var(--espace-4) 0;
+    }
+    .message {
+      gap: 20px;
+    }
+    h1 {
+      font-size: 80px;
+      line-height: 84px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: var(--espace-2);
+    }
+  }
+
+  /* Ordinateur : deux colonnes */
+  @media (min-width: 1024px) {
+    main {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 552px);
+      gap: 52px;
+    }
+    .message {
+      padding-top: 38px;
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+/* 1. Variables du design system Eureka
+   On n'écrit jamais une couleur en dur dans un composant : on utilise ces noms. */
+:root {
+  --films: #70283a;
+  --photos: #b58d4a;
+  --design: #665078;
+  --skypixel: #168b9b;
+  --store: #3d684b;
+
+  --ink: #141317;
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 16px;
+  --espace-4: 24px;
+  --espace-5: 32px;
+  --espace-6: 48px;
+  --rayon-s: 8px;
+  --rayon-m: 16px;
+  --marge: 20px;
+  --police: Poppins, 'Helvetica Neue', Arial, sans-serif;
+}
+
+[data-theme='clair'] {
+  color-scheme: light;
+  --fond: #ffffff;
+  --texte: var(--ink);
+  --texte-doux: #5d5a63;
+  --filet: #e3e3e8;
+  --bouton-fond: var(--ink);
+  --bouton-texte: #ffffff;
+}
+
+[data-theme='sombre'] {
+  color-scheme: dark;
+  --fond: var(--ink);
+  --texte: #ffffff;
+  --texte-doux: #d6d3db;
+  --filet: #34323a;
+  --bouton-fond: #ffffff;
+  --bouton-texte: #000000;
+}
+
+/* 2. Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+img {
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--skypixel);
+  outline-offset: 3px;
+}
+
+/* 3. Boutons */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-2);
+  min-height: 48px;
+  padding: 0 var(--espace-4);
+  border: 1.5px solid var(--texte);
+  border-radius: var(--rayon-s);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.bouton:hover {
+  opacity: 0.82;
+}
+.bouton.plein {
+  background: var(--bouton-fond);
+  border-color: var(--bouton-fond);
+  color: var(--bouton-texte);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
