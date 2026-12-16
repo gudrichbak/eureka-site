@@ -1,16 +1,17 @@
 // Tous les textes visibles, en français et en anglais.
-//   est une espace insécable : elle évite un « : » seul en début de ligne.
+//   est une espace insécable : elle évite un « : » seul en début de ligne.
 
 export type Langue = 'fr' | 'en';
 
 const fr = {
+  // Page d'attente (V0)
   titrePage: 'Eureka - Bientôt disponible',
   description:
     'Films, photos, design, drone et matériel : Eureka donne vie à vos histoires, à vos événements, à vos marques. Notre nouveau site arrive bientôt.',
   accueil: 'Eureka, accueil',
   titre: ['Bientôt', 'disponible'],
   intro:
-    'Notre nouveau site arrive. Films, photos, design, prises de vue par drone et matériel : nous donnons vie à vos histoires, à vos événements, à vos marques.',
+    'Notre nouveau site arrive. Films, photos, design, prises de vue par drone et matériel : nous donnons vie à vos histoires, à vos événements, à vos marques.',
   whatsapp: 'Écrire sur WhatsApp',
   email: 'Nous écrire',
   ouverture: 'Ouverture le',
@@ -18,6 +19,131 @@ const fr = {
   langue: 'Langue',
   introuvable: 'Page introuvable',
   retour: "Retour à l'accueil",
+
+  // Site V1 : en-tête, menu et pied de page
+  allerAuContenu: 'Aller au contenu',
+  menuPrincipal: 'Menu principal',
+  planDuSite: 'Plan du site',
+  menu: 'Menu',
+  devis: 'Demander un devis',
+  changerLangue: 'Langue : français. Passer en anglais',
+  slogan: 'More than creation',
+  pied: { poles: 'Pôles', eureka: 'Eureka', contact: 'Contact', suivre: 'Suivez-nous' },
+  copyright: '© Eureka · Brazzaville, Congo',
+  enPreparation: 'Contenu de la page en préparation',
+
+  // Étiquettes des zones provisoires, en attendant les photos et vidéos
+  visuels: {
+    accueil: 'Showreel · vidéo plein écran',
+    films: 'Showreel Films · vidéo plein écran',
+    photos: 'Photo plein écran · portrait studio',
+    design: 'Visuels design en mosaïque',
+    skypixel: 'Vidéo drone plein écran · vue aérienne',
+    store: 'Matériel · caméras, objectifs, drones',
+    contact: 'Équipe Eureka au studio',
+    apropos: 'Équipe Eureka au studio',
+    mentions: 'Visuel',
+  },
+
+  // Noms des pages, dans les menus
+  nav: {
+    accueil: 'Accueil',
+    films: 'Films',
+    photos: 'Photos',
+    design: 'Design',
+    skypixel: 'Skypixel',
+    store: 'Store',
+    apropos: 'À propos',
+    contact: 'Contact',
+    mentions: 'Mentions légales',
+  },
+
+  // Haut de chaque page : petit texte au-dessus, titre, sous-titre, boutons,
+  // puis titre et description pour Google
+  pages: {
+    accueil: {
+      surtitre: '',
+      titre: 'More than creation',
+      sousTitre: 'Nous donnons vie à vos histoires, à vos événements, à vos marques',
+      bouton1: 'Voir le showreel',
+      bouton2: 'Demander un devis',
+      titrePage: 'Eureka - Films, photos, design, drone et matériel à Brazzaville',
+      description:
+        'Eureka, société de production audiovisuelle à Brazzaville : films, photos, design, prises de vue par drone et matériel.',
+    },
+    films: {
+      surtitre: '',
+      titre: 'Des films qui racontent votre histoire',
+      sousTitre: 'Publicités, films institutionnels, courts-métrages et reels.',
+      bouton1: 'Voir les réalisations',
+      bouton2: 'Demander un devis',
+      titrePage: 'Eureka Films - Films, reels et publicités',
+      description: 'Films, courts-métrages, reels et publicités réalisés par Eureka Films, à Brazzaville.',
+    },
+    photos: {
+      surtitre: '',
+      titre: 'Des images qui vous ressemblent',
+      sousTitre: 'Studio, extérieur, événements, produits et portraits.',
+      bouton1: 'Voir la galerie',
+      bouton2: 'Réserver une séance',
+      titrePage: 'Eureka Photos - Studio et extérieur',
+      description: 'Séances photo en studio et en extérieur, événements et portraits par Eureka Photos, à Brazzaville.',
+    },
+    design: {
+      surtitre: '',
+      titre: 'Des visuels qui font passer votre message',
+      sousTitre: 'Identités visuelles, flyers, livres, apps et réseaux sociaux.',
+      bouton1: 'Voir les projets',
+      bouton2: 'Demander un devis',
+      titrePage: 'Eureka Design - Identités, flyers, apps et livres',
+      description: 'Identités visuelles, flyers, affiches, applications et livres par Eureka Design, à Brazzaville.',
+    },
+    skypixel: {
+      surtitre: '',
+      titre: 'Votre projet vu du ciel',
+      sousTitre: 'Photos et vidéos aériennes par drone.',
+      bouton1: 'Voir les vols',
+      bouton2: 'Réserver un vol',
+      titrePage: 'Eureka Skypixel - Prises de vue par drone',
+      description: 'Photos et vidéos aériennes par drone, suivi de chantier et événements, par Eureka Skypixel.',
+    },
+    store: {
+      surtitre: 'Coming soon',
+      titre: 'Bientôt disponible',
+      sousTitre: 'La boutique Eureka de matériel audiovisuel et photo ouvre bientôt.',
+      bouton1: "Être prévenu de l'ouverture",
+      bouton2: 'Nous contacter',
+      titrePage: 'Eureka Store - Matériel audiovisuel et photo',
+      description: "Matériel audiovisuel et photo : la boutique d'Eureka ouvre bientôt.",
+    },
+    contact: {
+      surtitre: 'Contact',
+      titre: 'Contactez-nous',
+      sousTitre: 'Un projet, un événement, une question ? Nous répondons sous 24 h.',
+      bouton1: 'Écrire sur WhatsApp',
+      bouton2: 'Envoyer un message',
+      titrePage: 'Contact - Eureka',
+      description: 'Contactez Eureka par WhatsApp, téléphone ou e-mail, ou demandez un devis en ligne.',
+    },
+    apropos: {
+      surtitre: 'Eureka',
+      titre: 'À propos',
+      sousTitre: 'Une équipe, cinq pôles, une même envie : donner vie à vos projets.',
+      bouton1: '',
+      bouton2: '',
+      titrePage: 'À propos - Eureka',
+      description: "Qui est Eureka : une société de production audiovisuelle à Brazzaville, ses cinq pôles et sa façon de travailler.",
+    },
+    mentions: {
+      surtitre: '',
+      titre: 'Mentions légales',
+      sousTitre: '',
+      bouton1: '',
+      bouton2: '',
+      titrePage: 'Mentions légales - Eureka',
+      description: 'Mentions légales du site eureka-cg.com.',
+    },
+  },
 };
 
 const en: typeof fr = {
@@ -35,6 +161,126 @@ const en: typeof fr = {
   langue: 'Language',
   introuvable: 'Page not found',
   retour: 'Back to home',
+
+  allerAuContenu: 'Skip to content',
+  menuPrincipal: 'Main menu',
+  planDuSite: 'Site map',
+  menu: 'Menu',
+  devis: 'Request a quote',
+  changerLangue: 'Language: English. Switch to French',
+  slogan: 'More than creation',
+  pied: { poles: 'Divisions', eureka: 'Eureka', contact: 'Contact', suivre: 'Follow us' },
+  copyright: '© Eureka · Brazzaville, Congo',
+  enPreparation: 'Page content in progress',
+
+  visuels: {
+    accueil: 'Showreel · full-screen video',
+    films: 'Films showreel · full-screen video',
+    photos: 'Full-screen photo · studio portrait',
+    design: 'Design visuals mosaic',
+    skypixel: 'Full-screen drone video · aerial view',
+    store: 'Gear · cameras, lenses, drones',
+    contact: 'Eureka team at the studio',
+    apropos: 'Eureka team at the studio',
+    mentions: 'Visual',
+  },
+
+  nav: {
+    accueil: 'Home',
+    films: 'Films',
+    photos: 'Photos',
+    design: 'Design',
+    skypixel: 'Skypixel',
+    store: 'Store',
+    apropos: 'About',
+    contact: 'Contact',
+    mentions: 'Legal notice',
+  },
+
+  pages: {
+    accueil: {
+      surtitre: '',
+      titre: 'More than creation',
+      sousTitre: 'We bring your stories, your events and your brands to life',
+      bouton1: 'Watch the showreel',
+      bouton2: 'Request a quote',
+      titrePage: 'Eureka - Films, photos, design, drone and gear in Brazzaville',
+      description:
+        'Eureka, an audiovisual production company in Brazzaville: films, photos, design, drone footage and gear.',
+    },
+    films: {
+      surtitre: '',
+      titre: 'Films that tell your story',
+      sousTitre: 'Commercials, corporate films, short films and reels.',
+      bouton1: 'See our work',
+      bouton2: 'Request a quote',
+      titrePage: 'Eureka Films - Films, reels and commercials',
+      description: 'Films, short films, reels and commercials made by Eureka Films in Brazzaville.',
+    },
+    photos: {
+      surtitre: '',
+      titre: 'Pictures that look like you',
+      sousTitre: 'Studio, on location, events, products and portraits.',
+      bouton1: 'See the gallery',
+      bouton2: 'Book a session',
+      titrePage: 'Eureka Photos - Studio and on location',
+      description: 'Studio and on-location photo shoots, events and portraits by Eureka Photos in Brazzaville.',
+    },
+    design: {
+      surtitre: '',
+      titre: 'Visuals that get your message across',
+      sousTitre: 'Brand identities, flyers, books, apps and social media.',
+      bouton1: 'See the projects',
+      bouton2: 'Request a quote',
+      titrePage: 'Eureka Design - Brand identities, flyers, apps and books',
+      description: 'Brand identities, flyers, posters, apps and books by Eureka Design in Brazzaville.',
+    },
+    skypixel: {
+      surtitre: '',
+      titre: 'Your project seen from the sky',
+      sousTitre: 'Aerial photos and videos by drone.',
+      bouton1: 'See the flights',
+      bouton2: 'Book a flight',
+      titrePage: 'Eureka Skypixel - Aerial drone footage',
+      description: 'Aerial drone photos and videos, construction monitoring and events by Eureka Skypixel.',
+    },
+    store: {
+      surtitre: 'Coming soon',
+      titre: 'Opening soon',
+      sousTitre: "Eureka's audiovisual and photo gear shop opens soon.",
+      bouton1: 'Notify me when it opens',
+      bouton2: 'Contact us',
+      titrePage: 'Eureka Store - Audiovisual and photo gear',
+      description: "Audiovisual and photo gear: Eureka's shop opens soon.",
+    },
+    contact: {
+      surtitre: 'Contact',
+      titre: 'Contact us',
+      sousTitre: 'A project, an event, a question? We reply within 24 hours.',
+      bouton1: 'Message us on WhatsApp',
+      bouton2: 'Send a message',
+      titrePage: 'Contact - Eureka',
+      description: 'Contact Eureka by WhatsApp, phone or email, or request a quote online.',
+    },
+    apropos: {
+      surtitre: 'Eureka',
+      titre: 'About us',
+      sousTitre: 'One team, five divisions, one goal: bringing your projects to life.',
+      bouton1: '',
+      bouton2: '',
+      titrePage: 'About - Eureka',
+      description: 'Who Eureka is: an audiovisual production company in Brazzaville, its five divisions and the way it works.',
+    },
+    mentions: {
+      surtitre: '',
+      titre: 'Legal notice',
+      sousTitre: '',
+      bouton1: '',
+      bouton2: '',
+      titrePage: 'Legal notice - Eureka',
+      description: 'Legal notice for the eureka-cg.com website.',
+    },
+  },
 };
 
 export const TEXTES = { fr, en };

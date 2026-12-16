@@ -8,6 +8,24 @@
   --store: #3d684b;
 
   --ink: #141317;
+  /* Version du doré Photos assez foncée pour porter du texte blanc */
+  --photos-texte: #86672f;
+  --whatsapp: #25d366;
+  --noir: #000000;
+
+  /* Site V1 : surfaces et textes, repris des maquettes High-fi */
+  --blanc: #ffffff;
+  --gris-clair: #f2f2f4;
+  --ligne: #e3e3e8;
+  --sombre: #1e1d22;
+  --sombre-ligne: #34323a;
+  --gris-sur-sombre: #b9b5bf;
+  --voile-sombre: rgb(0 0 0 / 0.38);
+  --ligne-sur-sombre: rgb(255 255 255 / 0.14);
+  --contour-sur-sombre: rgb(255 255 255 / 0.8);
+  --contour-doux-sur-sombre: rgb(255 255 255 / 0.6);
+  --survol-sur-sombre: rgb(255 255 255 / 0.16);
+
   --espace-1: 4px;
   --espace-2: 8px;
   --espace-3: 16px;

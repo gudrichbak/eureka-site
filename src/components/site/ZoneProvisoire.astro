@@ -1,0 +1,27 @@
+---
+// Emplacement d'une photo ou d'une vidéo qui n'est pas encore arrivée.
+// Le texte dit ce qui ira ici ; il disparaît quand on met le vrai fichier.
+interface Props {
+  texte: string;
+  class?: string;
+}
+const { texte, class: classe } = Astro.props;
+---
+
+<div class:list={['zone', classe]}>{texte}</div>
+
+<style>
+  .zone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--espace-3);
+    background: var(--sombre);
+    color: var(--gris-sur-sombre);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+</style>

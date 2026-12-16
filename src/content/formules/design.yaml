@@ -1,0 +1,20 @@
+# Eureka Design : prix « à partir de », en FCFA.
+# Écrire le prix en chiffres, sans espace ni « FCFA » : 25000
+# Laisser vide pour afficher « Sur devis ».
+pole: design
+formules:
+  - nom_fr: Flyer ou affiche
+    nom_en: Flyer or poster
+    prix:
+    inclus_fr:
+    inclus_en:
+  - nom_fr: Identité visuelle
+    nom_en: Brand identity
+    prix:
+    inclus_fr:
+    inclus_en:
+  - nom_fr: Pack réseaux sociaux
+    nom_en: Social media pack
+    prix:
+    inclus_fr:
+    inclus_en:

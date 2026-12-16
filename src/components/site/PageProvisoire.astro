@@ -1,0 +1,92 @@
+---
+// Page du squelette : vrai haut de page (logo, titre, boutons) et zone « contenu en préparation ».
+// Chaque page sera remplacée par sa vraie version, une branche à la fois.
+import type { ImageMetadata } from 'astro';
+import Site from '../../layouts/Site.astro';
+import Ouverture, { type Bouton } from './Ouverture.astro';
+import ZoneProvisoire from './ZoneProvisoire.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { PAGES } from '../../i18n/pages';
+import { CONTACT } from '../../config';
+import logoFilms from '../../assets/logos/films-blanc.png';
+import logoPhotos from '../../assets/logos/photos-blanc.png';
+import logoDesign from '../../assets/logos/design-blanc.png';
+import logoSkypixel from '../../assets/logos/skypixel-blanc.png';
+import logoStore from '../../assets/logos/store-blanc.png';
+
+type PageProvisoire = 'accueil' | 'films' | 'photos' | 'design' | 'skypixel' | 'store' | 'contact';
+
+interface Props {
+  langue: Langue;
+  page: PageProvisoire;
+}
+const { langue, page } = Astro.props;
+const t = TEXTES[langue];
+const textes = t.pages[page];
+const devis = PAGES.contact[langue] + '#message';
+
+// Les 5 pôles : logo blanc et couleur du design system
+const poles: Record<string, { logo: ImageMetadata; alt: string; couleur: string }> = {
+  films: { logo: logoFilms, alt: 'Eureka Films', couleur: 'var(--films)' },
+  photos: { logo: logoPhotos, alt: 'Eureka Photos', couleur: 'var(--photos)' },
+  design: { logo: logoDesign, alt: 'Eureka Design', couleur: 'var(--design)' },
+  skypixel: { logo: logoSkypixel, alt: 'Eureka Skypixel', couleur: 'var(--skypixel)' },
+  store: { logo: logoStore, alt: 'Eureka Store', couleur: 'var(--store)' },
+};
+const pole = poles[page];
+
+// Les deux boutons du haut de page, avec leur destination
+const boutonsSpeciaux: Partial<Record<PageProvisoire, Bouton[]>> = {
+  accueil: [
+    // Mènera à la vidéo du showreel quand elle sera en ligne
+    { texte: textes.bouton1, lien: '#contenu-page', genre: 'plein', icone: 'lecture' },
+    { texte: textes.bouton2, lien: devis, genre: 'verre' },
+  ],
+  store: [
+    { texte: textes.bouton1, lien: '#contenu-page', genre: 'plein' },
+    { texte: textes.bouton2, lien: PAGES.contact[langue], genre: 'verre' },
+  ],
+  contact: [
+    { texte: textes.bouton1, lien: `https://wa.me/${CONTACT.whatsapp}`, genre: 'whatsapp', icone: 'message' },
+    { texte: textes.bouton2, lien: '#contenu-page', genre: 'verre' },
+  ],
+};
+// Films, Photos, Design, Skypixel : voir les réalisations, demander un devis
+const boutons: Bouton[] = boutonsSpeciaux[page] ?? [
+  { texte: textes.bouton1, lien: '#contenu-page', genre: 'plein' },
+  { texte: textes.bouton2, lien: devis, genre: 'verre' },
+];
+---
+
+<Site langue={langue} page={page}>
+  <Ouverture
+    titre={textes.titre}
+    sousTitre={textes.sousTitre}
+    surtitre={textes.surtitre || undefined}
+    logo={pole?.logo}
+    logoAlt={pole?.alt}
+    couleur={pole?.couleur}
+    boutons={boutons}
+    visuel={t.visuels[page]}
+    grand={page === 'accueil' || page === 'store' || page === 'contact'}
+    majuscules={page === 'accueil'}
+  />
+  <section class="suite" id="contenu-page">
+    <ZoneProvisoire class="bloc" texte={t.enPreparation} />
+  </section>
+</Site>
+
+<style>
+  .suite {
+    padding: 56px var(--marge);
+  }
+  .suite :global(.bloc) {
+    min-height: 320px;
+    border-radius: var(--rayon-m);
+  }
+  @media (min-width: 1024px) {
+    .suite {
+      padding: 96px 48px;
+    }
+  }
+</style>
