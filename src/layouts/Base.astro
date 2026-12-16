@@ -11,8 +11,10 @@ interface Props {
   titre: string;
   description: string;
   indexer?: boolean;
+  /** Adresse de la même page dans chaque langue, pour Google */
+  versions?: Record<Langue, string>;
 }
-const { langue, titre, description, indexer = true } = Astro.props;
+const { langue, titre, description, indexer = true, versions = { fr: '/', en: '/en/' } } = Astro.props;
 const url = (chemin: string) => new URL(chemin, Astro.site).href;
 const canonique = url(Astro.url.pathname);
 const partage = url('/partage.png');
@@ -32,9 +34,9 @@ const partage = url('/partage.png');
       indexer ? (
         <>
           <link rel="canonical" href={canonique} />
-          <link rel="alternate" hreflang="fr" href={url('/')} />
-          <link rel="alternate" hreflang="en" href={url('/en/')} />
-          <link rel="alternate" hreflang="x-default" href={url('/')} />
+          <link rel="alternate" hreflang="fr" href={url(versions.fr)} />
+          <link rel="alternate" hreflang="en" href={url(versions.en)} />
+          <link rel="alternate" hreflang="x-default" href={url(versions.fr)} />
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content="Eureka" />
           <meta property="og:locale" content={langue === 'fr' ? 'fr_FR' : 'en_US'} />

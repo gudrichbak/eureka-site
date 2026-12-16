@@ -1,0 +1,20 @@
+# Eureka Films : prix « à partir de », en FCFA.
+# Écrire le prix en chiffres, sans espace ni « FCFA » : 150000
+# Laisser vide pour afficher « Sur devis ».
+pole: films
+formules:
+  - nom_fr: Reel / contenu court
+    nom_en: Reel / short content
+    prix:
+    inclus_fr:
+    inclus_en:
+  - nom_fr: Publicité ou film d'entreprise
+    nom_en: Commercial or corporate film
+    prix:
+    inclus_fr:
+    inclus_en:
+  - nom_fr: Événement
+    nom_en: Event
+    prix:
+    inclus_fr:
+    inclus_en:

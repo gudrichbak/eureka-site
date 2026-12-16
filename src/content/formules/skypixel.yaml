@@ -1,0 +1,20 @@
+# Eureka Skypixel : prix « à partir de », en FCFA.
+# Écrire le prix en chiffres, sans espace ni « FCFA » : 100000
+# Laisser vide pour afficher « Sur devis ».
+pole: skypixel
+formules:
+  - nom_fr: Photos aériennes
+    nom_en: Aerial photos
+    prix:
+    inclus_fr:
+    inclus_en:
+  - nom_fr: Vidéo aérienne
+    nom_en: Aerial video
+    prix:
+    inclus_fr:
+    inclus_en:
+  - nom_fr: Suivi de chantier
+    nom_en: Construction monitoring
+    prix:
+    inclus_fr:
+    inclus_en:

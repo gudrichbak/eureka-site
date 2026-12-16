@@ -1,0 +1,53 @@
+---
+// Enveloppe des pages du site V1 : en-tête, contenu, pied de page.
+// Chaque page indique son nom (films, contact...) et sa langue ; le reste suit.
+import '@fontsource/poppins/latin-500.css';
+import Base from './Base.astro';
+import EnTete from '../components/site/EnTete.astro';
+import PiedDePage from '../components/site/PiedDePage.astro';
+import { TEXTES, type Langue } from '../i18n/textes';
+import { PAGES, type NomPage } from '../i18n/pages';
+
+interface Props {
+  langue: Langue;
+  page: NomPage;
+}
+const { langue, page } = Astro.props;
+const t = TEXTES[langue];
+const textes = t.pages[page];
+---
+
+<Base langue={langue} titre={textes.titrePage} description={textes.description} versions={PAGES[page]}>
+  <a class="aller-au-contenu" href="#contenu">{t.allerAuContenu}</a>
+  <EnTete langue={langue} page={page} />
+  <main id="contenu">
+    <slot />
+  </main>
+  <PiedDePage langue={langue} page={page} />
+</Base>
+
+<style>
+  /* Le site V1 est sur fond blanc (la page d'attente garde son fond gris) */
+  :global(body) {
+    background: var(--blanc);
+  }
+  main {
+    position: relative;
+  }
+  /* Lien invisible qui apparaît au clavier : il saute directement au contenu */
+  .aller-au-contenu {
+    position: absolute;
+    top: var(--espace-2);
+    left: var(--espace-2);
+    z-index: 20;
+    padding: var(--espace-2) var(--espace-3);
+    border-radius: var(--rayon-s);
+    background: var(--blanc);
+    color: var(--ink);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .aller-au-contenu:focus {
+    transform: none;
+  }
+</style>

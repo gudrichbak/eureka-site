@@ -1,0 +1,58 @@
+---
+// Page du squelette : haut de page et zone « contenu en préparation ».
+// Chaque page sera remplacée par sa vraie version, une branche à la fois.
+import Site from '../../layouts/Site.astro';
+import Ouverture from './Ouverture.astro';
+import ZoneProvisoire from './ZoneProvisoire.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import type { NomPage } from '../../i18n/pages';
+
+interface Props {
+  langue: Langue;
+  page: NomPage;
+}
+const { langue, page } = Astro.props;
+const t = TEXTES[langue];
+const textes = t.pages[page];
+const basse = page === 'contact' || page === 'mentions';
+---
+
+<Site langue={langue} page={page}>
+  <Ouverture
+    titre={textes.titre}
+    sousTitre={textes.sousTitre || undefined}
+    visuel={t.visuels[page]}
+    basse={basse}
+    majuscules={page === 'accueil'}
+  >
+    {page === 'store' && <span class="badge">{t.bientot}</span>}
+  </Ouverture>
+  <section class="suite">
+    <ZoneProvisoire class="bloc" texte={t.enPreparation} />
+  </section>
+</Site>
+
+<style>
+  .badge {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--blanc);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .suite {
+    padding: 56px var(--marge);
+  }
+  .suite :global(.bloc) {
+    min-height: 320px;
+    border-radius: var(--rayon-m);
+  }
+  @media (min-width: 1024px) {
+    .suite {
+      padding: 96px 48px;
+    }
+  }
+</style>

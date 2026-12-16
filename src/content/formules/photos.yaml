@@ -1,0 +1,20 @@
+# Eureka Photos : prix « à partir de », en FCFA.
+# Écrire le prix en chiffres, sans espace ni « FCFA » : 50000
+# Laisser vide pour afficher « Sur devis ».
+pole: photos
+formules:
+  - nom_fr: Séance studio
+    nom_en: Studio session
+    prix:
+    inclus_fr:
+    inclus_en:
+  - nom_fr: Séance extérieure
+    nom_en: On-location session
+    prix:
+    inclus_fr:
+    inclus_en:
+  - nom_fr: Événement
+    nom_en: Event
+    prix:
+    inclus_fr:
+    inclus_en:

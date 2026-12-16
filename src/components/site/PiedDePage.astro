@@ -1,0 +1,212 @@
+---
+// Pied de page du site V1, sur fond sombre.
+import { Image } from 'astro:assets';
+import IconeReseau from '../IconeReseau.astro';
+import { CONTACT, RESEAUX } from '../../config';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { PAGES, POLES, type NomPage } from '../../i18n/pages';
+import logo from '../../assets/logos/eureka-blanc.png';
+
+interface Props {
+  langue: Langue;
+  page: NomPage;
+}
+const { langue, page } = Astro.props;
+const t = TEXTES[langue];
+---
+
+<footer>
+  <div class="haut">
+    <div class="marque">
+      <Image src={logo} alt="Eureka" width={320} />
+      <span class="surtitre">{t.slogan}</span>
+    </div>
+
+    <div class="colonnes">
+      <nav class="liens" aria-label={t.planDuSite}>
+        <div class="groupe">
+          <span class="surtitre">{t.pied.poles}</span>
+          {POLES.map((p) => <a href={PAGES[p][langue]}>{t.nav[p]}</a>)}
+        </div>
+        <div class="groupe">
+          <span class="surtitre">{t.pied.eureka}</span>
+          <a href={PAGES.contact[langue]}>{t.nav.contact}</a>
+          <a href={PAGES.mentions[langue]}>{t.nav.mentions}</a>
+        </div>
+      </nav>
+      <div class="colonne">
+        <span class="surtitre">{t.pied.contact}</span>
+        {CONTACT.telephones.map((n) => <a href={`tel:${n.lien}`}>{n.affiche}</a>)}
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+      </div>
+      <div class="colonne">
+        <span class="surtitre">{t.pied.suivre}</span>
+        <ul class="reseaux">
+          {
+            RESEAUX.map((r) => (
+              <li>
+                {r.url ? (
+                  <a href={r.url} aria-label={r.nom} rel="me noopener">
+                    <IconeReseau nom={r.nom} />
+                  </a>
+                ) : (
+                  <span role="img" aria-label={r.nom}>
+                    <IconeReseau nom={r.nom} />
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="bas">
+    <span>{t.copyright}</span>
+    <span class="langues">
+      <a href={PAGES[page].fr} lang="fr" hreflang="fr" aria-current={langue === 'fr' ? 'true' : undefined}>FR</a>
+      ·
+      <a href={PAGES[page].en} lang="en" hreflang="en" aria-current={langue === 'en' ? 'true' : undefined}>EN</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    padding: var(--espace-6) var(--marge) var(--espace-5);
+    background: var(--ink);
+    color: var(--blanc);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .haut,
+  .colonnes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+  }
+  .marque {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .marque img {
+    width: 137px;
+    height: auto;
+  }
+  .surtitre {
+    color: var(--gris-sur-sombre);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .groupe,
+  .colonne {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  /* Téléphone : tous les liens en 2 colonnes, sans intertitre, comme la maquette */
+  .liens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .liens .groupe {
+    display: contents;
+  }
+  .liens .surtitre {
+    display: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .reseaux {
+    display: flex;
+    gap: 10px;
+  }
+  .reseaux a,
+  .reseaux span {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--sombre-ligne);
+    border-radius: 50%;
+  }
+  .reseaux a:hover {
+    background: var(--blanc);
+    color: var(--ink);
+  }
+  .bas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--espace-2);
+    padding-top: var(--espace-3);
+    border-top: 1px solid var(--ligne-sur-sombre);
+    color: var(--gris-sur-sombre);
+    font-size: 13px;
+  }
+  .langues a[aria-current] {
+    color: var(--blanc);
+  }
+
+  /* Tablette : les colonnes passent côte à côte */
+  @media (min-width: 768px) {
+    footer {
+      padding: 64px 40px var(--espace-5);
+      gap: var(--espace-6);
+    }
+    .liens {
+      display: flex;
+      gap: 72px;
+    }
+    .liens .groupe {
+      display: flex;
+    }
+    .liens .surtitre {
+      display: block;
+    }
+    .colonnes {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+      gap: var(--espace-5) 72px;
+    }
+    .liens {
+      grid-column: 1 / -1;
+    }
+    .bas {
+      padding-top: var(--espace-4);
+    }
+  }
+
+  /* Ordinateur : logo à gauche, 4 colonnes à droite, comme la maquette */
+  @media (min-width: 1024px) {
+    footer {
+      padding: 64px 48px var(--espace-5);
+      font-size: 14px;
+    }
+    .haut {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .marque img {
+      width: 159px;
+    }
+    .colonnes {
+      display: flex;
+      flex-direction: row;
+      gap: 72px;
+    }
+  }
+</style>
