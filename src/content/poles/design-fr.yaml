@@ -49,4 +49,4 @@ devis:
     - "App / site web"
     - "Réseaux sociaux"
   lieu: false
-  date: false
+  date: true

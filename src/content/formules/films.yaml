@@ -6,7 +6,7 @@ pole: films
 formules:
   - nom_fr: "Reel / contenu court"
     nom_en: "Reel / short content"
-    prix:
+    prix: 150000
     inclus_fr:
       - "1 vidéo verticale jusqu'à 60 s"
       - "Tournage d'une demi-journée"
@@ -17,7 +17,7 @@ formules:
       - "Editing, music and subtitles"
   - nom_fr: "Publicité ou film d'entreprise"
     nom_en: "Commercial or corporate film"
-    prix:
+    prix: 750000
     inclus_fr:
       - "Scénario et storyboard"
       - "Tournage d'une journée"
@@ -28,12 +28,12 @@ formules:
       - "Editing, color grading, subtitles"
   - nom_fr: "Événement"
     nom_en: "Event"
-    prix:
+    prix: 350000
     inclus_fr:
       - "Captation multi-caméras"
       - "Film résumé et teaser"
-      - "Livraison dans les délais convenus"
+      - "Livraison sous 7 jours"
     inclus_en:
       - "Multi-camera coverage"
       - "Recap film and teaser"
-      - "Delivery on the agreed schedule"
+      - "Delivery within 7 days"

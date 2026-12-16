@@ -1,5 +1,6 @@
 ---
-// Bloc sombre « Parlez-nous de votre projet » : WhatsApp à gauche, formulaire de devis à droite.
+// Bloc « Parlez-nous de votre projet » : WhatsApp à gauche, formulaire de devis à droite.
+// Fond de la couleur du pôle sur les pages pôles, gris clair sur l'accueil.
 // Sert sur l'accueil et sur les pages pôles (id="devis").
 // Envoi : tant qu'il n'y a pas de serveur d'e-mails, le formulaire ouvre la messagerie du visiteur.
 import EnteteBloc from './EnteteBloc.astro';
@@ -11,10 +12,8 @@ interface Props {
   langue: Langue;
   titre: string;
   texte: string;
-  /** Couleur du surtitre « Contact » (version claire du pôle) */
-  couleurSurtitre?: string;
-  /** Couleur du bouton WhatsApp ; sans couleur, il est blanc */
-  couleurBouton?: string;
+  /** Couleur de fond (variable CSS du pôle) ; sans couleur, le fond est gris clair */
+  couleur?: string;
   typeLabel: string;
   types: string[];
   lieu?: boolean;
@@ -26,8 +25,7 @@ const {
   langue,
   titre,
   texte,
-  couleurSurtitre = 'var(--gris-sur-sombre)',
-  couleurBouton,
+  couleur,
   typeLabel,
   types,
   lieu = false,
@@ -39,11 +37,11 @@ const f = t.formulaire;
 const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} - ${titre}`)}`;
 ---
 
-<section class="devis" id="devis" style={couleurBouton ? `--bouton: ${couleurBouton}` : undefined}>
+<section class:list={['devis', { colore: couleur }]} id="devis" style={couleur ? `--fond-devis: ${couleur}` : undefined}>
   <div class="gauche">
-    <EnteteBloc surtitre={t.blocs.contact} titre={titre} couleur={couleurSurtitre} grand />
+    <EnteteBloc surtitre={t.blocs.contact} titre={titre} couleur={couleur ? 'var(--blanc)' : 'var(--etiquette)'} grand />
     <p class="texte">{texte}</p>
-    <a class:list={['action', 'whatsapp', { colore: couleurBouton }]} href={`https://wa.me/${CONTACT.whatsapp}`}>
+    <a class="action whatsapp" href={`https://wa.me/${CONTACT.whatsapp}`}>
       <Icone nom="message" />
       {t.pages.contact.bouton1}
     </a>
@@ -98,7 +96,11 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     flex-direction: column;
     gap: var(--espace-4);
     padding: 56px var(--marge);
-    background: var(--ink);
+    background: var(--gris-clair);
+    color: var(--ink);
+  }
+  .colore {
+    background: var(--fond-devis);
     color: var(--blanc);
   }
   .gauche {
@@ -107,7 +109,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     gap: 20px;
   }
   .texte {
-    color: var(--gris-sur-sombre);
+    color: var(--etiquette);
     font-size: 15px;
     line-height: 22px;
   }
@@ -120,8 +122,8 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     padding: 0 var(--espace-4);
     border: 0;
     border-radius: var(--rayon-s);
-    background: var(--blanc);
-    color: var(--noir);
+    background: var(--noir);
+    color: var(--blanc);
     font: inherit;
     font-size: 15px;
     font-weight: 600;
@@ -131,9 +133,14 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
   .action:hover {
     opacity: 0.88;
   }
-  .colore {
-    background: var(--bouton);
-    color: var(--blanc);
+  .colore .texte,
+  .colore .note {
+    color: inherit;
+    opacity: 0.92;
+  }
+  .colore .action {
+    background: var(--blanc);
+    color: var(--noir);
   }
   form {
     display: flex;
@@ -152,13 +159,12 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     width: 100%;
     height: 48px;
     padding: 0 14px;
-    border: 1px solid var(--sombre-ligne);
+    border: 1px solid var(--ligne);
     border-radius: var(--rayon-s);
-    background: var(--sombre);
-    color: var(--gris-clair);
+    background: var(--blanc);
+    color: var(--ink);
     font: inherit;
     font-size: 16px;
-    color-scheme: dark;
   }
   textarea {
     height: 96px;
@@ -166,7 +172,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     resize: vertical;
   }
   .note {
-    color: var(--gris-sur-sombre);
+    color: var(--etiquette);
     font-size: 13px;
     line-height: 19px;
   }

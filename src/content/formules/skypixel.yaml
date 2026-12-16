@@ -6,29 +6,29 @@ pole: skypixel
 formules:
   - nom_fr: "Photos aériennes"
     nom_en: "Aerial photos"
-    prix:
+    prix: 100000
     inclus_fr:
-      - "Photos retouchées incluses"
-      - "Vol adapté à votre projet"
+      - "15 photos retouchées"
+      - "Vol jusqu'à 30 min"
       - "Livraison en haute définition"
     inclus_en:
-      - "Retouched photos included"
-      - "Flight tailored to your project"
+      - "15 retouched photos"
+      - "Flight up to 30 min"
       - "High-definition delivery"
   - nom_fr: "Vidéo aérienne"
     nom_en: "Aerial video"
-    prix:
+    prix: 250000
     inclus_fr:
-      - "Plans en haute définition"
+      - "Plans en 4K"
       - "Montage court avec musique"
       - "Formats web et réseaux"
     inclus_en:
-      - "High-definition shots"
+      - "4K shots"
       - "Short edit with music"
       - "Web and social media formats"
   - nom_fr: "Suivi de chantier"
     nom_en: "Construction monitoring"
-    prix:
+    prix: 400000
     inclus_fr:
       - "Vols réguliers"
       - "Comparatif avant / après"

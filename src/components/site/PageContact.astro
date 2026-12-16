@@ -80,7 +80,7 @@ const cartes: { icone: NomIcone; titre: string; lignes: string[]; lien: string; 
   <section class="bloc trouver">
     <ZoneProvisoire class="carte-plan" texte={c.carte} />
     <div class="adresse">
-      <EnteteBloc surtitre={c.adresseSurtitre} titre={c.adresseTitre} />
+      <EnteteBloc titre={c.adresseTitre} />
       <strong class="horaires-titre">{c.horaires}</strong>
       <dl class="horaires">
         {
