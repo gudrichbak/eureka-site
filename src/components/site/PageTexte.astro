@@ -1,5 +1,5 @@
 ---
-// Page de texte rédigé (mentions légales...) : le texte vient de src/content/pages/.
+// Page de texte rédigé (à propos, mentions légales) : le texte vient de src/content/pages/.
 import { getCollection, render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import Ouverture from './Ouverture.astro';
@@ -7,7 +7,7 @@ import { TEXTES, type Langue } from '../../i18n/textes';
 
 interface Props {
   langue: Langue;
-  page: 'mentions';
+  page: 'mentions' | 'apropos';
 }
 const { langue, page } = Astro.props;
 const t = TEXTES[langue];
@@ -17,7 +17,13 @@ const { Content } = await render(fiche);
 ---
 
 <Site langue={langue} page={page}>
-  <Ouverture titre={t.pages[page].titre} visuel={t.visuels[page]} basse />
+  <Ouverture
+    titre={t.pages[page].titre}
+    surtitre={t.pages[page].surtitre || undefined}
+    sousTitre={t.pages[page].sousTitre || undefined}
+    visuel={t.visuels[page]}
+    basse
+  />
   <article>
     <Content />
   </article>

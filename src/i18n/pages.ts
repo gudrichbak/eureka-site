@@ -9,6 +9,7 @@ export const PAGES = {
   design: { fr: '/design/', en: '/en/design/' },
   skypixel: { fr: '/skypixel/', en: '/en/skypixel/' },
   store: { fr: '/store/', en: '/en/store/' },
+  apropos: { fr: '/a-propos/', en: '/en/about/' },
   contact: { fr: '/contact/', en: '/en/contact/' },
   mentions: { fr: '/mentions-legales/', en: '/en/legal-notice/' },
 } satisfies Record<string, Record<Langue, string>>;

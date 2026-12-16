@@ -29,6 +29,9 @@ const devis = PAGES.contact[langue] + '#message';
         </a>
       ))
     }
+    <a href={PAGES.apropos[langue]} aria-current={page === 'apropos' ? 'page' : undefined}>
+      {t.nav.apropos}
+    </a>
   </nav>
 
   <div class="actions">
@@ -64,6 +67,9 @@ const devis = PAGES.contact[langue] + '#message';
               </li>
             ))
           }
+          <li>
+            <a href={PAGES.apropos[langue]} aria-current={page === 'apropos' ? 'page' : undefined}>{t.nav.apropos}</a>
+          </li>
           <li>
             <a href={PAGES.contact[langue]} aria-current={page === 'contact' ? 'page' : undefined}>{t.nav.contact}</a>
           </li>

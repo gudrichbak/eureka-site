@@ -47,11 +47,11 @@ const realisations = defineCollection({
     }),
 });
 
-/** Pages de texte rédigé (mentions légales, à propos), un fichier par langue dans src/content/pages/. */
+/** Pages de texte rédigé (à propos, mentions légales), un fichier par langue dans src/content/pages/. */
 const pages = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/pages' }),
   schema: z.object({
-    page: z.enum(['mentions']),
+    page: z.enum(['mentions', 'apropos']),
     langue: z.enum(['fr', 'en']),
   }),
 });
