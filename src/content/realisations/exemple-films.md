@@ -6,8 +6,8 @@ titre_fr: "[Titre du projet]"
 titre_en: "[Project title]"
 client: "[Client]"
 annee: 2026
-categorie_fr: Publicité
-categorie_en: Commercial
+categorie_fr: Publicités
+categorie_en: Commercials
 # image: ../../assets/realisations/films_projet_01.jpg
 # video: https://www.youtube.com/watch?v=...
 phare: false

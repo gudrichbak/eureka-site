@@ -23,3 +23,10 @@ export const RESEAUX: { nom: NomReseau; url: string }[] = [
   { nom: 'TikTok', url: '' },
   { nom: 'LinkedIn', url: '' },
 ];
+
+/** Horaires du studio, page Contact. Valeurs reprises de la maquette : à confirmer. */
+export const HORAIRES: { jours: { fr: string; en: string }; heures: { fr: string; en: string } }[] = [
+  { jours: { fr: 'Lundi - vendredi', en: 'Monday - Friday' }, heures: { fr: '9 h - 18 h', en: '9 am - 6 pm' } },
+  { jours: { fr: 'Samedi', en: 'Saturday' }, heures: { fr: '10 h - 16 h', en: '10 am - 4 pm' } },
+  { jours: { fr: 'Dimanche', en: 'Sunday' }, heures: { fr: 'Fermé', en: 'Closed' } },
+];

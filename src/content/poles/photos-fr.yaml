@@ -1,0 +1,52 @@
+# Textes de la page Photos (français). Garder les noms à gauche des « : » et les tirets.
+pole: photos
+langue: fr
+
+services:
+  titre: "Ce que nous faisons"
+  liste:
+    - nom: "Shooting studio"
+      texte: "Portraits, books, photos de famille ou de couple."
+    - nom: "Shooting extérieur"
+      texte: "Sur un lieu de votre choix, à Brazzaville et autour."
+    - nom: "Événements"
+      texte: "Mariages, anniversaires, conférences, soirées."
+    - nom: "Photo produit"
+      texte: "Catalogue, e-commerce, menus de restaurant."
+    - nom: "Portraits corporate"
+      texte: "Équipes, dirigeants, profils professionnels."
+
+realisations:
+  titre: "Galerie"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Studio"
+    - "Extérieur"
+    - "Événements"
+    - "Produits"
+    - "Corporate"
+
+methode:
+  titre: "Comment ça se passe"
+  etapes:
+    - nom: "Réservation"
+      texte: "Date, lieu et style de photos choisis ensemble."
+    - nom: "Préparation"
+      texte: "Tenues, accessoires, ambiance, poses."
+    - nom: "Shooting"
+      texte: "La séance, en studio ou en extérieur."
+    - nom: "Retouche et livraison"
+      texte: "Photos retouchées dans une galerie privée."
+
+devis:
+  titre: "Réserver une séance"
+  type: "Type de séance"
+  types:
+    - "Studio"
+    - "Extérieur"
+    - "Événement"
+    - "Produit"
+    - "Corporate"
+  lieu: false
+  date: true

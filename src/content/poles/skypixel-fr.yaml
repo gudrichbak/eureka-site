@@ -1,0 +1,52 @@
+# Textes de la page Skypixel (français). Garder les noms à gauche des « : » et les tirets.
+pole: skypixel
+langue: fr
+
+services:
+  titre: "Ce que nous faisons"
+  liste:
+    - nom: "Événements"
+      texte: "Mariages, festivals, inaugurations vus d'en haut."
+    - nom: "Immobilier et hôtellerie"
+      texte: "Mettre en valeur un bien et son environnement."
+    - nom: "Chantiers et BTP"
+      texte: "Suivi d'avancement et relevés visuels."
+    - nom: "Tourisme et paysages"
+      texte: "Montrer une région, un site, une ville."
+    - nom: "Publicités et clips"
+      texte: "Plans aériens pour vos films et clips."
+
+realisations:
+  titre: "Vols récents"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Événements"
+    - "Immobilier"
+    - "Chantiers"
+    - "Tourisme"
+    - "Pubs et clips"
+
+methode:
+  titre: "Comment ça se passe"
+  etapes:
+    - nom: "Repérage"
+      texte: "Lieu, contraintes, autorisations à prévoir."
+    - nom: "Plan de vol"
+      texte: "Trajectoires, horaires, météo."
+    - nom: "Vol et prises de vue"
+      texte: "Photos et vidéos en haute définition."
+    - nom: "Montage et livraison"
+      texte: "Sélection, montage, fichiers prêts à diffuser."
+
+devis:
+  titre: "Réserver un vol"
+  type: "Type de vol"
+  types:
+    - "Événement"
+    - "Immobilier"
+    - "Chantier"
+    - "Tourisme"
+    - "Publicité / clip"
+  lieu: true
+  date: true

@@ -1,0 +1,198 @@
+---
+// Bloc sombre « Parlez-nous de votre projet » : WhatsApp à gauche, formulaire de devis à droite.
+// Sert sur l'accueil et sur les pages pôles (id="devis").
+// Envoi : tant qu'il n'y a pas de serveur d'e-mails, le formulaire ouvre la messagerie du visiteur.
+import EnteteBloc from './EnteteBloc.astro';
+import Icone from './Icone.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { CONTACT } from '../../config';
+
+interface Props {
+  langue: Langue;
+  titre: string;
+  texte: string;
+  /** Couleur du surtitre « Contact » (version claire du pôle) */
+  couleurSurtitre?: string;
+  /** Couleur du bouton WhatsApp ; sans couleur, il est blanc */
+  couleurBouton?: string;
+  typeLabel: string;
+  types: string[];
+  lieu?: boolean;
+  date?: boolean;
+  /** Préfixe unique des champs, pour les étiquettes */
+  id: string;
+}
+const {
+  langue,
+  titre,
+  texte,
+  couleurSurtitre = 'var(--gris-sur-sombre)',
+  couleurBouton,
+  typeLabel,
+  types,
+  lieu = false,
+  date = false,
+  id,
+} = Astro.props;
+const t = TEXTES[langue];
+const f = t.formulaire;
+const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} - ${titre}`)}`;
+---
+
+<section class="devis" id="devis" style={couleurBouton ? `--bouton: ${couleurBouton}` : undefined}>
+  <div class="gauche">
+    <EnteteBloc surtitre={t.blocs.contact} titre={titre} couleur={couleurSurtitre} grand />
+    <p class="texte">{texte}</p>
+    <a class:list={['action', 'whatsapp', { colore: couleurBouton }]} href={`https://wa.me/${CONTACT.whatsapp}`}>
+      <Icone nom="message" />
+      {t.pages.contact.bouton1}
+    </a>
+  </div>
+
+  <form action={envoi} method="post" enctype="text/plain">
+    <div>
+      <label for={`${id}-nom`}>{f.nom}</label>
+      <input id={`${id}-nom`} name={f.nom} type="text" autocomplete="name" required />
+    </div>
+    <div>
+      <label for={`${id}-tel`}>{f.telephone}</label>
+      <input id={`${id}-tel`} name={f.telephone} type="tel" autocomplete="tel" required />
+    </div>
+    <div>
+      <label for={`${id}-type`}>{typeLabel}</label>
+      <select id={`${id}-type`} name={typeLabel}>
+        {types.map((type) => <option>{type}</option>)}
+      </select>
+    </div>
+    {
+      lieu && (
+        <div>
+          <label for={`${id}-lieu`}>{f.lieu}</label>
+          <input id={`${id}-lieu`} name={f.lieu} type="text" />
+        </div>
+      )
+    }
+    {
+      date && (
+        <div>
+          <label for={`${id}-date`}>{f.date}</label>
+          <input id={`${id}-date`} name={f.date} type="date" />
+        </div>
+      )
+    }
+    <div>
+      <label for={`${id}-msg`}>{f.message}</label>
+      <textarea id={`${id}-msg`} name={f.message} rows="4"></textarea>
+    </div>
+    <button type="submit" class="action envoyer">
+      {f.envoyer}
+      <Icone nom="fleche" />
+    </button>
+    <p class="note">{f.note}</p>
+  </form>
+</section>
+
+<style>
+  .devis {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    padding: 56px var(--marge);
+    background: var(--ink);
+    color: var(--blanc);
+  }
+  .gauche {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .texte {
+    color: var(--gris-sur-sombre);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-2);
+    height: 48px;
+    padding: 0 var(--espace-4);
+    border: 0;
+    border-radius: var(--rayon-s);
+    background: var(--blanc);
+    color: var(--noir);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .action:hover {
+    opacity: 0.88;
+  }
+  .colore {
+    background: var(--bouton);
+    color: var(--blanc);
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--sombre-ligne);
+    border-radius: var(--rayon-s);
+    background: var(--sombre);
+    color: var(--gris-clair);
+    font: inherit;
+    font-size: 16px;
+    color-scheme: dark;
+  }
+  textarea {
+    height: 96px;
+    padding: 12px 14px;
+    resize: vertical;
+  }
+  .note {
+    color: var(--gris-sur-sombre);
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  @media (min-width: 768px) {
+    .devis {
+      padding: 72px 40px;
+    }
+    .whatsapp,
+    .envoyer {
+      align-self: flex-start;
+    }
+  }
+  @media (min-width: 1024px) {
+    .devis {
+      flex-direction: row;
+      gap: 96px;
+      padding: 96px 48px;
+    }
+    .gauche,
+    form {
+      flex: 1;
+    }
+    .texte {
+      font-size: 16px;
+      line-height: 26px;
+    }
+  }
+</style>

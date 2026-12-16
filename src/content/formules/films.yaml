@@ -1,20 +1,39 @@
 # Eureka Films : prix « à partir de », en FCFA.
 # Écrire le prix en chiffres, sans espace ni « FCFA » : 150000
 # Laisser vide pour afficher « Sur devis ».
+# « inclus » : une ligne par tiret, en français puis en anglais.
 pole: films
 formules:
-  - nom_fr: Reel / contenu court
-    nom_en: Reel / short content
+  - nom_fr: "Reel / contenu court"
+    nom_en: "Reel / short content"
     prix:
     inclus_fr:
+      - "1 vidéo verticale jusqu'à 60 s"
+      - "Tournage d'une demi-journée"
+      - "Montage, musique et sous-titres"
     inclus_en:
-  - nom_fr: Publicité ou film d'entreprise
-    nom_en: Commercial or corporate film
+      - "1 vertical video up to 60 s"
+      - "Half-day shoot"
+      - "Editing, music and subtitles"
+  - nom_fr: "Publicité ou film d'entreprise"
+    nom_en: "Commercial or corporate film"
     prix:
     inclus_fr:
+      - "Scénario et storyboard"
+      - "Tournage d'une journée"
+      - "Montage, étalonnage, sous-titres"
     inclus_en:
-  - nom_fr: Événement
-    nom_en: Event
+      - "Script and storyboard"
+      - "One-day shoot"
+      - "Editing, color grading, subtitles"
+  - nom_fr: "Événement"
+    nom_en: "Event"
     prix:
     inclus_fr:
+      - "Captation multi-caméras"
+      - "Film résumé et teaser"
+      - "Livraison dans les délais convenus"
     inclus_en:
+      - "Multi-camera coverage"
+      - "Recap film and teaser"
+      - "Delivery on the agreed schedule"

@@ -1,0 +1,52 @@
+# Textes de la page Films (français). Garder les noms à gauche des « : » et les tirets.
+pole: films
+langue: fr
+
+services:
+  titre: "Ce que nous faisons"
+  liste:
+    - nom: "Publicités et spots"
+      texte: "Pour la télévision, le web et les réseaux sociaux."
+    - nom: "Films institutionnels"
+      texte: "Présenter votre entreprise, vos équipes, vos projets."
+    - nom: "Courts-métrages"
+      texte: "De l'écriture du scénario jusqu'à la diffusion."
+    - nom: "Reels et contenus courts"
+      texte: "Formats verticaux pour Instagram et TikTok."
+    - nom: "Captation d'événements"
+      texte: "Concerts, mariages, conférences, lancements."
+
+realisations:
+  titre: "Nos réalisations"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Publicités"
+    - "Institutionnels"
+    - "Courts-métrages"
+    - "Reels"
+    - "Événements"
+
+methode:
+  titre: "Comment ça se passe"
+  etapes:
+    - nom: "Brief et idée"
+      texte: "On écoute votre besoin et on propose un concept."
+    - nom: "Écriture et préparation"
+      texte: "Scénario, repérages, casting, planning."
+    - nom: "Tournage"
+      texte: "Équipe, caméras, lumière et son sur place."
+    - nom: "Montage et livraison"
+      texte: "Étalonnage, son, sous-titres, tous formats."
+
+devis:
+  titre: "Parlez-nous de votre film"
+  type: "Type de projet"
+  types:
+    - "Publicité"
+    - "Film institutionnel"
+    - "Court-métrage"
+    - "Reel"
+    - "Événement"
+  lieu: false
+  date: false

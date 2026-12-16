@@ -11,6 +11,15 @@
   /* Version du doré Photos assez foncée pour porter du texte blanc */
   --photos-texte: #86672f;
   --whatsapp: #25d366;
+  /* Pages pôles (High-fi) : couleur du pôle pour un texte sur fond blanc, puis sur fond sombre */
+  --films-texte: #70283a;
+  --films-clair: #d98a9d;
+  --photos-clair: #d4ae6e;
+  --design-texte: #665078;
+  --design-clair: #b9a2cc;
+  --skypixel-texte: #0f6c78;
+  --skypixel-clair: #5cc3d1;
+  --store-texte: #3d684b;
   --noir: #000000;
 
   /* Site V1 : surfaces et textes, repris des maquettes High-fi */

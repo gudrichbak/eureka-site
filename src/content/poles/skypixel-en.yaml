@@ -1,0 +1,52 @@
+# Textes de la page Skypixel (anglais). Garder les noms à gauche des « : » et les tirets.
+pole: skypixel
+langue: en
+
+services:
+  titre: "What we do"
+  liste:
+    - nom: "Events"
+      texte: "Weddings, festivals, openings seen from above."
+    - nom: "Real estate and hospitality"
+      texte: "Showcase a property and its surroundings."
+    - nom: "Construction"
+      texte: "Progress monitoring and visual surveys."
+    - nom: "Tourism and landscapes"
+      texte: "Show a region, a site, a city."
+    - nom: "Commercials and music videos"
+      texte: "Aerial shots for your films and videos."
+
+realisations:
+  titre: "Recent flights"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Events"
+    - "Real estate"
+    - "Construction"
+    - "Tourism"
+    - "Ads and videos"
+
+methode:
+  titre: "How it works"
+  etapes:
+    - nom: "Scouting"
+      texte: "Location, constraints, permits to plan."
+    - nom: "Flight plan"
+      texte: "Flight paths, timing, weather."
+    - nom: "Flight and shooting"
+      texte: "High-definition photos and videos."
+    - nom: "Editing and delivery"
+      texte: "Selection, editing, files ready to publish."
+
+devis:
+  titre: "Book a flight"
+  type: "Flight type"
+  types:
+    - "Event"
+    - "Real estate"
+    - "Construction site"
+    - "Tourism"
+    - "Commercial / music video"
+  lieu: true
+  date: true

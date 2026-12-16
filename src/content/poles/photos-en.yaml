@@ -1,0 +1,52 @@
+# Textes de la page Photos (anglais). Garder les noms à gauche des « : » et les tirets.
+pole: photos
+langue: en
+
+services:
+  titre: "What we do"
+  liste:
+    - nom: "Studio shoots"
+      texte: "Portraits, portfolios, family or couple photos."
+    - nom: "On-location shoots"
+      texte: "At a place of your choice, in and around Brazzaville."
+    - nom: "Events"
+      texte: "Weddings, birthdays, conferences, parties."
+    - nom: "Product photography"
+      texte: "Catalogs, e-commerce, restaurant menus."
+    - nom: "Corporate portraits"
+      texte: "Teams, executives, professional profiles."
+
+realisations:
+  titre: "Gallery"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Studio"
+    - "On location"
+    - "Events"
+    - "Products"
+    - "Corporate"
+
+methode:
+  titre: "How it works"
+  etapes:
+    - nom: "Booking"
+      texte: "Date, place and photo style chosen together."
+    - nom: "Preparation"
+      texte: "Outfits, props, mood, poses."
+    - nom: "Shoot"
+      texte: "The session, in the studio or on location."
+    - nom: "Retouching and delivery"
+      texte: "Retouched photos in a private gallery."
+
+devis:
+  titre: "Book a session"
+  type: "Session type"
+  types:
+    - "Studio"
+    - "On location"
+    - "Event"
+    - "Product"
+    - "Corporate"
+  lieu: false
+  date: true

@@ -1,0 +1,58 @@
+---
+// En-tête d'un bloc de page : petit surtitre en couleur, titre, phrase d'introduction.
+interface Props {
+  surtitre?: string;
+  titre: string;
+  texte?: string;
+  /** Couleur du surtitre (variable CSS), par exemple var(--films-texte) */
+  couleur?: string;
+  /** Grand titre (40 px sur ordinateur), pour les blocs sombres */
+  grand?: boolean;
+}
+const { surtitre, titre, texte, couleur = 'var(--ink)', grand = false } = Astro.props;
+---
+
+<div class:list={['entete', { grand }]}>
+  {surtitre && <span class="surtitre" style={`color: ${couleur}`}>{surtitre}</span>}
+  <h2>{titre}</h2>
+  {texte && <p>{texte}</p>}
+</div>
+
+<style>
+  .entete {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+  }
+  .surtitre {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  h2 {
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  p {
+    margin-top: 2px;
+    color: var(--etiquette);
+    font-size: 14px;
+    line-height: 21px;
+  }
+  @media (min-width: 1024px) {
+    h2 {
+      font-size: 32px;
+    }
+    .grand h2 {
+      font-size: 40px;
+    }
+    p {
+      margin-top: var(--espace-1);
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+</style>
