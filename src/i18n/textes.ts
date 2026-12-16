@@ -41,11 +41,13 @@ const fr = {
     store: 'Matériel en packshot',
     contact: 'Équipe Eureka au studio',
     mentions: 'Visuel',
+    aPropos: 'À propos · histoire et équipe',
   },
 
   // Noms des pages, dans le menu
   nav: {
     accueil: 'Accueil',
+    aPropos: 'À propos',
     films: 'Films',
     photos: 'Photos',
     design: 'Design',
@@ -145,10 +147,12 @@ const en: typeof fr = {
     store: 'Gear packshot',
     contact: 'Eureka team at the studio',
     mentions: 'Visual',
+    aPropos: 'About · story and team',
   },
 
   nav: {
     accueil: 'Home',
+    aPropos: 'About',
     films: 'Films',
     photos: 'Photos',
     design: 'Design',

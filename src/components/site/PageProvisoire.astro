@@ -30,6 +30,13 @@ const basse = page === 'contact' || page === 'mentions';
   <section class="suite">
     <ZoneProvisoire class="bloc" texte={t.enPreparation} />
   </section>
+  {
+    page === 'accueil' && (
+      <section class="suite" id="a-propos">
+        <ZoneProvisoire class="bloc" texte={t.visuels.aPropos} />
+      </section>
+    )
+  }
 </Site>
 
 <style>
