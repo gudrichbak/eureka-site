@@ -22,6 +22,9 @@ const devis = PAGES.contact[langue] + '#message';
   </a>
 
   <nav class="poles" aria-label={t.menuPrincipal}>
+    <a href={PAGES.accueil[langue]} aria-current={page === 'accueil' ? 'page' : undefined}>
+      {t.nav.accueil}
+    </a>
     {
       POLES.map((p) => (
         <a

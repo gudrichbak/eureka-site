@@ -6,18 +6,18 @@ pole: design
 formules:
   - nom_fr: "Flyer ou affiche"
     nom_en: "Flyer or poster"
-    prix:
+    prix: 35000
     inclus_fr:
       - "1 visuel recto"
-      - "Ajustements inclus"
+      - "2 ajustements inclus"
       - "Fichiers print et réseaux"
     inclus_en:
       - "1 single-sided design"
-      - "Revisions included"
+      - "2 revisions included"
       - "Print and social media files"
   - nom_fr: "Identité visuelle"
     nom_en: "Brand identity"
-    prix:
+    prix: 250000
     inclus_fr:
       - "Logo et déclinaisons"
       - "Mini-charte graphique"
@@ -28,12 +28,12 @@ formules:
       - "Business cards"
   - nom_fr: "Pack réseaux sociaux"
     nom_en: "Social media pack"
-    prix:
+    prix: 150000
     inclus_fr:
-      - "Visuels chaque mois"
+      - "12 visuels par mois"
       - "Gabarits modifiables"
       - "Calendrier de publication"
     inclus_en:
-      - "Monthly visuals"
+      - "12 visuals per month"
       - "Editable templates"
       - "Posting calendar"

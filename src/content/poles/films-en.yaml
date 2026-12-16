@@ -17,7 +17,7 @@ services:
       texte: "Concerts, weddings, conferences, launches."
 
 realisations:
-  titre: "Our work"
+  titre: "Some of our work"
   # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
   # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
   categories:
@@ -49,4 +49,4 @@ devis:
     - "Reel"
     - "Event"
   lieu: false
-  date: false
+  date: true

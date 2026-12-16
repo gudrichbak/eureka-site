@@ -166,7 +166,7 @@ const fleche = 'M9 18l6-6-6-6';
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z" /></svg>
         {t.pages.contact.bouton1}
       </a>
-      <a class="action verre" href={PAGES.contact[langue] + '#message'}>{t.devis}</a>
+      <a class="action ligne" href={PAGES.contact[langue] + '#message'}>{t.devis}</a>
     </div>
   </section>
 </Site>
@@ -256,6 +256,10 @@ const fleche = 'M9 18l6-6-6-6';
   .whatsapp {
     background: var(--whatsapp);
     color: var(--blanc);
+  }
+  .ligne {
+    border-color: var(--ink);
+    color: var(--ink);
   }
   /* Sur téléphone, la maquette ne garde que « Travaillons ensemble » */
   .poles-lien {
@@ -478,8 +482,8 @@ const fleche = 'M9 18l6-6-6-6';
     flex-direction: column;
     gap: var(--espace-3);
     padding: 56px var(--marge);
-    background: var(--noir);
-    color: var(--blanc);
+    background: var(--gris-clair);
+    color: var(--ink);
   }
   .appel-texte {
     display: flex;
@@ -490,7 +494,7 @@ const fleche = 'M9 18l6-6-6-6';
     font-size: 30px;
   }
   .appel p {
-    color: var(--gris-sur-sombre);
+    color: var(--etiquette);
     font-size: 15px;
     line-height: 24px;
   }
@@ -547,12 +551,26 @@ const fleche = 'M9 18l6-6-6-6';
 
   /* Ordinateur */
   @media (min-width: 1024px) {
+    /* Maquette modifiée : texte centré en haut, boutons centrés en bas */
     .ouverture {
+      align-items: stretch;
       min-height: 680px;
-      padding: 120px 48px 80px;
+      padding: 180px 48px 72px;
     }
     .ouverture-texte {
+      align-items: center;
       gap: 18px;
+      width: 100%;
+      max-width: none;
+      text-align: center;
+    }
+    .ouverture-texte .boutons {
+      gap: var(--espace-3);
+      margin-top: auto;
+      padding-top: var(--espace-5);
+    }
+    .ouverture-texte .action {
+      width: 264px;
     }
     h1 {
       font-size: 72px;

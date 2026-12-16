@@ -5,6 +5,7 @@ import '@fontsource/poppins/latin-500.css';
 import Base from './Base.astro';
 import EnTete from '../components/site/EnTete.astro';
 import PiedDePage from '../components/site/PiedDePage.astro';
+import BoutonWhatsApp from '../components/site/BoutonWhatsApp.astro';
 import { TEXTES, type Langue } from '../i18n/textes';
 import { PAGES, type NomPage } from '../i18n/pages';
 
@@ -15,6 +16,8 @@ interface Props {
 const { langue, page } = Astro.props;
 const t = TEXTES[langue];
 const textes = t.pages[page];
+// Bouton WhatsApp flottant : sur l'accueil et les pages pôles, comme sur les maquettes mobiles
+const avecWhatsApp = ['accueil', 'films', 'photos', 'design', 'skypixel'].includes(page);
 ---
 
 <Base langue={langue} titre={textes.titrePage} description={textes.description} versions={PAGES[page]}>
@@ -24,6 +27,7 @@ const textes = t.pages[page];
     <slot />
   </main>
   <PiedDePage langue={langue} page={page} />
+  {avecWhatsApp && <BoutonWhatsApp langue={langue} />}
 </Base>
 
 <style>

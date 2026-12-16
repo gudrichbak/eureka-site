@@ -50,6 +50,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     </ul>
   </section>
 
+  <div class="fin">
   <section class="notif" id="notif">
     <div class="notif-texte">
       <EnteteBloc surtitre={s.notifSurtitre} titre={s.notifTitre} couleur="var(--blanc)" grand />
@@ -95,6 +96,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
       {t.pages.contact.bouton1}
     </a>
   </section>
+  </div>
 </Site>
 
 <style>
@@ -250,6 +252,12 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     opacity: 0.85;
   }
 
+  /* Fin de page : formulaire puis « Besoin de matériel » ; l'ordre s'inverse sur ordinateur */
+  .fin {
+    display: flex;
+    flex-direction: column;
+  }
+
   /* Besoin de matériel maintenant */
   .maintenant {
     display: flex;
@@ -303,6 +311,14 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     }
   }
   @media (min-width: 1024px) {
+    /* Maquette modifiée : le bandeau passe avant le formulaire, bouton vert WhatsApp */
+    .maintenant {
+      order: -1;
+    }
+    .maintenant .encre {
+      background: var(--whatsapp);
+      color: var(--blanc);
+    }
     .bloc {
       gap: 40px;
       padding: 96px 48px;

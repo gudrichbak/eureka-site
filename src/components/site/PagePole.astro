@@ -115,7 +115,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
                   ) : (
                     <ZoneProvisoire class="image" texte={titre} />
                   )}
-                  <span class="badge">{categorie}</span>
                   {r.data.video && (
                     <span class="lecture">
                       <Icone nom="lecture" />
@@ -131,7 +130,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
             <div class="carte" data-categorie={c}>
               <div class="vignette">
                 <ZoneProvisoire class="image" texte={t.projet} />
-                <span class="badge">{c}</span>
               </div>
             </div>
           ))
@@ -198,8 +196,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     id={pole}
     titre={d.devis.titre}
     texte={t.devisTexte}
-    couleurSurtitre={`var(--${pole}-clair)`}
-    couleurBouton={`var(--${pole})`}
+    couleur={`var(--${pole}-texte)`}
     typeLabel={d.devis.type}
     types={d.devis.types}
     lieu={d.devis.lieu}
@@ -351,17 +348,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     height: 100%;
     object-fit: cover;
     font-size: 10px;
-  }
-  .badge {
-    position: absolute;
-    top: var(--espace-2);
-    left: var(--espace-2);
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--blanc);
-    color: var(--couleur-texte);
-    font-size: 11px;
-    font-weight: 600;
   }
   .lecture {
     position: absolute;
@@ -553,12 +539,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     }
     .vignette {
       border-radius: var(--rayon-m);
-    }
-    .badge {
-      top: 14px;
-      left: 14px;
-      padding: 5px 12px;
-      font-size: 12px;
     }
     .lecture {
       right: var(--espace-3);

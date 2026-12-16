@@ -1,0 +1,42 @@
+---
+// Bouton rond WhatsApp qui reste en bas à droite de l'écran, sur téléphone et tablette.
+// D'après les maquettes mobiles (accueil et pages pôles). Masqué sur ordinateur.
+import Icone from './Icone.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { CONTACT } from '../../config';
+
+interface Props {
+  langue: Langue;
+}
+const { langue } = Astro.props;
+---
+
+<a class="flottant" href={`https://wa.me/${CONTACT.whatsapp}`} aria-label={TEXTES[langue].whatsapp}>
+  <Icone nom="message" taille={24} />
+</a>
+
+<style>
+  .flottant {
+    position: fixed;
+    right: var(--espace-3);
+    bottom: var(--espace-3);
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--blanc);
+    border-radius: 50%;
+    background: var(--whatsapp);
+    color: var(--blanc);
+  }
+  .flottant:hover {
+    opacity: 0.88;
+  }
+  @media (min-width: 1024px) {
+    .flottant {
+      display: none;
+    }
+  }
+</style>
