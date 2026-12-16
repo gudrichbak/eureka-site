@@ -1,0 +1,346 @@
+---
+// Page Store, d'après la maquette HF-Store : haut « Bientôt disponible », rayons prévus,
+// formulaire « Soyez prévenu de l'ouverture » et bandeau WhatsApp.
+import Site from '../../layouts/Site.astro';
+import Ouverture from './Ouverture.astro';
+import EnteteBloc from './EnteteBloc.astro';
+import Icone from './Icone.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { PAGES } from '../../i18n/pages';
+import { CONTACT } from '../../config';
+import logoStore from '../../assets/logos/store-blanc.png';
+
+interface Props {
+  langue: Langue;
+}
+const { langue } = Astro.props;
+const t = TEXTES[langue];
+const s = t.storePage;
+const haut = t.pages.store;
+const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
+---
+
+<Site langue={langue} page="store">
+  <Ouverture
+    titre={haut.titre}
+    sousTitre={haut.sousTitre}
+    surtitre={haut.surtitre}
+    logo={logoStore}
+    logoAlt="Eureka Store"
+    couleur="var(--store)"
+    boutons={[
+      { texte: haut.bouton1, lien: '#notif', genre: 'plein' },
+      { texte: haut.bouton2, lien: PAGES.contact[langue], genre: 'verre' },
+    ]}
+    visuel={t.visuels.store}
+    grand
+  />
+
+  <section class="bloc">
+    <EnteteBloc surtitre={s.rayonsSurtitre} titre={s.rayonsTitre} texte={s.rayonsTexte} couleur="var(--store-texte)" />
+    <ul class="rayons">
+      {
+        s.rayons.map((r) => (
+          <li class="rayon">
+            <span class="badge">{s.bientot}</span>
+            <strong>{r}</strong>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="notif" id="notif">
+    <div class="notif-texte">
+      <EnteteBloc surtitre={s.notifSurtitre} titre={s.notifTitre} couleur="var(--blanc)" grand />
+      <p>{s.notifTexte}</p>
+    </div>
+    <form action={envoi} method="post" enctype="text/plain">
+      <div>
+        <label for="s-nom">{s.prenom}</label>
+        <input id="s-nom" name={s.prenom} type="text" autocomplete="given-name" required />
+      </div>
+      <div>
+        <label for="s-contact">{s.contact}</label>
+        <input id="s-contact" name={s.contact} type="text" required />
+      </div>
+      <fieldset>
+        <legend>{s.interets}</legend>
+        <div class="choix">
+          {
+            s.rayons.map((r, i) => (
+              <label class="puce">
+                <input type="checkbox" name={s.interets} value={r} id={`s-rayon-${i}`} />
+                <span>{r}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <button type="submit" class="action blanc">
+        {s.prevenir}
+        <Icone nom="fleche" />
+      </button>
+      <p class="note">{t.formulaire.note}</p>
+    </form>
+  </section>
+
+  <section class="maintenant">
+    <div>
+      <h2>{s.maintenantTitre}</h2>
+      <p>{s.maintenantTexte}</p>
+    </div>
+    <a class="action encre" href={`https://wa.me/${CONTACT.whatsapp}`}>
+      <Icone nom="message" />
+      {t.pages.contact.bouton1}
+    </a>
+  </section>
+</Site>
+
+<style>
+  .bloc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    padding: 56px var(--marge);
+  }
+  .rayons {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rayon {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 120px;
+    padding: 20px;
+    border-radius: var(--rayon-m);
+    background: var(--gris-clair);
+  }
+  .rayon strong {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .badge {
+    position: absolute;
+    top: var(--espace-3);
+    right: var(--espace-3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--blanc);
+    color: var(--store-texte);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Soyez prévenu */
+  .notif {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    padding: 56px var(--marge);
+    background: var(--store);
+    color: var(--blanc);
+  }
+  .notif-texte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+  }
+  .notif-texte p {
+    font-size: 15px;
+    line-height: 24px;
+    opacity: 0.92;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+  }
+  label,
+  legend {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  input[type='text'] {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-s);
+    background: var(--blanc);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .choix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-2);
+  }
+  /* Cases à cocher présentées en pastilles */
+  .puce {
+    margin: 0;
+    cursor: pointer;
+  }
+  .puce input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .puce span {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 var(--espace-3);
+    border: 1px solid var(--contour-doux-sur-sombre);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .puce input:checked + span {
+    border-color: var(--blanc);
+    background: var(--blanc);
+    color: var(--store-texte);
+  }
+  .puce input:focus-visible + span {
+    outline: 3px solid var(--blanc);
+    outline-offset: 2px;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-2);
+    height: 48px;
+    padding: 0 var(--espace-4);
+    border: 0;
+    border-radius: var(--rayon-s);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .action:hover {
+    opacity: 0.88;
+  }
+  .blanc {
+    background: var(--blanc);
+    color: var(--noir);
+  }
+  .encre {
+    background: var(--noir);
+    color: var(--blanc);
+  }
+  .note {
+    font-size: 13px;
+    line-height: 19px;
+    opacity: 0.85;
+  }
+
+  /* Besoin de matériel maintenant */
+  .maintenant {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 56px var(--marge);
+    background: var(--gris-clair);
+  }
+  .maintenant div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+  }
+  .maintenant h2 {
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 600;
+  }
+  .maintenant p {
+    color: var(--etiquette);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .maintenant .action {
+    margin-top: var(--espace-2);
+  }
+
+  @media (min-width: 768px) {
+    .bloc,
+    .notif,
+    .maintenant {
+      padding: 72px 40px;
+    }
+    .rayons {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--espace-4);
+    }
+    .rayon {
+      min-height: 200px;
+      padding: var(--espace-4);
+    }
+    .rayon strong {
+      font-size: 20px;
+    }
+    .badge {
+      top: 20px;
+      right: 20px;
+    }
+    .action {
+      align-self: flex-start;
+    }
+  }
+  @media (min-width: 1024px) {
+    .bloc {
+      gap: 40px;
+      padding: 96px 48px;
+    }
+    .rayons {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .notif {
+      flex-direction: row;
+      gap: 96px;
+      padding: 96px 48px;
+    }
+    .notif-texte,
+    form {
+      flex: 1;
+    }
+    .notif-texte p {
+      font-size: 16px;
+      line-height: 26px;
+    }
+    .notif :global(h2) {
+      font-size: 44px;
+    }
+    .maintenant {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 64px 48px;
+    }
+    .maintenant h2 {
+      font-size: 28px;
+    }
+    .maintenant p {
+      font-size: 16px;
+    }
+    .maintenant .action {
+      align-self: center;
+      margin-top: 0;
+    }
+  }
+</style>

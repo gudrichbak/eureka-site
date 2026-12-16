@@ -102,6 +102,7 @@ const fr = {
     suivant: 'Projet suivant',
     devisTitre: 'Un projet, un événement ? Parlons-en.',
     devisTexte: 'Réponse en moins de 24 h. Vous pouvez aussi nous écrire directement sur WhatsApp.',
+    type: 'Type de projet',
     types: ['Film / pub', 'Photo', 'Design', 'Drone', 'Événement'],
   },
   storePage: {
@@ -328,6 +329,7 @@ const en: typeof fr = {
     suivant: 'Next project',
     devisTitre: "A project, an event? Let's talk.",
     devisTexte: 'We reply within 24 hours. You can also message us directly on WhatsApp.',
+    type: 'Project type',
     types: ['Film / commercial', 'Photo', 'Design', 'Drone', 'Event'],
   },
   storePage: {

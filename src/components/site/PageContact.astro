@@ -1,0 +1,407 @@
+---
+// Page Contact, d'après la maquette HF-Contact : coordonnées, adresse et horaires, formulaire de message.
+// Coordonnées et horaires : src/config.ts.
+import Site from '../../layouts/Site.astro';
+import Ouverture from './Ouverture.astro';
+import EnteteBloc from './EnteteBloc.astro';
+import Icone, { type NomIcone } from './Icone.astro';
+import ZoneProvisoire from './ZoneProvisoire.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { POLES } from '../../i18n/pages';
+import { CONTACT, HORAIRES } from '../../config';
+
+interface Props {
+  langue: Langue;
+}
+const { langue } = Astro.props;
+const t = TEXTES[langue];
+const c = t.contactPage;
+const f = t.formulaire;
+const haut = t.pages.contact;
+const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(haut.bouton2)}`;
+
+const cartes: { icone: NomIcone; titre: string; lignes: string[]; lien: string; action: string }[] = [
+  {
+    icone: 'message',
+    titre: c.whatsapp,
+    lignes: [CONTACT.telephones[0].affiche],
+    lien: `https://wa.me/${CONTACT.whatsapp}`,
+    action: c.ouvrirWhatsapp,
+  },
+  {
+    icone: 'telephone',
+    titre: c.telephone,
+    lignes: CONTACT.telephones.map((n) => n.affiche),
+    lien: `tel:${CONTACT.telephones[0].lien}`,
+    action: c.appeler,
+  },
+  { icone: 'email', titre: c.email, lignes: [CONTACT.email], lien: `mailto:${CONTACT.email}`, action: c.ecrire },
+];
+---
+
+<Site langue={langue} page="contact">
+  <Ouverture
+    titre={haut.titre}
+    sousTitre={haut.sousTitre}
+    surtitre={haut.surtitre}
+    boutons={[
+      { texte: haut.bouton1, lien: `https://wa.me/${CONTACT.whatsapp}`, genre: 'whatsapp', icone: 'message' },
+      { texte: haut.bouton2, lien: '#message', genre: 'verre' },
+    ]}
+    visuel={t.visuels.contact}
+    grand
+  />
+
+  <section class="bloc">
+    <EnteteBloc surtitre={c.coordonneesSurtitre} titre={c.coordonneesTitre} />
+    <div class="cartes">
+      {
+        cartes.map((carte) => (
+          <div class="carte">
+            <span class="pastille">
+              <Icone nom={carte.icone} taille={22} />
+            </span>
+            <strong>{carte.titre}</strong>
+            <span class="lignes">
+              {carte.lignes.map((l) => (
+                <span>{l}</span>
+              ))}
+            </span>
+            <a href={carte.lien}>
+              {carte.action}
+              <Icone nom="fleche" />
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="bloc trouver">
+    <ZoneProvisoire class="carte-plan" texte={c.carte} />
+    <div class="adresse">
+      <EnteteBloc surtitre={c.adresseSurtitre} titre={c.adresseTitre} />
+      <strong class="horaires-titre">{c.horaires}</strong>
+      <dl class="horaires">
+        {
+          HORAIRES.map((h) => (
+            <div>
+              <dt>{h.jours[langue]}</dt>
+              <dd>{h.heures[langue]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="rendez-vous">{c.rendezVous}</p>
+    </div>
+  </section>
+
+  <section class="message" id="message">
+    <div class="message-texte">
+      <h2>{c.messageTitre}</h2>
+      <p>{c.messageTexte}</p>
+      <ul>
+        {
+          c.atouts.map((a) => (
+            <li>
+              <Icone nom="coche" />
+              {a}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <form action={envoi} method="post" enctype="text/plain">
+      <div>
+        <label for="c-nom">{f.nom}</label>
+        <input id="c-nom" name={f.nom} type="text" autocomplete="name" required />
+      </div>
+      <div>
+        <label for="c-tel">{f.telephone}</label>
+        <input id="c-tel" name={f.telephone} type="tel" autocomplete="tel" required />
+      </div>
+      <div>
+        <label for="c-mail">{f.email}</label>
+        <input id="c-mail" name={f.email} type="email" autocomplete="email" />
+      </div>
+      <div>
+        <label for="c-pole">{c.pole}</label>
+        <select id="c-pole" name={c.pole}>
+          {POLES.map((p) => <option>{t.nav[p]}</option>)}
+          <option>{c.autre}</option>
+        </select>
+      </div>
+      <div>
+        <label for="c-date">{c.dateProjet}</label>
+        <input id="c-date" name={c.dateProjet} type="date" />
+      </div>
+      <div>
+        <label for="c-msg">{f.message}</label>
+        <textarea id="c-msg" name={f.message} rows="4"></textarea>
+      </div>
+      <label class="accord">
+        <input type="checkbox" name={c.accord} required />
+        {c.accord}
+      </label>
+      <button type="submit" class="envoyer">
+        {c.envoyer}
+        <Icone nom="fleche" />
+      </button>
+      <p class="note">{f.note}</p>
+    </form>
+  </section>
+</Site>
+
+<style>
+  .bloc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    padding: 56px var(--marge);
+  }
+
+  /* Coordonnées */
+  .cartes {
+    display: grid;
+    gap: 12px;
+  }
+  .carte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+    padding: var(--espace-4);
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-m);
+  }
+  .pastille {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: var(--espace-2);
+    border-radius: 50%;
+    background: var(--gris-clair);
+  }
+  .carte strong {
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .lignes {
+    display: flex;
+    flex-direction: column;
+    color: var(--etiquette);
+    overflow-wrap: anywhere;
+  }
+  .carte a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espace-1);
+    margin-top: var(--espace-2);
+    font-weight: 600;
+  }
+
+  /* Nous trouver */
+  .trouver :global(.carte-plan) {
+    min-height: 260px;
+    border-radius: var(--rayon-m);
+    background: var(--ligne);
+    color: var(--etiquette);
+  }
+  .adresse {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+  }
+  .horaires-titre {
+    margin-top: var(--espace-2);
+    font-weight: 600;
+  }
+  .horaires {
+    margin: 0;
+  }
+  .horaires div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espace-3);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ligne);
+    font-size: 15px;
+  }
+  .horaires dd {
+    margin: 0;
+    font-weight: 500;
+  }
+  .rendez-vous {
+    color: var(--etiquette);
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  /* Message */
+  .message {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    padding: 56px var(--marge);
+    background: var(--gris-clair);
+  }
+  .message-texte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+  }
+  .message h2 {
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  .message-texte p {
+    color: var(--etiquette);
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .message ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: var(--espace-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .message li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+    padding: var(--espace-4) 20px;
+    border-radius: 20px;
+    background: var(--blanc);
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-s);
+    background: var(--blanc);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+  }
+  textarea {
+    height: 96px;
+    padding: 12px 14px;
+    resize: vertical;
+  }
+  .accord {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    color: var(--etiquette);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  .accord input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--ink);
+  }
+  .envoyer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-2);
+    height: 48px;
+    padding: 0 var(--espace-4);
+    border: 0;
+    border-radius: var(--rayon-s);
+    background: var(--noir);
+    color: var(--blanc);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .envoyer:hover {
+    opacity: 0.88;
+  }
+  .note {
+    color: var(--etiquette);
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  @media (min-width: 768px) {
+    .bloc,
+    .message {
+      padding: 72px 40px;
+    }
+    .cartes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--espace-4);
+    }
+    .carte {
+      min-height: 230px;
+      padding: 28px;
+    }
+    .carte a {
+      margin-top: auto;
+    }
+    .envoyer {
+      align-self: flex-start;
+    }
+    form {
+      padding: var(--espace-5);
+    }
+  }
+  @media (min-width: 1024px) {
+    .bloc {
+      gap: 40px;
+      padding: 96px 48px;
+    }
+    .trouver {
+      flex-direction: row;
+      gap: var(--espace-6);
+    }
+    .trouver :global(.carte-plan) {
+      flex: 2;
+      height: 440px;
+    }
+    .adresse {
+      flex: 1;
+    }
+    .message {
+      flex-direction: row;
+      gap: 96px;
+      padding: 96px 48px;
+    }
+    .message-texte,
+    form {
+      flex: 1;
+    }
+    .message h2 {
+      font-size: 44px;
+    }
+    .message-texte p {
+      font-size: 16px;
+      line-height: 26px;
+    }
+  }
+</style>
