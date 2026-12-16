@@ -575,11 +575,21 @@ const fleche = 'M9 18l6-6-6-6';
     h2 {
       font-size: 40px;
     }
+    /* Maquette modifiée : section de 680 px, photo de 520 px de haut */
     .histoire {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 96px;
       align-items: center;
+      min-height: 680px;
+      padding-block: 80px;
+    }
+    .histoire :global(.photo) {
+      aspect-ratio: auto;
+      height: 520px;
+    }
+    .paragraphes {
+      line-height: 29px;
     }
     .colonne {
       gap: 28px;
