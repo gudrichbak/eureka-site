@@ -1,0 +1,52 @@
+# Textes de la page Design (français). Garder les noms à gauche des « : » et les tirets.
+pole: design
+langue: fr
+
+services:
+  titre: "Ce que nous faisons"
+  liste:
+    - nom: "Identité visuelle"
+      texte: "Logo, charte graphique, cartes de visite."
+    - nom: "Flyers et affiches"
+      texte: "Événements, concerts, promotions, menus."
+    - nom: "Livres et édition"
+      texte: "Couvertures, mise en page, magazines."
+    - nom: "Apps et sites web"
+      texte: "Maquettes d'interfaces mobiles et web."
+    - nom: "Réseaux sociaux"
+      texte: "Visuels et gabarits pour vos publications."
+
+realisations:
+  titre: "Projets"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Identité"
+    - "Print"
+    - "Édition"
+    - "Apps et web"
+    - "Réseaux sociaux"
+
+methode:
+  titre: "Comment ça se passe"
+  etapes:
+    - nom: "Brief"
+      texte: "Votre message, votre public, vos contraintes."
+    - nom: "Pistes créatives"
+      texte: "Plusieurs propositions pour choisir une direction."
+    - nom: "Ajustements"
+      texte: "Des allers-retours inclus pour affiner."
+    - nom: "Livraison"
+      texte: "Fichiers print et web, avec les sources."
+
+devis:
+  titre: "Parlez-nous de votre projet"
+  type: "Type de projet"
+  types:
+    - "Identité visuelle"
+    - "Flyer / affiche"
+    - "Livre / édition"
+    - "App / site web"
+    - "Réseaux sociaux"
+  lieu: false
+  date: false

@@ -16,8 +16,9 @@ const formules = defineCollection({
         nom_en: z.string(),
         /** En FCFA, chiffres seulement. Vide = « Sur devis » */
         prix: z.number().int().positive().nullable(),
-        inclus_fr: z.string().nullable(),
-        inclus_en: z.string().nullable(),
+        /** Ce qui est compris dans la formule : une ligne par tiret */
+        inclus_fr: z.array(z.string()).default([]),
+        inclus_en: z.array(z.string()).default([]),
       }),
     ),
   }),
@@ -98,4 +99,29 @@ const apropos = defineCollection({
   }),
 });
 
-export const collections = { formules, realisations, pages, apropos };
+/** Textes des pages pôles, un fichier par pôle et par langue : src/content/poles/films-fr.yaml... */
+const elements = z.array(z.object({ nom: z.string(), texte: z.string() })).min(1);
+const poles = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/poles' }),
+  schema: z.object({
+    pole: z.enum(['films', 'photos', 'design', 'skypixel']),
+    langue: z.enum(['fr', 'en']),
+    services: z.object({ titre: z.string(), liste: elements }),
+    realisations: z.object({
+      titre: z.string(),
+      /** Les filtres : chaque réalisation choisit l'une de ces catégories */
+      categories: z.array(z.string()).min(1),
+    }),
+    methode: z.object({ titre: z.string(), etapes: elements }),
+    devis: z.object({
+      titre: z.string(),
+      type: z.string(),
+      types: z.array(z.string()).min(1),
+      /** Champs en plus dans le formulaire */
+      lieu: z.boolean().default(false),
+      date: z.boolean().default(false),
+    }),
+  }),
+});
+
+export const collections = { formules, realisations, pages, apropos, poles };

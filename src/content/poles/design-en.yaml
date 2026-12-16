@@ -1,0 +1,52 @@
+# Textes de la page Design (anglais). Garder les noms à gauche des « : » et les tirets.
+pole: design
+langue: en
+
+services:
+  titre: "What we do"
+  liste:
+    - nom: "Brand identity"
+      texte: "Logo, brand guidelines, business cards."
+    - nom: "Flyers and posters"
+      texte: "Events, concerts, promotions, menus."
+    - nom: "Books and publishing"
+      texte: "Covers, layout, magazines."
+    - nom: "Apps and websites"
+      texte: "Mobile and web interface designs."
+    - nom: "Social media"
+      texte: "Visuals and templates for your posts."
+
+realisations:
+  titre: "Projects"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Identity"
+    - "Print"
+    - "Publishing"
+    - "Apps and web"
+    - "Social media"
+
+methode:
+  titre: "How it works"
+  etapes:
+    - nom: "Brief"
+      texte: "Your message, your audience, your constraints."
+    - nom: "Creative directions"
+      texte: "Several proposals to choose a direction."
+    - nom: "Revisions"
+      texte: "Rounds of revisions included to fine-tune."
+    - nom: "Delivery"
+      texte: "Print and web files, with the sources."
+
+devis:
+  titre: "Tell us about your project"
+  type: "Project type"
+  types:
+    - "Brand identity"
+    - "Flyer / poster"
+    - "Book / publishing"
+    - "App / website"
+    - "Social media"
+  lieu: false
+  date: false

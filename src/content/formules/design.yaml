@@ -1,20 +1,39 @@
 # Eureka Design : prix « à partir de », en FCFA.
-# Écrire le prix en chiffres, sans espace ni « FCFA » : 25000
+# Écrire le prix en chiffres, sans espace ni « FCFA » : 30000
 # Laisser vide pour afficher « Sur devis ».
+# « inclus » : une ligne par tiret, en français puis en anglais.
 pole: design
 formules:
-  - nom_fr: Flyer ou affiche
-    nom_en: Flyer or poster
+  - nom_fr: "Flyer ou affiche"
+    nom_en: "Flyer or poster"
     prix:
     inclus_fr:
+      - "1 visuel recto"
+      - "Ajustements inclus"
+      - "Fichiers print et réseaux"
     inclus_en:
-  - nom_fr: Identité visuelle
-    nom_en: Brand identity
+      - "1 single-sided design"
+      - "Revisions included"
+      - "Print and social media files"
+  - nom_fr: "Identité visuelle"
+    nom_en: "Brand identity"
     prix:
     inclus_fr:
+      - "Logo et déclinaisons"
+      - "Mini-charte graphique"
+      - "Cartes de visite"
     inclus_en:
-  - nom_fr: Pack réseaux sociaux
-    nom_en: Social media pack
+      - "Logo and variations"
+      - "Mini brand guidelines"
+      - "Business cards"
+  - nom_fr: "Pack réseaux sociaux"
+    nom_en: "Social media pack"
     prix:
     inclus_fr:
+      - "Visuels chaque mois"
+      - "Gabarits modifiables"
+      - "Calendrier de publication"
     inclus_en:
+      - "Monthly visuals"
+      - "Editable templates"
+      - "Posting calendar"

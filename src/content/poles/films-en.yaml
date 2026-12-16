@@ -1,0 +1,52 @@
+# Textes de la page Films (anglais). Garder les noms à gauche des « : » et les tirets.
+pole: films
+langue: en
+
+services:
+  titre: "What we do"
+  liste:
+    - nom: "Commercials and spots"
+      texte: "For TV, the web and social media."
+    - nom: "Corporate films"
+      texte: "Showcase your company, your teams, your projects."
+    - nom: "Short films"
+      texte: "From writing the script to release."
+    - nom: "Reels and short content"
+      texte: "Vertical formats for Instagram and TikTok."
+    - nom: "Event coverage"
+      texte: "Concerts, weddings, conferences, launches."
+
+realisations:
+  titre: "Our work"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Commercials"
+    - "Corporate"
+    - "Short films"
+    - "Reels"
+    - "Events"
+
+methode:
+  titre: "How it works"
+  etapes:
+    - nom: "Brief and idea"
+      texte: "We listen to your needs and suggest a concept."
+    - nom: "Writing and preparation"
+      texte: "Script, location scouting, casting, schedule."
+    - nom: "Shooting"
+      texte: "Crew, cameras, lighting and sound on site."
+    - nom: "Editing and delivery"
+      texte: "Color grading, sound, subtitles, every format."
+
+devis:
+  titre: "Tell us about your film"
+  type: "Project type"
+  types:
+    - "Commercial"
+    - "Corporate film"
+    - "Short film"
+    - "Reel"
+    - "Event"
+  lieu: false
+  date: false
