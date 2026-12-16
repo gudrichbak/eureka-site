@@ -24,7 +24,11 @@ const devis = PAGES.contact[langue] + '#message';
   <nav class="poles" aria-label={t.menuPrincipal}>
     {
       POLES.map((p) => (
-        <a href={PAGES[p][langue]} aria-current={p === page ? 'page' : undefined}>
+        <a
+          href={PAGES[p][langue]}
+          aria-current={p === page ? 'page' : undefined}
+          style={p === page ? `--actif: var(--${p})` : undefined}
+        >
           {t.nav[p]}
         </a>
       ))
@@ -194,9 +198,12 @@ const devis = PAGES.contact[langue] + '#message';
       padding: 9px 16px;
       border-radius: 999px;
     }
-    .poles a:hover,
-    .poles a[aria-current] {
+    .poles a:hover {
       background: var(--survol-sur-sombre);
+    }
+    /* Page en cours : pastille à la couleur du pôle, voile blanc pour À propos */
+    .poles a[aria-current] {
+      background: var(--actif, var(--survol-sur-sombre));
     }
     .actions {
       justify-self: end;

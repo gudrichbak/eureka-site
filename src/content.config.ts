@@ -47,13 +47,55 @@ const realisations = defineCollection({
     }),
 });
 
-/** Pages de texte rédigé (à propos, mentions légales), un fichier par langue dans src/content/pages/. */
+/** Pages de texte rédigé (mentions légales), un fichier par langue dans src/content/pages/. */
 const pages = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/pages' }),
   schema: z.object({
-    page: z.enum(['mentions', 'apropos']),
+    page: z.enum(['mentions']),
     langue: z.enum(['fr', 'en']),
   }),
 });
 
-export const collections = { formules, realisations, pages };
+/** Textes de la page À propos, un fichier par langue : src/content/pages/a-propos-fr.yaml et a-propos-en.yaml. */
+const bloc = { surtitre: z.string(), titre: z.string() };
+const apropos = defineCollection({
+  loader: glob({ pattern: 'a-propos-*.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    langue: z.enum(['fr', 'en']),
+    ouverture: z.object({
+      surtitre: z.string(),
+      /** Une ligne du titre par tiret */
+      titre: z.array(z.string()).min(1),
+      texte: z.string(),
+      bouton_contact: z.string(),
+      bouton_poles: z.string(),
+      visuel: z.string(),
+    }),
+    histoire: z.object({ ...bloc, paragraphes: z.array(z.string()).min(1), visuel: z.string() }),
+    guide: z.object({
+      ...bloc,
+      mission: z.object({ surtitre: z.string(), texte: z.string() }),
+      vision: z.object({ surtitre: z.string(), texte: z.string() }),
+      valeurs: z.array(z.object({ nom: z.string(), texte: z.string() })).min(1),
+    }),
+    poles: z.object({
+      ...bloc,
+      texte: z.string(),
+      decouvrir: z.string(),
+      films: z.string(),
+      photos: z.string(),
+      design: z.string(),
+      skypixel: z.string(),
+      store: z.string(),
+    }),
+    methode: z.object({ ...bloc, etapes: z.array(z.object({ nom: z.string(), texte: z.string() })).min(1) }),
+    equipe: z.object({
+      ...bloc,
+      texte: z.string(),
+      membres: z.array(z.object({ nom: z.string(), role: z.string(), citation: z.string(), photo: z.string() })),
+    }),
+    appel: z.object({ titre: z.string(), texte: z.string() }),
+  }),
+});
+
+export const collections = { formules, realisations, pages, apropos };

@@ -1,0 +1,83 @@
+# Textes de la page À propos, en français. Version anglaise : a-propos-en.yaml.
+# On peut changer les textes librement ; garder les noms à gauche des « : » et les tirets des listes.
+langue: fr
+
+ouverture:
+  surtitre: À propos
+  titre:
+    - Eureka,
+    - more than creation
+  texte: "Studio créatif basé à Brazzaville. Films, photos, design, prises de vue par drone et matériel : nous donnons vie à vos histoires, à vos événements, à vos marques."
+  bouton_contact: Travaillons ensemble
+  bouton_poles: Découvrir nos pôles
+  visuel: L'équipe Eureka en tournage
+
+histoire:
+  surtitre: Notre histoire
+  titre: Une agence créative née congolaise
+  paragraphes:
+    - "Eureka est née d'une conviction simple : chaque histoire, chaque événement et chaque marque mérite des images à la hauteur de ses ambitions et des standards internationaux."
+    - Fondée à Brazzaville, l'agence réunit aujourd'hui des réalisateurs, photographes, designers et pilotes de drone autour d'une même exigence de qualité.
+    - "Entreprises, institutions, artistes ou particuliers : nous accompagnons chaque client de l'idée à la livraison, avec un seul interlocuteur pour tous les métiers de l'image."
+  visuel: Photo d'équipe ou de plateau
+
+guide:
+  surtitre: Ce qui nous guide
+  titre: Mission, vision et valeurs
+  mission:
+    surtitre: Notre mission
+    texte: Donner vie à vos histoires, à vos événements et à vos marques avec des images qui marquent les esprits.
+  vision:
+    surtitre: Notre vision
+    texte: Devenir la référence créative, en alliant savoir-faire local et standards internationaux.
+  valeurs:
+    - nom: Créativité
+      texte: Chaque projet part d'une idée forte, pensée pour votre public.
+    - nom: Exigence
+      texte: Un soin du détail, de la préparation jusqu'à la livraison.
+    - nom: Proximité
+      texte: Une équipe à Brazzaville, disponible et à l'écoute.
+    - nom: Fiabilité
+      texte: Des délais tenus et un seul interlocuteur pour tout le projet.
+
+poles:
+  surtitre: Nos pôles
+  titre: Cinq métiers, une seule équipe
+  texte: Chaque pôle a son expertise. Ensemble, ils couvrent tout ce dont votre projet a besoin, de l'idée à la diffusion.
+  decouvrir: Découvrir
+  films: Films institutionnels, publicités, clips, captation d'événements.
+  photos: Reportages, portraits, produits et couverture d'événements.
+  design: Identité visuelle, supports print et contenus pour les réseaux.
+  skypixel: Prises de vue aériennes par drone, photo et vidéo.
+  store: Vente de matériel audiovisuel. Bientôt disponible.
+
+methode:
+  surtitre: Notre méthode
+  titre: Comment nous travaillons
+  etapes:
+    - nom: Écoute
+      texte: Nous comprenons vos objectifs, votre public et vos contraintes.
+    - nom: Conception
+      texte: Nous proposons une idée, un plan de production et un devis clair.
+    - nom: Production
+      texte: "Tournage, prise de vue, design ou vol drone : nos équipes réalisent."
+    - nom: Livraison
+      texte: Montage, retouches, formats adaptés à chaque canal, dans les délais.
+
+equipe:
+  surtitre: L'équipe
+  titre: Les visages derrière Eureka
+  texte: "Deux cofondateurs, une même ambition : faire rayonner la création congolaise."
+  membres:
+    - nom: Eureka Moumbouolo
+      role: Cofondateur · CEO
+      citation: "« Créer avec audace, livrer avec rigueur : c'est ainsi que nous bâtissons des marques qui comptent. »"
+      photo: Photo Eureka
+    - nom: Gud Rich Bakoua
+      role: Cofondateur · COO
+      citation: "« Des process solides, des délais tenus : la réactivité d'une équipe professionnelle, l'exigence des standards internationaux. »"
+      photo: Photo Gud Rich
+
+appel:
+  titre: Un projet en tête ?
+  texte: Parlons-en. Nous répondons sous 24 h.
