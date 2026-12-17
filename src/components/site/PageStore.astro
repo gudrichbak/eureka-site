@@ -78,7 +78,8 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
   </section>
 
   <div class="corps">
-  <section class="bloc">
+  <!-- Rayons : sur téléphone seulement, la maquette ordinateur les a retirés -->
+  <section class="bloc mobile">
     <EnteteBloc surtitre={s.rayonsSurtitre} titre={s.rayonsTitre} texte={s.rayonsTexte} couleur="var(--store-texte)" />
     <ul class="rayons">
       {

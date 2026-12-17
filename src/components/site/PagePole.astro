@@ -119,24 +119,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       gris
     />
 
-    <!-- Notre méthode -->
-    <section class="bloc methode">
-      <EnteteBloc surtitre={t.blocs.methode} titre={d.methode.titre} couleur="var(--couleur-texte)" />
-      <ol class="etapes">
-        {
-          d.methode.etapes.map((e, i) => (
-            <li>
-              <span class="numero">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <strong>{e.nom}</strong>
-                <span>{e.texte}</span>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-
     <!-- Formules -->
     <section class="bloc gris formules-bloc">
       <EnteteBloc surtitre={t.blocs.tarifs} titre={t.formulesTitre} texte={t.formulesTexte} couleur="var(--couleur-texte)" />
@@ -170,6 +152,24 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
         }
       </div>
     </section>
+    <!-- Notre méthode -->
+    <section class="bloc methode">
+      <EnteteBloc surtitre={t.blocs.methode} titre={d.methode.titre} couleur="var(--couleur-texte)" />
+      <ol class="etapes">
+        {
+          d.methode.etapes.map((e, i) => (
+            <li>
+              <span class="numero">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <strong>{e.nom}</strong>
+                <span>{e.texte}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
   </div>
 
   <BlocDevis

@@ -1049,8 +1049,9 @@ const portraits = [
       justify-content: space-between;
       min-height: 221px;
     }
-    .rangee.inverse .panneau {
-      order: 2;
+    /* Mission et valeurs : panneau à gauche, dessin à droite ; vision : l'inverse (maquette) */
+    .rangee:not(.inverse) .panneau {
+      order: -1;
     }
     .dessin {
       position: static;
