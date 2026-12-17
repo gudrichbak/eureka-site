@@ -21,7 +21,7 @@ interface Props {
   /** Logo du pôle, affiché au-dessus du titre */
   logo?: ImageMetadata;
   logoAlt?: string;
-  /** Couleur du pôle (variable CSS) : liseré du bas et bouton plein */
+  /** Couleur du pôle (variable CSS) : bouton plein */
   couleur?: string;
   boutons?: Bouton[];
   /** Ce qui ira en fond, affiché dans la zone provisoire */
@@ -96,10 +96,6 @@ const {
     min-height: 420px;
     justify-content: center;
     padding-bottom: 64px;
-  }
-  /* Liseré de la couleur du pôle en bas du visuel */
-  .avec-couleur {
-    border-bottom: 6px solid var(--couleur);
   }
   .ouverture :global(.fond) {
     position: absolute;

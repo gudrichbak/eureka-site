@@ -1,0 +1,815 @@
+---
+// Haut de page clair des pôles Photos, Design et Skypixel, d'après les maquettes High-fi.
+// Chaque pôle a sa mise en page : portrait et grand mot pour Photos, colonne verticale pour Design,
+// drone détouré et chiffres pour Skypixel.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { RESEAUX } from '../../config';
+import logoPhotos from '../../assets/logos/photos-couleur.png';
+import logoDesign from '../../assets/logos/design-couleur.png';
+import logoSkypixel from '../../assets/logos/skypixel-couleur.png';
+import portrait from '../../assets/images/photos/portrait-studio.jpg';
+import designPhare from '../../assets/images/accueil/design-phare.jpg';
+import designApps from '../../assets/images/accueil/design-apps.jpg';
+import designFlyers from '../../assets/images/accueil/design-flyers.jpg';
+import designLivres from '../../assets/images/accueil/design-livres.jpg';
+import drone from '../../assets/images/skypixel/drone.png';
+
+interface Props {
+  langue: Langue;
+  pole: 'photos' | 'design' | 'skypixel';
+}
+const { langue, pole } = Astro.props;
+const t = TEXTES[langue];
+const haut = t.pages[pole];
+const h = t.heros;
+const nom = `Eureka ${t.nav[pole]}`;
+
+// Skypixel : « À partir de » reprend le plus petit prix des formules
+const [prix] = await getCollection('formules', (f) => f.data.pole === 'skypixel');
+const montants = (prix?.data.formules ?? []).map((f) => f.prix).filter((n): n is number => Boolean(n));
+const minimum = montants.length ? Math.min(...montants) : 0;
+const aPartir = minimum
+  ? `${t.aPartirDe} ${new Intl.NumberFormat(langue === 'fr' ? 'fr-FR' : 'en-US').format(minimum)} FCFA`
+  : t.surDevis;
+
+const vignettes = [designApps, designFlyers, designLivres];
+const abreges: Record<string, string> = { Instagram: 'Ig', Facebook: 'Fb', TikTok: 'Tt', LinkedIn: 'In', YouTube: 'Yt' };
+const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
+---
+
+{
+  pole === 'photos' && (
+    <section class="haut photos">
+      <span class="filigrane" aria-hidden="true">
+        <span class="court">Ph</span>
+        <span class="long">Photos</span>
+      </span>
+      <Image class="portrait" src={portrait} alt="" width={1040} loading="eager" />
+      <div class="contenu">
+        <Image class="logo ordi" src={logoPhotos} alt={nom} width={340} loading="eager" />
+        <span class="surtitre">{h.photos.surtitre}</span>
+        <h1>{haut.titre}</h1>
+        <div class="presentation ordi">
+          <span class="surtitre">{h.photos.presentation}</span>
+        </div>
+        <p>
+          <span class="mobile">{haut.sousTitre}</span>
+          <span class="ordi">{h.photos.texte}</span>
+        </p>
+        <div class="boutons">
+          <a class="action plein" href="#realisations">{haut.bouton1}</a>
+          <a class="action ligne" href="#devis">
+            <span class="mobile">{h.photos.boutonCourt}</span>
+            <span class="ordi">{haut.bouton2}</span>
+          </a>
+        </div>
+      </div>
+      <ul class="reseaux ordi">
+        {reseaux.map((r) => <li>{r.url ? <a href={r.url}>{r.nom}</a> : r.nom}</li>)}
+      </ul>
+    </section>
+  )
+}
+
+{
+  pole === 'design' && (
+    <section class="haut design">
+      <span class="filigrane ordi" aria-hidden="true">
+        DE
+        <br />
+        SIGN
+      </span>
+      <ul class="reseaux ordi">
+        {reseaux.map((r) => (
+          <li>
+            {r.url ? (
+              <a href={r.url} aria-label={r.nom}>
+                {abreges[r.nom]}
+              </a>
+            ) : (
+              <span title={r.nom}>{abreges[r.nom]}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="colonne">
+        <span class="mot" aria-hidden="true">
+          <span class="ombre">Design</span>
+          <span class="plein-mot">Design</span>
+        </span>
+        <span class="compteur ordi" aria-hidden="true">
+          <span>01</span>
+          <span class="trait" />
+          <span>05</span>
+        </span>
+        <div class="visuel">
+          <Image class="image" src={designPhare} alt="" width={680} loading="eager" />
+          <span class="carre" aria-hidden="true" />
+        </div>
+        <span class="etiquette ordi" aria-hidden="true">{h.design.etiquette}</span>
+      </div>
+      <div class="contenu">
+        <Image class="logo" src={logoDesign} alt={nom} width={280} loading="eager" />
+        <h1>{haut.titre}</h1>
+        <p class="ordi">{haut.sousTitre}</p>
+        <div class="boutons">
+          <a class="action ligne" href="#realisations">{haut.bouton1}</a>
+          <a class="action plein" href="#devis">{haut.bouton2}</a>
+        </div>
+        <div class="vignettes">
+          {vignettes.map((v) => (
+            <Image class="vignette" src={v} alt="" width={300} />
+          ))}
+        </div>
+        <a class="defiler ordi" href="#realisations">
+          {h.design.defiler}
+          <span class="trait" />
+        </a>
+      </div>
+    </section>
+  )
+}
+
+{
+  pole === 'skypixel' && (
+    <section class="haut skypixel">
+      <span class="panneau" aria-hidden="true" />
+      <span class="filigrane ordi" aria-hidden="true">
+        SKYPIXEL
+      </span>
+      <div class="contenu">
+        <Image class="logo" src={logoSkypixel} alt={nom} width={260} loading="eager" />
+        <h1>
+          {h.skypixel.titre} <span>{h.skypixel.titreFin}</span>
+        </h1>
+        <p>{haut.sousTitre}</p>
+        <a class="action ligne ordi" href="#realisations">{haut.bouton1}</a>
+      </div>
+      <Image class="drone" src={drone} alt="" width={1240} loading="eager" />
+      <ul class="chiffres">
+        {h.skypixel.chiffres.map((c) => (
+          <li>
+            <strong>
+              {c.valeur}
+              {c.unite && <small>{c.unite}</small>}
+            </strong>
+            <span>{c.texte}</span>
+          </li>
+        ))}
+      </ul>
+      <a class="action ligne mobile voler" href="#realisations">{haut.bouton1}</a>
+      <a class="reserver" href="#devis">
+        <strong>{haut.bouton2}</strong>
+        <span>{aPartir}</span>
+      </a>
+    </section>
+  )
+}
+
+<style>
+  .haut {
+    position: relative;
+    min-height: 720px;
+    padding-top: 64px;
+    overflow: hidden;
+    background: var(--blanc);
+    color: var(--ink);
+  }
+  /* Éléments propres au téléphone ou à l'ordinateur */
+  @media (max-width: 1023px) {
+    .haut .ordi {
+      display: none !important;
+    }
+  }
+  @media (min-width: 1024px) {
+    .haut .mobile {
+      display: none !important;
+    }
+  }
+  h1 {
+    font-weight: 700;
+  }
+  .surtitre {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+  }
+  p {
+    margin: 0;
+    color: var(--etiquette);
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .haut :global(.logo) {
+    align-self: flex-start;
+    width: auto;
+  }
+  .filigrane {
+    position: absolute;
+    line-height: 1;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .reseaux {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--etiquette);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Boutons */
+  .boutons {
+    display: flex;
+    gap: 10px;
+  }
+  .action {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 8px;
+    border: 1.5px solid transparent;
+    border-radius: var(--rayon-s);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .action:hover {
+    opacity: 0.88;
+  }
+  .ligne {
+    border-color: var(--ink);
+  }
+  .plein {
+    background: var(--couleur);
+    color: var(--blanc);
+  }
+
+  /* ---------- Photos ---------- */
+  .photos {
+    --couleur: var(--photos);
+  }
+  .photos :global(.portrait) {
+    position: relative;
+    display: block;
+    width: min(300px, 80vw);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+  .photos .filigrane {
+    top: 120px;
+    left: 250px;
+    color: var(--photos-pale);
+    font-size: 150px;
+  }
+  .photos .long {
+    display: none;
+  }
+  .photos .contenu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px var(--marge) 40px;
+  }
+  .photos .surtitre {
+    color: var(--photos);
+  }
+  .photos h1 {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.01em;
+  }
+  .photos .boutons {
+    margin-top: 28px;
+  }
+
+  /* ---------- Design ---------- */
+  .design {
+    --couleur: var(--design);
+  }
+  .design .colonne {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    padding-right: var(--marge);
+  }
+  .design .visuel {
+    position: relative;
+    width: min(306px, 78vw);
+    height: 300px;
+  }
+  .design .visuel :global(.image) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .design .carre {
+    position: absolute;
+    bottom: 8px;
+    left: 16px;
+    width: 24px;
+    height: 24px;
+    background: var(--design);
+  }
+  .design .mot {
+    position: absolute;
+    bottom: 14px;
+    left: var(--marge);
+    font-size: 70px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .design .mot span {
+    display: block;
+  }
+  .design .ombre {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    color: var(--design-ombre);
+  }
+  .design .plein-mot {
+    position: relative;
+  }
+  .design .contenu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px var(--marge) 28px;
+  }
+  .design :global(.logo) {
+    height: 40px;
+  }
+  .design h1 {
+    font-size: 26px;
+    line-height: 31px;
+    font-weight: 600;
+  }
+  .design .vignettes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    order: 2;
+    margin-top: 8px;
+  }
+  .design .vignettes :global(.vignette) {
+    width: 100%;
+    height: 96px;
+    object-fit: cover;
+  }
+  .design .boutons {
+    order: 3;
+    margin-top: 16px;
+  }
+  .design .action {
+    height: 44px;
+  }
+
+  /* ---------- Skypixel ---------- */
+  .skypixel {
+    --couleur: var(--skypixel);
+    display: flex;
+    flex-direction: column;
+    padding-top: 88px;
+  }
+  .skypixel .panneau {
+    position: absolute;
+    top: 250px;
+    right: 0;
+    left: 45%;
+    height: 224px;
+    background: var(--skypixel-fond);
+  }
+  .skypixel .contenu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 var(--marge);
+  }
+  .skypixel :global(.logo) {
+    height: 40px;
+  }
+  .skypixel h1 {
+    font-size: 34px;
+    line-height: 38px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .skypixel h1 span {
+    font-weight: 400;
+  }
+  .skypixel p {
+    color: var(--ink);
+  }
+  .skypixel :global(.drone) {
+    position: relative;
+    align-self: center;
+    width: min(340px, 88vw);
+    height: auto;
+    margin: 12px 0;
+  }
+  .chiffres {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0 var(--marge);
+    list-style: none;
+  }
+  .chiffres li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .chiffres strong {
+    font-size: 26px;
+    line-height: 1;
+    font-weight: 700;
+  }
+  .chiffres small {
+    margin-left: 3px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .chiffres span {
+    color: var(--etiquette);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .skypixel .voler {
+    flex: none;
+    height: 44px;
+    margin: 24px var(--marge) 16px;
+  }
+  .reserver {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    height: 96px;
+    margin-top: auto;
+    padding: 0 24px;
+    background: var(--skypixel-texte);
+    color: var(--blanc);
+  }
+  .reserver strong {
+    font-size: 19px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .reserver span {
+    font-size: 12px;
+    opacity: 0.85;
+  }
+
+  @media (min-width: 768px) {
+    .haut {
+      padding-top: 76px;
+    }
+    .action {
+      flex: none;
+      padding: 0 22px;
+      font-size: 15px;
+    }
+    .photos :global(.portrait) {
+      width: 380px;
+    }
+    .photos .boutons,
+    .design .boutons {
+      justify-content: flex-start;
+    }
+    .photos .contenu,
+    .design .contenu,
+    .skypixel .contenu,
+    .chiffres {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+    .design .colonne {
+      padding-right: 40px;
+    }
+    .design .vignettes {
+      max-width: 480px;
+    }
+    .design .vignettes :global(.vignette) {
+      height: 140px;
+    }
+    .skypixel .voler {
+      align-self: flex-start;
+      margin-left: 40px;
+    }
+  }
+
+  /* Ordinateur : mises en page des maquettes desktop */
+  @media (min-width: 1024px) {
+    .haut {
+      height: 720px;
+      min-height: 0;
+    }
+
+    /* Photos : portrait à gauche sur toute la hauteur, texte à droite */
+    .photos {
+      display: grid;
+      grid-template-columns: min(520px, 40%) minmax(0, 1fr);
+    }
+    .photos :global(.portrait) {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .photos .court {
+      display: none;
+    }
+    .photos .long {
+      display: inline;
+    }
+    .photos .filigrane {
+      top: 150px;
+      left: 67%;
+      font-size: 300px;
+      letter-spacing: -0.04em;
+    }
+    .photos .contenu {
+      justify-content: center;
+      gap: 18px;
+      max-width: 640px;
+      padding: 0 48px 40px 80px;
+    }
+    .photos :global(.logo) {
+      height: 60px;
+    }
+    .photos h1 {
+      font-size: 60px;
+      line-height: 66px;
+      letter-spacing: -0.02em;
+    }
+    .photos .presentation {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .photos .presentation::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--ligne);
+    }
+    .photos p {
+      max-width: 420px;
+      font-size: 16px;
+      line-height: 26px;
+    }
+    .photos .boutons {
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .photos .reseaux {
+      position: absolute;
+      right: 40px;
+      bottom: 32px;
+      display: flex;
+      gap: 20px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Design : réseaux, grand mot vertical et visuel à gauche, texte et vignettes à droite */
+    .design {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding-right: 48px;
+      padding-left: 48px;
+    }
+    .design .filigrane {
+      bottom: -40px;
+      left: 57%;
+      color: var(--design-pale);
+      font-size: 120px;
+      line-height: 0.9;
+      font-weight: 800;
+    }
+    .design .reseaux {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      width: 24px;
+      font-size: 12px;
+    }
+    .design .reseaux li {
+      transform: rotate(-90deg);
+    }
+    .design .colonne {
+      flex: 0 1 560px;
+      align-items: flex-end;
+      gap: 24px;
+      padding: 44px 0 0;
+    }
+    .design .mot {
+      position: relative;
+      bottom: 120px;
+      left: auto;
+      font-size: 118px;
+      line-height: 1;
+    }
+    .design .ombre {
+      top: 14px;
+      left: 12px;
+    }
+    .design .compteur {
+      position: absolute;
+      bottom: 104px;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--etiquette);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .design .compteur span:first-child {
+      color: var(--ink);
+    }
+    .design .trait {
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--gris-sur-sombre);
+    }
+    .design .visuel {
+      flex: 0 1 340px;
+      height: 100%;
+    }
+    .design .carre {
+      bottom: 40px;
+      left: 18px;
+      width: 40px;
+      height: 40px;
+    }
+    .design .etiquette {
+      align-self: center;
+      color: var(--etiquette);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      white-space: nowrap;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    .design .contenu {
+      flex: 0 1 440px;
+      gap: 16px;
+      padding: 40px 0 0;
+    }
+    .design :global(.logo) {
+      height: 50px;
+    }
+    .design h1 {
+      font-size: 40px;
+      line-height: 46px;
+      letter-spacing: -0.01em;
+    }
+    .design p {
+      max-width: 360px;
+      font-size: 15px;
+      line-height: 24px;
+    }
+    .design .boutons {
+      order: 0;
+      margin-top: 4px;
+    }
+    .design .action {
+      height: 42px;
+      padding: 0 18px;
+      font-size: 14px;
+    }
+    .design .vignettes {
+      order: 0;
+      gap: 16px;
+      max-width: none;
+      margin-top: 32px;
+    }
+    .design .vignettes :global(.vignette) {
+      height: 190px;
+    }
+    .design .defiler {
+      position: absolute;
+      right: 48px;
+      bottom: 34px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .design .defiler .trait {
+      background: var(--ink);
+    }
+
+    /* Skypixel : texte à gauche, panneau clair et drone à droite, bloc de réservation en bas */
+    .skypixel {
+      display: block;
+      padding: 0;
+    }
+    .skypixel .panneau {
+      top: 0;
+      bottom: 0;
+      left: auto;
+      width: 30%;
+      height: auto;
+    }
+    .skypixel .filigrane {
+      top: 250px;
+      left: 30px;
+      color: var(--skypixel-pale);
+      font-size: 230px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .skypixel .contenu {
+      position: absolute;
+      top: 200px;
+      left: 96px;
+      z-index: 1;
+      width: 480px;
+      gap: 18px;
+      padding: 0;
+    }
+    .skypixel :global(.logo) {
+      height: 52px;
+    }
+    .skypixel h1 {
+      font-size: 58px;
+      line-height: 62px;
+      letter-spacing: -0.02em;
+    }
+    .skypixel p {
+      font-size: 19px;
+      line-height: 28px;
+    }
+    .skypixel .contenu .action {
+      align-self: flex-start;
+      margin-top: 6px;
+    }
+    .skypixel :global(.drone) {
+      position: absolute;
+      top: 130px;
+      right: 8%;
+      width: min(620px, 48%);
+      margin: 0;
+    }
+    .chiffres {
+      position: absolute;
+      top: 600px;
+      left: 96px;
+      width: 480px;
+      gap: 0;
+      padding: 0;
+    }
+    .chiffres li {
+      align-items: center;
+      text-align: center;
+    }
+    .chiffres li + li {
+      border-left: 1px solid var(--ligne);
+    }
+    .chiffres strong {
+      font-size: 30px;
+    }
+    .chiffres small {
+      font-size: 16px;
+    }
+    .reserver {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      width: 30%;
+      height: 108px;
+      padding: 0 48px;
+    }
+    .reserver strong {
+      font-size: 22px;
+    }
+    .reserver span {
+      font-size: 13px;
+    }
+  }
+</style>

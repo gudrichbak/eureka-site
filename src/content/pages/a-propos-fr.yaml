@@ -7,7 +7,7 @@ ouverture:
   titre:
     - Eureka,
     - more than creation
-  texte: "Studio créatif basé à Brazzaville. Films, photos, design, prises de vue par drone et matériel : nous donnons vie à vos histoires, à vos événements, à vos marques."
+  texte: "Films, photos, design, prises de vue par drone et matériel : nous donnons vie à vos histoires, à vos événements, à vos marques."
   bouton_contact: Travaillons ensemble
   bouton_poles: Découvrir nos pôles
   visuel: L'équipe Eureka en tournage
@@ -20,6 +20,12 @@ histoire:
     - Fondée à Brazzaville, l'agence réunit aujourd'hui des réalisateurs, photographes, designers et pilotes de drone autour d'une même exigence de qualité.
     - "Entreprises, institutions, artistes ou particuliers : nous accompagnons chaque client de l'idée à la livraison, avec un seul interlocuteur pour tous les métiers de l'image."
   visuel: Photo d'équipe ou de plateau
+  carte_poles:
+    titre: 5 pôles
+    texte: "Films, Photos, Design, drone et Store : une seule équipe."
+  carte_reponse:
+    titre: Réponse rapide
+    texte: Sous 24 h
 
 guide:
   surtitre: Ce qui nous guide
@@ -30,6 +36,7 @@ guide:
   vision:
     surtitre: Notre vision
     texte: Devenir la référence créative, en alliant savoir-faire local et standards internationaux.
+  valeurs_titre: Nos valeurs
   valeurs:
     - nom: Créativité
       texte: Chaque projet part d'une idée forte, pensée pour votre public.

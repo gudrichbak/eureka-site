@@ -20,6 +20,19 @@
   --skypixel-texte: #0f6c78;
   --skypixel-clair: #5cc3d1;
   --store-texte: #3d684b;
+  /* Teintes très pâles des pôles : grands mots en filigrane et aplats des hauts de page clairs */
+  --photos-pale: #f6f1e8;
+  --photos-sable: #d9c4a0;
+  --photos-lin: #eadfcb;
+  --design-pale: #efeaf3;
+  --design-ombre: #e7e1ee;
+  /* Bandeau violet posé sur une photo (accueil, projet phare Design) */
+  --design-voile: rgb(102 80 120 / 0.92);
+  --skypixel-pale: #f3f8f9;
+  --skypixel-fond: #d6eaed;
+  --store-fond: #e5ede8;
+  /* Bordeaux Films très léger : pastilles et fond du formulaire de la page Contact */
+  --films-pale: rgb(112 40 58 / 0.08);
   --noir: #000000;
 
   /* Site V1 : surfaces et textes, repris des maquettes High-fi */
@@ -34,6 +47,9 @@
   --contour-sur-sombre: rgb(255 255 255 / 0.8);
   --contour-doux-sur-sombre: rgb(255 255 255 / 0.6);
   --survol-sur-sombre: rgb(255 255 255 / 0.16);
+  /* En-tête sur fond clair */
+  --survol-sur-clair: rgb(20 19 23 / 0.08);
+  --contour-sur-clair: rgb(20 19 23 / 0.2);
 
   --espace-1: 4px;
   --espace-2: 8px;
