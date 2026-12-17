@@ -30,7 +30,7 @@ const t = TEXTES[langue];
         </div>
         <div class="groupe">
           <span class="surtitre">{t.pied.eureka}</span>
-          <a href={PAGES.accueil[langue]}>{t.nav.accueil}</a>
+          <a class="sauf-mobile" href={PAGES.accueil[langue]}>{t.nav.accueil}</a>
           <a href={PAGES.apropos[langue]}>{t.nav.apropos}</a>
           <a href={PAGES.contact[langue]}>{t.nav.contact}</a>
           <a href={PAGES.mentions[langue]}>{t.nav.mentions}</a>
@@ -42,7 +42,7 @@ const t = TEXTES[langue];
         <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
       </div>
       <div class="colonne">
-        <span class="surtitre">{t.pied.suivre}</span>
+        <span class="surtitre sauf-mobile">{t.pied.suivre}</span>
         <ul class="reseaux">
           {
             RESEAUX.map((r) => (
@@ -66,7 +66,7 @@ const t = TEXTES[langue];
 
   <div class="bas">
     <span>{t.copyright}</span>
-    <span class="langues">
+    <span class="langues sauf-mobile">
       <a href={PAGES[page].fr} lang="fr" hreflang="fr" aria-current={langue === 'fr' ? 'true' : undefined}>FR</a>
       ·
       <a href={PAGES[page].en} lang="en" hreflang="en" aria-current={langue === 'en' ? 'true' : undefined}>EN</a>
@@ -161,6 +161,13 @@ const t = TEXTES[langue];
     color: var(--blanc);
   }
 
+  /* Téléphone : comme la maquette, ni « Accueil », ni intertitre des réseaux, ni FR · EN en bas
+     (la langue se change dans l'en-tête) */
+  @media (max-width: 767px) {
+    .sauf-mobile {
+      display: none;
+    }
+  }
   /* Tablette : les colonnes passent côte à côte */
   @media (min-width: 768px) {
     footer {

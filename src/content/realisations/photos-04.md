@@ -8,5 +8,6 @@ categorie_fr: "Studio"
 categorie_en: "Studio"
 image: ../../assets/realisations/photos-04.jpg
 phare: true
+ordre: 4
 brouillon: false
 ---

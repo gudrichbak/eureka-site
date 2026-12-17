@@ -7,6 +7,7 @@ annee: 2026
 categorie_fr: "Événements"
 categorie_en: "Events"
 image: ../../assets/realisations/photos-06.jpg
-phare: true
+phare: false
+ordre: 1
 brouillon: false
 ---

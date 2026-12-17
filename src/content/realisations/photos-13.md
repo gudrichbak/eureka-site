@@ -7,6 +7,6 @@ annee: 2026
 categorie_fr: "Extérieur"
 categorie_en: "On location"
 image: ../../assets/realisations/photos-13.jpg
-phare: true
+phare: false
 brouillon: false
 ---

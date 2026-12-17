@@ -107,8 +107,9 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
   <section class="message" id="message">
     <div class="message-texte">
       <h2>{c.messageTitre}</h2>
-      <p>{c.messageTexte}</p>
-      <ul>
+      <p class="ordi">{c.messageTexte}</p>
+      <p class="mobile">{c.messageCourt}</p>
+      <ul class="ordi">
         {
           c.atouts.map((a) => (
             <li>
@@ -152,7 +153,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
         {c.accord}
       </label>
       <button type="submit" class="envoyer">{c.envoyer}</button>
-      <p class="note">{f.note}</p>
     </form>
   </section>
 </Site>
@@ -177,7 +177,8 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
     text-align: center;
   }
   .haut h1 {
-    font-size: 58px;
+    /* 58 px sur la maquette (390 px), réduit sur les plus petits écrans pour tenir sur une ligne */
+    font-size: min(58px, 17vw);
     line-height: 58px;
     font-weight: 700;
     letter-spacing: -0.045em;
@@ -427,11 +428,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
   .envoyer:hover {
     opacity: 0.88;
   }
-  .note {
-    color: var(--etiquette);
-    font-size: 13px;
-    line-height: 19px;
-  }
 
   @media (min-width: 768px) {
     .bloc,
@@ -472,7 +468,8 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
     }
     .bloc {
       gap: 56px;
-      padding: 48px 48px 88px;
+      /* La maquette fixe la hauteur à 670 px : il reste 37 px sous les réseaux */
+      padding: 48px 48px 37px;
     }
     .titre-bloc h2 {
       font-size: 36px;

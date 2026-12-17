@@ -8,5 +8,6 @@ categorie_fr: "Extérieur"
 categorie_en: "On location"
 image: ../../assets/realisations/photos-01.jpg
 phare: true
+ordre: 1
 brouillon: false
 ---

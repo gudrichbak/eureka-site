@@ -1,0 +1,338 @@
+---
+// Carrousel de réalisations, d'après les maquettes (accueil « Quelques projets » et pages des pôles).
+// Ordinateur : cartes de 460 x 345 px, flèches à droite. Téléphone : cartes de 300 x 225 px,
+// titre et flèches en haut, filtres par catégorie au-dessus des cartes.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icone from './Icone.astro';
+
+interface Projet {
+  titre: string;
+  image?: ImageMetadata;
+  lien?: string;
+  categorie?: string;
+}
+interface Props {
+  id: string;
+  titre: string;
+  surtitre?: string;
+  /** false : le titre reste caché sur ordinateur (il n'apparaît pas sur la maquette desktop) */
+  titreOrdi?: boolean;
+  projets: Projet[];
+  precedent: string;
+  suivant: string;
+  /** Filtres (téléphone) : « Tous » puis les catégories */
+  tous?: string;
+  categories?: string[];
+  /** Couleur du pôle pour la flèche active, le point actif et le filtre choisi */
+  couleur?: string;
+  couleurTexte?: string;
+  /** Recadrage des images, comme sur la maquette */
+  cadrage?: string;
+  /** Pastille « lecture » sur les cartes (vidéos) */
+  lecture?: boolean;
+  /** Fond gris des pages pôles */
+  gris?: boolean;
+}
+const {
+  id,
+  titre,
+  surtitre,
+  titreOrdi = false,
+  projets,
+  precedent,
+  suivant,
+  tous,
+  categories = [],
+  couleur = 'var(--ink)',
+  couleurTexte = 'var(--ink)',
+  cadrage = '50% 28%',
+  lecture = false,
+  gris = false,
+} = Astro.props;
+---
+
+<section
+  class:list={['carrousel', { gris }]}
+  id={id}
+  data-carrousel
+  style={`--couleur: ${couleur}; --couleur-texte: ${couleurTexte}; --cadrage: ${cadrage}`}
+>
+  <div class="haut">
+    <div class:list={['titres', { 'cache-ordi': !titreOrdi }]}>
+      {surtitre && <span class="surtitre">{surtitre}</span>}
+      <h2>{titre}</h2>
+    </div>
+    <div class="fleches">
+      <button type="button" class="fleche" data-precedent aria-label={precedent}>
+        <Icone nom="fleche-gauche" />
+      </button>
+      <button type="button" class="fleche" data-suivant aria-label={suivant}>
+        <Icone nom="fleche" />
+      </button>
+    </div>
+  </div>
+  {
+    tous && categories.length > 0 && (
+      <div class="filtres" role="group" aria-label={titre}>
+        <button type="button" class="filtre" data-filtre="" aria-pressed="true">
+          {tous}
+        </button>
+        {categories.map((c) => (
+          <button type="button" class="filtre" data-filtre={c} aria-pressed="false">
+            {c}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <div class="piste" data-piste tabindex="0" role="region" aria-label={titre}>
+    {
+      projets.map((p) => {
+        const Balise = p.lien ? 'a' : 'div';
+        return (
+          <Balise class="carte" href={p.lien} data-categorie={p.categorie} aria-label={p.titre}>
+            {p.image && <Image class="remplit" src={p.image} alt={p.titre} width={920} />}
+            {lecture && (
+              <span class="lecture" aria-hidden="true">
+                <Icone nom="lecture" />
+              </span>
+            )}
+          </Balise>
+        );
+      })
+    }
+  </div>
+  <div class="points" aria-hidden="true">
+    {projets.map((_, i) => <span class:list={['point', { actif: i === 0 }]} />)}
+  </div>
+</section>
+
+<script>
+  // Flèches, points et filtres des carrousels
+  document.querySelectorAll<HTMLElement>('[data-carrousel]').forEach((carrousel) => {
+    const piste = carrousel.querySelector<HTMLElement>('[data-piste]');
+    const precedent = carrousel.querySelector<HTMLButtonElement>('[data-precedent]');
+    const suivant = carrousel.querySelector<HTMLButtonElement>('[data-suivant]');
+    const points = [...carrousel.querySelectorAll<HTMLElement>('.point')];
+    const cartes = [...carrousel.querySelectorAll<HTMLElement>('.carte')];
+    const filtres = carrousel.querySelectorAll<HTMLButtonElement>('[data-filtre]');
+    if (!piste || !precedent || !suivant) return;
+
+    const pas = () => {
+      const carte = cartes.find((c) => !c.hidden);
+      return (carte?.offsetWidth ?? 300) + (parseFloat(getComputedStyle(piste).columnGap) || 16);
+    };
+    const majEtat = () => {
+      const fin = piste.scrollWidth - piste.clientWidth - 2;
+      precedent.disabled = piste.scrollLeft <= 2;
+      suivant.disabled = piste.scrollLeft >= fin;
+      const visibles = cartes.filter((c) => !c.hidden).length;
+      const index = Math.min(Math.round(piste.scrollLeft / pas()), visibles - 1);
+      points.forEach((p, i) => {
+        p.hidden = i >= visibles;
+        p.classList.toggle('actif', i === index);
+      });
+    };
+    precedent.addEventListener('click', () => piste.scrollBy({ left: -pas(), behavior: 'smooth' }));
+    suivant.addEventListener('click', () => piste.scrollBy({ left: pas(), behavior: 'smooth' }));
+    piste.addEventListener('scroll', majEtat, { passive: true });
+    filtres.forEach((bouton) =>
+      bouton.addEventListener('click', () => {
+        const filtre = bouton.dataset.filtre;
+        filtres.forEach((b) => b.setAttribute('aria-pressed', String(b === bouton)));
+        cartes.forEach((c) => (c.hidden = Boolean(filtre) && c.dataset.categorie !== filtre));
+        piste.scrollTo({ left: 0 });
+        majEtat();
+      }),
+    );
+    majEtat();
+  });
+</script>
+
+<style>
+  .carrousel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 56px 0 48px var(--marge);
+    background: var(--blanc);
+  }
+  .gris {
+    background: var(--gris-clair);
+  }
+  /* Accueil : fond blanc, blocs un peu plus espacés */
+  .carrousel:not(.gris) {
+    gap: 24px;
+    padding-bottom: 56px;
+  }
+  .haut {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-right: var(--marge);
+  }
+  .titres {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+  }
+  .surtitre {
+    color: var(--couleur-texte);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  h2 {
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  .fleches {
+    display: flex;
+    gap: 8px;
+  }
+  .fleche {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--couleur);
+    border-radius: 50%;
+    background: var(--couleur);
+    color: var(--blanc);
+    cursor: pointer;
+  }
+  .fleche:disabled {
+    border-color: var(--gris-fleche);
+    background: var(--blanc);
+    color: var(--gris-sur-sombre);
+    cursor: default;
+  }
+  .filtres {
+    display: flex;
+    gap: var(--espace-2);
+    padding-right: var(--marge);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filtre {
+    flex-shrink: 0;
+    height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--ligne);
+    border-radius: 999px;
+    background: var(--blanc);
+    color: var(--ink);
+    font: 500 14px var(--police);
+    cursor: pointer;
+  }
+  .filtre[aria-pressed='true'] {
+    border-color: var(--couleur);
+    background: var(--couleur);
+    color: var(--blanc);
+  }
+  .piste {
+    display: flex;
+    gap: 16px;
+    padding-right: var(--marge);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .carte {
+    position: relative;
+    flex: 0 0 300px;
+    height: 225px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--sombre);
+    scroll-snap-align: start;
+  }
+  .carte[hidden] {
+    display: none;
+  }
+  .lecture {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.9);
+    color: var(--ink);
+  }
+  .points {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding-right: var(--marge);
+  }
+  .point {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--gris-point);
+  }
+  .point[hidden] {
+    display: none;
+  }
+  .point.actif {
+    background: var(--couleur);
+  }
+
+  @media (min-width: 1024px) {
+    .carrousel {
+      gap: 32px;
+      padding: 48px 0 48px 48px;
+    }
+    .carrousel:not(.gris) {
+      gap: 40px;
+      padding-bottom: 48px;
+    }
+    .haut,
+    .piste,
+    .points {
+      padding-right: 48px;
+    }
+    .haut {
+      justify-content: flex-end;
+    }
+    .cache-ordi {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .fleche {
+      width: 48px;
+      height: 48px;
+    }
+    /* Les filtres ne s'affichent pas sur ordinateur, mais la maquette garde leur rangée (vide) */
+    .filtres {
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+    }
+    .piste {
+      gap: 24px;
+    }
+    .carte {
+      flex-basis: 460px;
+      height: 345px;
+    }
+    .lecture {
+      right: 16px;
+      bottom: 16px;
+      width: 44px;
+      height: 44px;
+    }
+  }
+</style>

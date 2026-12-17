@@ -4,19 +4,18 @@
 // galerie : les fiches de src/content/realisations/ du pôle (hors brouillons).
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Site from '../../layouts/Site.astro';
-import Ouverture from './Ouverture.astro';
 import OuverturePole from './OuverturePole.astro';
 import EnteteBloc from './EnteteBloc.astro';
 import BlocDevis from './BlocDevis.astro';
 import Icone from './Icone.astro';
-import ZoneProvisoire from './ZoneProvisoire.astro';
+import Carrousel from './Carrousel.astro';
+import Video from './Video.astro';
+import { VIDEOS } from '../../config';
+import posterFilmsPage from '../../assets/images/videos/films-page.jpg';
+import posterFilmsMobile from '../../assets/images/videos/films-mobile.jpg';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import logoFilms from '../../assets/logos/films-blanc.png';
-import logoPhotos from '../../assets/logos/photos-blanc.png';
-import logoDesign from '../../assets/logos/design-blanc.png';
-import logoSkypixel from '../../assets/logos/skypixel-blanc.png';
 
 type Pole = 'films' | 'photos' | 'design' | 'skypixel';
 interface Props {
@@ -27,7 +26,6 @@ const { langue, pole } = Astro.props;
 const t = TEXTES[langue];
 const haut = t.pages[pole];
 
-const logos: Record<Pole, ImageMetadata> = { films: logoFilms, photos: logoPhotos, design: logoDesign, skypixel: logoSkypixel };
 
 const [fiche] = await getCollection('poles', (f) => f.data.pole === pole && f.data.langue === langue);
 if (!fiche) throw new Error(`Texte manquant : src/content/poles/${pole}-${langue}.yaml`);
@@ -38,10 +36,16 @@ const formules = prix?.data.formules ?? [];
 const montant = (n: number) => new Intl.NumberFormat(langue === 'fr' ? 'fr-FR' : 'en-US').format(n) + ' FCFA';
 
 const realisations = (await getCollection('realisations', (r) => r.data.pole === pole && !r.data.brouillon)).sort(
-  (a, b) => b.data.annee - a.data.annee,
+  (a, b) => a.data.ordre - b.data.ordre || b.data.annee - a.data.annee,
 );
-// Tant qu'aucune réalisation n'est publiée, six emplacements montrent la future galerie
-const provisoires = realisations.length === 0 ? d.realisations.categories.concat(d.realisations.categories[0]) : [];
+const projets = realisations.map((r) => ({
+  titre: langue === 'fr' ? r.data.titre_fr : r.data.titre_en,
+  categorie: langue === 'fr' ? r.data.categorie_fr : r.data.categorie_en,
+  image: r.data.image,
+  lien: r.data.video,
+}));
+// Cadrage des images des carrousels, repris des maquettes
+const cadrages: Record<Pole, string> = { films: '50% 50%', photos: '50% 28%', design: '50% 30%', skypixel: '50% 50%' };
 
 // Couleurs du pôle : fond, texte sur blanc, texte sur sombre
 const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte); --couleur-clair: var(--${pole}-clair)`;
@@ -50,18 +54,21 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
 <Site langue={langue} page={pole}>
   {
     pole === 'films' ? (
-  <Ouverture
-    titre={haut.titre}
-    sousTitre={haut.sousTitre}
-    logo={logos[pole]}
-    logoAlt={`Eureka ${t.nav[pole]}`}
-    couleur={`var(--${pole})`}
-    boutons={[
-      { texte: haut.bouton1, lien: '#realisations', genre: 'plein' },
-      { texte: haut.bouton2, lien: '#devis', genre: 'verre' },
-    ]}
-    visuel={t.visuels[pole]}
-  />
+      <section class="plan films-haut">
+        <Video ordi={VIDEOS.pageFilms.ordi} mobile={VIDEOS.pageFilms.mobile} image={posterFilmsPage} imageMobile={posterFilmsMobile} />
+        <div class="voile" />
+        <div class="cadre" style="--haut: 720; --mhaut: 720">
+          <div class="pos films-texte" style="--x: 0; --y: 150; --w: 1280; --mx: 24; --my: 120; --mw: 342">
+            <Image class="films-logo" src={logoFilms} alt={`Eureka ${t.nav.films}`} width={486} loading="eager" />
+            <h1>{haut.titre}</h1>
+            <p>{haut.sousTitre}</p>
+          </div>
+          <div class="pos films-boutons" style="--x: 0; --b: 64; --w: 1280; --mx: 24; --mb: 40; --mw: 342">
+            <a class="action plein" href="#realisations">{haut.bouton1}</a>
+            <a class="action verre" href="#devis">{haut.bouton2}</a>
+          </div>
+        </div>
+      </section>
     ) : (
       <OuverturePole langue={langue} pole={pole} />
     )
@@ -95,58 +102,25 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       </div>
     </section>
 
-    <!-- Réalisations, avec filtres -->
-    <section class="bloc gris galerie" id="realisations" data-galerie>
-      <EnteteBloc surtitre={t.blocs.portfolio} titre={d.realisations.titre} couleur="var(--couleur-texte)" />
-      <div class="filtres" role="group" aria-label={d.realisations.titre}>
-        <button type="button" class="filtre" data-filtre="" aria-pressed="true">{t.tous}</button>
-        {
-          d.realisations.categories.map((c) => (
-            <button type="button" class="filtre" data-filtre={c} aria-pressed="false">
-              {c}
-            </button>
-          ))
-        }
-      </div>
-      <div class="cartes">
-        {
-          realisations.map((r) => {
-            const titre = langue === 'fr' ? r.data.titre_fr : r.data.titre_en;
-            const categorie = langue === 'fr' ? r.data.categorie_fr : r.data.categorie_en;
-            const Balise = r.data.video ? 'a' : 'div';
-            return (
-              <Balise class="carte" data-categorie={categorie} href={r.data.video} aria-label={titre}>
-                <div class="vignette">
-                  {r.data.image ? (
-                    <Image class="image" src={r.data.image} alt={titre} width={800} />
-                  ) : (
-                    <ZoneProvisoire class="image" texte={titre} />
-                  )}
-                  {r.data.video && (
-                    <span class="lecture">
-                      <Icone nom="lecture" />
-                    </span>
-                  )}
-                </div>
-              </Balise>
-            );
-          })
-        }
-        {
-          provisoires.map((c) => (
-            <div class="carte" data-categorie={c}>
-              <div class="vignette">
-                <ZoneProvisoire class="image" texte={t.projet} />
-              </div>
-            </div>
-          ))
-        }
-      </div>
-      {realisations.length === 0 && <p class="bientot">{t.bientotRealisations}</p>}
-    </section>
+    <!-- Réalisations : carrousel, avec filtres sur téléphone -->
+    <Carrousel
+      id="realisations"
+      surtitre={t.blocs.portfolio}
+      titre={d.realisations.titre}
+      projets={projets}
+      precedent={t.accueilPage.precedent}
+      suivant={t.accueilPage.suivant}
+      tous={t.tous}
+      categories={d.realisations.categories}
+      couleur={`var(--${pole})`}
+      couleurTexte={`var(--${pole}-texte)`}
+      cadrage={cadrages[pole]}
+      lecture={pole === 'films'}
+      gris
+    />
 
     <!-- Notre méthode -->
-    <section class="bloc">
+    <section class="bloc methode">
       <EnteteBloc surtitre={t.blocs.methode} titre={d.methode.titre} couleur="var(--couleur-texte)" />
       <ol class="etapes">
         {
@@ -211,24 +185,97 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
   />
 </Site>
 
-<script>
-  // Filtres de la galerie : affiche seulement les réalisations de la catégorie choisie.
-  document.querySelectorAll<HTMLElement>('[data-galerie]').forEach((galerie) => {
-    const boutons = galerie.querySelectorAll<HTMLButtonElement>('[data-filtre]');
-    const cartes = galerie.querySelectorAll<HTMLElement>('[data-categorie]');
-    boutons.forEach((bouton) => {
-      bouton.addEventListener('click', () => {
-        const filtre = bouton.dataset.filtre;
-        boutons.forEach((b) => b.setAttribute('aria-pressed', String(b === bouton)));
-        cartes.forEach((carte) => {
-          carte.hidden = Boolean(filtre) && carte.dataset.categorie !== filtre;
-        });
-      });
-    });
-  });
-</script>
 
 <style>
+  /* Haut de la page Films : vidéo plein écran (maquette HF-Films) */
+  .films-haut {
+    background: var(--sombre);
+    color: var(--blanc);
+    text-align: center;
+  }
+  .voile {
+    position: absolute;
+    inset: 0;
+    background: var(--voile-sombre);
+  }
+  .films-texte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .films-texte :global(.films-logo) {
+    width: calc(175 * var(--u));
+    height: calc(72 * var(--u));
+  }
+  .films-texte h1 {
+    margin-top: 6px;
+    font-size: calc(32 * var(--u));
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  .films-texte p {
+    font-size: 16px;
+    line-height: 24px;
+    opacity: 0.9;
+  }
+  .films-boutons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    border: 1.5px solid transparent;
+    border-radius: var(--rayon-s);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .action:hover {
+    opacity: 0.88;
+  }
+  .plein {
+    background: var(--films);
+    color: var(--blanc);
+  }
+  .verre {
+    border-color: var(--contour-sur-sombre);
+    color: var(--blanc);
+  }
+  @media (min-width: 1024px) {
+    .films-texte {
+      gap: 20px;
+    }
+    .films-texte :global(.films-logo) {
+      width: calc(243 * var(--u));
+      height: calc(100 * var(--u));
+    }
+    .films-texte h1 {
+      max-width: 900px;
+      margin-top: 8px;
+      font-size: calc(48 * var(--u));
+      line-height: 1.17;
+      letter-spacing: -0.01em;
+    }
+    .films-texte p {
+      font-size: 18px;
+      line-height: 28px;
+    }
+    .films-boutons {
+      flex-direction: row;
+      justify-content: center;
+      gap: 16px;
+    }
+    .films-boutons .action {
+      width: calc(264 * var(--u));
+    }
+  }
+
   .bloc {
     display: flex;
     flex-direction: column;
@@ -306,81 +353,10 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     font-weight: 600;
   }
 
-  /* Galerie */
-  .galerie {
-    padding-right: 0;
-  }
-  .galerie :global(.entete),
-  .cartes,
-  .bientot {
-    padding-right: var(--marge);
-  }
-  .filtres {
-    display: flex;
-    gap: var(--espace-2);
-    padding-right: var(--marge);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .filtre {
-    flex-shrink: 0;
-    height: 44px;
-    padding: 0 20px;
-    border: 1px solid var(--ligne);
-    border-radius: 999px;
-    background: var(--blanc);
-    color: var(--ink);
-    font: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-  }
-  .filtre[aria-pressed='true'] {
-    border-color: var(--couleur);
-    background: var(--couleur);
-    color: var(--blanc);
-  }
-  .cartes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--espace-3) 12px;
-  }
-  .carte[hidden] {
-    display: none;
-  }
-  .vignette {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: 12px;
-  }
-  .vignette :global(.image) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    font-size: 10px;
-  }
-  .lecture {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--blanc);
-    color: var(--ink);
-  }
-  .bientot {
-    color: var(--etiquette);
-    font-size: 14px;
-  }
-
   /* Méthode */
+  .methode {
+    gap: 28px;
+  }
   .etapes {
     display: flex;
     flex-direction: column;
@@ -489,20 +465,12 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       gap: var(--espace-5);
       padding: 72px 40px;
     }
-    .galerie,
     .formules-bloc {
       padding-right: 40px;
     }
-    .galerie :global(.entete),
-    .cartes,
-    .bientot,
-    .filtres,
     .formules-bloc :global(.entete),
     .formules {
       padding-right: 0;
-    }
-    .filtres {
-      flex-wrap: wrap;
     }
     .services {
       gap: var(--espace-4);
@@ -539,18 +507,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     .besoin span {
       font-size: 15px;
     }
-    .cartes {
-      gap: var(--espace-4);
-    }
-    .vignette {
-      border-radius: var(--rayon-m);
-    }
-    .lecture {
-      right: var(--espace-3);
-      bottom: var(--espace-3);
-      width: 44px;
-      height: 44px;
-    }
     .etapes {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -586,12 +542,16 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       gap: 40px;
       padding: 96px 48px;
     }
-    .galerie,
+    .methode {
+      gap: 48px;
+    }
+    .etapes li div {
+      gap: 10px;
+    }
     .formules-bloc {
       padding-right: 48px;
     }
     .services,
-    .cartes,
     .formules {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }

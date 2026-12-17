@@ -1,20 +1,24 @@
 ---
-// Haut de page clair des pôles Photos, Design et Skypixel, d'après les maquettes High-fi.
-// Chaque pôle a sa mise en page : portrait et grand mot pour Photos, colonne verticale pour Design,
-// drone détouré et chiffres pour Skypixel.
+// Haut de page clair des pôles Photos, Design et Skypixel, d'après les maquettes HF-<Pôle>.
+// Chaque élément reprend les cotes de la maquette (voir « Plans à cotes fixes » dans global.css) :
+// --x --y --w --h pour l'ordinateur (1280 px), --mx --my --mw --mh pour le téléphone (390 px).
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { RESEAUX } from '../../config';
 import logoPhotos from '../../assets/logos/photos-couleur.png';
 import logoDesign from '../../assets/logos/design-couleur.png';
 import logoSkypixel from '../../assets/logos/skypixel-couleur.png';
 import portrait from '../../assets/images/photos/portrait-studio.jpg';
-import designPhare from '../../assets/images/accueil/design-phare.jpg';
+import visuelDesign from '../../assets/images/accueil/design.jpg';
 import designApps from '../../assets/images/accueil/design-apps.jpg';
 import designFlyers from '../../assets/images/accueil/design-flyers.jpg';
 import designLivres from '../../assets/images/accueil/design-livres.jpg';
-import drone from '../../assets/images/skypixel/drone.png';
+import drone from '../../assets/images/skypixel/drone.webp';
+import vol1 from '../../assets/realisations/skypixel-05.jpg';
+import vol2 from '../../assets/realisations/skypixel-02.jpg';
+import vol3 from '../../assets/realisations/skypixel-03.jpg';
 
 interface Props {
   langue: Langue;
@@ -34,98 +38,108 @@ const aPartir = minimum
   ? `${t.aPartirDe} ${new Intl.NumberFormat(langue === 'fr' ? 'fr-FR' : 'en-US').format(minimum)} FCFA`
   : t.surDevis;
 
-const vignettes = [designApps, designFlyers, designLivres];
+// Vignettes Design : image, cadrage et position (ordinateur, téléphone)
+const vignettes = [
+  { image: designApps, cadrage: '50% 50%', x: 760, mx: 20 },
+  { image: designFlyers, cadrage: '50% 30%', x: 920, mx: 140 },
+  { image: designLivres, cadrage: '50% 50%', x: 1080, mx: 260 },
+];
 const abreges: Record<string, string> = { Instagram: 'Ig', Facebook: 'Fb', TikTok: 'Tt', LinkedIn: 'In', YouTube: 'Yt' };
 const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
 ---
 
 {
   pole === 'photos' && (
-    <section class="haut photos">
-      <span class="filigrane" aria-hidden="true">
-        <span class="court">Ph</span>
-        <span class="long">Photos</span>
-      </span>
-      <Image class="portrait" src={portrait} alt="" width={1040} loading="eager" />
-      <div class="contenu">
-        <Image class="logo ordi" src={logoPhotos} alt={nom} width={340} loading="eager" />
-        <span class="surtitre">{h.photos.surtitre}</span>
-        <h1>{haut.titre}</h1>
-        <div class="presentation ordi">
-          <span class="surtitre">{h.photos.presentation}</span>
+    <section class="plan haut photos">
+      <div class="cadre" style="--haut: 720; --mhaut: 720">
+        <span class="pos filigrane ordi" style="--x: 860; --y: 150" aria-hidden="true">Photos</span>
+        <span class="pos filigrane mobile" style="--mx: 250; --my: 120" aria-hidden="true">Ph</span>
+        <div class="pos visuel" style="--x: 0; --y: 76; --w: 520; --h: 644; --mx: 0; --my: 64; --mw: 300; --mh: 300">
+          <Image class="remplit" style="--cadrage: 50% 30%" src={portrait} alt="" width={1040} loading="eager" />
         </div>
-        <p>
-          <span class="mobile">{haut.sousTitre}</span>
-          <span class="ordi">{h.photos.texte}</span>
-        </p>
-        <div class="boutons">
+        <div class="pos contenu" style="--x: 600; --y: 118; --w: 560; --mx: 20; --my: 388; --mw: 350">
+          <Image class="logo ordi" src={logoPhotos} alt={nom} width={340} loading="eager" />
+          <span class="surtitre">{h.photos.surtitre}</span>
+          <h1>{haut.titre}</h1>
+          <p class="mobile">{haut.sousTitre}</p>
+        </div>
+        <div class="pos presentation ordi" style="--x: 600; --y: 420; --r: 0">
+          <span class="surtitre">{h.photos.presentation}</span>
+          <span class="trait" />
+        </div>
+        <p class="pos texte ordi" style="--x: 600; --y: 460; --w: 420">{h.photos.texte}</p>
+        <div class="pos boutons" style="--x: 600; --y: 572; --mx: 20; --mb: 40; --mw: 350">
           <a class="action plein" href="#realisations">{haut.bouton1}</a>
           <a class="action ligne" href="#devis">
             <span class="mobile">{h.photos.boutonCourt}</span>
             <span class="ordi">{haut.bouton2}</span>
           </a>
         </div>
+        <ul class="pos reseaux ordi" style="--r: 40; --b: 32">
+          {reseaux.map((r) => <li>{r.url ? <a href={r.url}>{r.nom}</a> : r.nom}</li>)}
+        </ul>
+        <span class="pos defilement ordi" style="--r: 40; --y: 300" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6" /></svg>
+          <span class="trait-court" />
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" /></svg>
+        </span>
       </div>
-      <ul class="reseaux ordi">
-        {reseaux.map((r) => <li>{r.url ? <a href={r.url}>{r.nom}</a> : r.nom}</li>)}
-      </ul>
     </section>
   )
 }
 
 {
   pole === 'design' && (
-    <section class="haut design">
-      <span class="filigrane ordi" aria-hidden="true">
-        DE
-        <br />
-        SIGN
-      </span>
-      <ul class="reseaux ordi">
-        {reseaux.map((r) => (
-          <li>
-            {r.url ? (
-              <a href={r.url} aria-label={r.nom}>
-                {abreges[r.nom]}
-              </a>
-            ) : (
-              <span title={r.nom}>{abreges[r.nom]}</span>
-            )}
-          </li>
-        ))}
-      </ul>
-      <div class="colonne">
-        <span class="mot" aria-hidden="true">
-          <span class="ombre">Design</span>
-          <span class="plein-mot">Design</span>
-        </span>
-        <span class="compteur ordi" aria-hidden="true">
-          <span>01</span>
-          <span class="trait" />
+    <section class="plan haut design">
+      <div class="cadre" style="--haut: 720; --mhaut: 720">
+        <ul class="pos reseaux-v ordi" style="--x: 56; --y: 300">
+          {reseaux.map((r) => (
+            <li>
+              {r.url ? (
+                <a href={r.url} aria-label={r.nom}>
+                  {abreges[r.nom]}
+                </a>
+              ) : (
+                <span title={r.nom}>{abreges[r.nom]}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div class="pos visuel" style="--x: 300; --y: 120; --w: 340; --h: 600; --mx: 84; --my: 64; --mw: 306; --mh: 300">
+          <Image class="remplit" style="--cadrage: 50% 40%" src={visuelDesign} alt="" width={680} loading="eager" />
+        </div>
+        <span class="pos carre" style="--x: 318; --y: 640; --w: 40; --h: 40; --mx: 100; --my: 332; --mw: 24; --mh: 24" aria-hidden="true" />
+        <span class="pos mot ombre" style="--x: 176; --y: 560; --mx: 14; --my: 358" aria-hidden="true">Design</span>
+        <span class="pos mot" style="--x: 190; --y: 548; --mx: 22; --my: 350" aria-hidden="true">Design</span>
+        <span class="pos compteur ordi" style="--x: 190; --y: 600" aria-hidden="true">
+          <span class="fonce">01</span>
+          <span class="trait-40" />
           <span>05</span>
         </span>
-        <div class="visuel">
-          <Image class="image" src={designPhare} alt="" width={680} loading="eager" />
-          <span class="carre" aria-hidden="true" />
+        <span class="pos etiquette ordi" style="--x: 690; --y: 400" aria-hidden="true">{h.design.etiquette}</span>
+        <span class="pos filet ordi" style="--x: 695; --y: 440; --w: 1; --h: 110" aria-hidden="true" />
+        <span class="pos filigrane-design ordi" style="--x: 730; --y: 560" aria-hidden="true">DE<br />SIGN</span>
+        <div class="pos contenu" style="--x: 760; --y: 116; --w: 440; --mx: 20; --my: 384; --mw: 350">
+          <Image class="logo" src={logoDesign} alt={nom} width={272} loading="eager" />
+          <h1>{haut.titre}</h1>
+          <p class="ordi">{haut.sousTitre}</p>
+          <div class="boutons-design ordi">
+            <a class="action ligne petit" href="#realisations">{haut.bouton1}</a>
+            <a class="action plein petit" href="#devis">{haut.bouton2}</a>
+          </div>
         </div>
-        <span class="etiquette ordi" aria-hidden="true">{h.design.etiquette}</span>
-      </div>
-      <div class="contenu">
-        <Image class="logo" src={logoDesign} alt={nom} width={280} loading="eager" />
-        <h1>{haut.titre}</h1>
-        <p class="ordi">{haut.sousTitre}</p>
-        <div class="boutons">
-          <a class="action ligne" href="#realisations">{haut.bouton1}</a>
-          <a class="action plein" href="#devis">{haut.bouton2}</a>
+        {vignettes.map((v) => (
+          <div class="pos vignette" style={`--x: ${v.x}; --y: 452; --w: 144; --h: 190; --mx: ${v.mx}; --my: 532; --mw: 110; --mh: 96`}>
+            <Image class="remplit" style={`--cadrage: ${v.cadrage}`} src={v.image} alt="" width={300} />
+          </div>
+        ))}
+        <div class="pos boutons mobile" style="--mx: 20; --mb: 28; --mw: 350">
+          <a class="action ligne bas" href="#realisations">{haut.bouton1}</a>
+          <a class="action plein bas" href="#devis">{haut.bouton2}</a>
         </div>
-        <div class="vignettes">
-          {vignettes.map((v) => (
-            <Image class="vignette" src={v} alt="" width={300} />
-          ))}
-        </div>
-        <a class="defiler ordi" href="#realisations">
+        <a class="pos defiler ordi" style="--r: 48; --b: 34" href="#realisations">
           {h.design.defiler}
-          <span class="trait" />
+          <span class="trait-40 fonce-fond" />
         </a>
       </div>
     </section>
@@ -134,59 +148,59 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
 
 {
   pole === 'skypixel' && (
-    <section class="haut skypixel">
-      <span class="panneau" aria-hidden="true" />
-      <span class="filigrane ordi" aria-hidden="true">
-        SKYPIXEL
-      </span>
-      <div class="contenu">
-        <Image class="logo" src={logoSkypixel} alt={nom} width={260} loading="eager" />
-        <h1>
-          {h.skypixel.titre} <span>{h.skypixel.titreFin}</span>
-        </h1>
-        <p>{haut.sousTitre}</p>
-        <a class="action ligne ordi" href="#realisations">{haut.bouton1}</a>
+    <section class="plan haut skypixel">
+      <div class="cadre" style="--haut: 720; --mhaut: 714">
+        <span class="pos panneau" style="--x: 900; --y: 0; --r: -2000; --h: 720; --mx: 180; --my: 250; --mr: -2000; --mh: 224" aria-hidden="true">
+          <span class="filigrane-sky ordi">SKYPIXEL</span>
+        </span>
+        <div class="pos drone" style="--x: 560; --y: 130; --w: 620; --h: 420; --mx: 30; --my: 262; --mw: 340; --mh: 200">
+          <Image class="contient" src={drone} alt="" width={1240} loading="eager" />
+        </div>
+        <div class="pos contenu" style="--x: 96; --y: 200; --w: 480; --mx: 20; --my: 88; --mw: 350">
+          <Image class="logo" src={logoSkypixel} alt={nom} width={256} loading="eager" />
+          <h1>
+            {h.skypixel.titre} <span>{h.skypixel.titreFin}</span>
+          </h1>
+          <p>{haut.sousTitre}</p>
+          <a class="action ligne ordi" href="#realisations">{haut.bouton1}</a>
+        </div>
+        <ul class="pos chiffres" style="--x: 96; --y: 600; --w: 480; --mx: 20; --my: 482; --mw: 350">
+          {h.skypixel.chiffres.map((c) => (
+            <li>
+              <strong>
+                {c.valeur}
+                {c.unite && <small>{c.unite}</small>}
+              </strong>
+              <span>{c.texte}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="pos vols ordi" style="--x: 630; --y: 620" aria-hidden="true">
+          <span>‹</span>
+          <Image class="rond" src={vol1} alt="" width={96} />
+          <Image class="rond grand" src={vol2} alt="" width={96} />
+          <Image class="rond" src={vol3} alt="" width={96} />
+          <span>›</span>
+        </div>
+        <a class="pos action ligne mobile voler" style="--mx: 20; --mb: 112; --mw: 350" href="#realisations">
+          {haut.bouton1}
+        </a>
+        <a class="pos reserver" style="--x: 900; --r: -2000; --b: 0; --h: 108; --mx: 0; --mr: -2000; --mb: 0; --mh: 96" href="#devis">
+          <span class="reserver-texte">
+            <strong>{haut.bouton2}</strong>
+            <span>{aPartir}</span>
+          </span>
+          <Icone nom="fleche" />
+        </a>
       </div>
-      <Image class="drone" src={drone} alt="" width={1240} loading="eager" />
-      <ul class="chiffres">
-        {h.skypixel.chiffres.map((c) => (
-          <li>
-            <strong>
-              {c.valeur}
-              {c.unite && <small>{c.unite}</small>}
-            </strong>
-            <span>{c.texte}</span>
-          </li>
-        ))}
-      </ul>
-      <a class="action ligne mobile voler" href="#realisations">{haut.bouton1}</a>
-      <a class="reserver" href="#devis">
-        <strong>{haut.bouton2}</strong>
-        <span>{aPartir}</span>
-      </a>
     </section>
   )
 }
 
 <style>
   .haut {
-    position: relative;
-    min-height: 720px;
-    padding-top: 64px;
-    overflow: hidden;
     background: var(--blanc);
     color: var(--ink);
-  }
-  /* Éléments propres au téléphone ou à l'ordinateur */
-  @media (max-width: 1023px) {
-    .haut .ordi {
-      display: none !important;
-    }
-  }
-  @media (min-width: 1024px) {
-    .haut .mobile {
-      display: none !important;
-    }
   }
   h1 {
     font-weight: 700;
@@ -198,246 +212,295 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     text-transform: uppercase;
   }
   p {
-    margin: 0;
     color: var(--etiquette);
-    font-size: 15px;
-    line-height: 23px;
   }
-  .haut :global(.logo) {
+  .contenu {
+    display: flex;
+    flex-direction: column;
+  }
+  .contenu :global(.logo) {
     align-self: flex-start;
-    width: auto;
   }
-  .filigrane {
-    position: absolute;
-    line-height: 1;
-    font-weight: 700;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-  .reseaux {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    color: var(--etiquette);
-    font-size: 11px;
-    font-weight: 600;
+  .visuel,
+  .vignette {
+    overflow: hidden;
   }
 
   /* Boutons */
-  .boutons {
-    display: flex;
-    gap: 10px;
-  }
   .action {
     display: inline-flex;
-    flex: 1;
     align-items: center;
     justify-content: center;
     height: 48px;
-    padding: 0 8px;
+    padding: 0 24px;
     border: 1.5px solid transparent;
     border-radius: var(--rayon-s);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     white-space: nowrap;
   }
   .action:hover {
     opacity: 0.88;
   }
-  .ligne {
-    border-color: var(--ink);
+  .action.petit {
+    height: 42px;
+    padding: 0 18px;
+    font-size: 14px;
   }
   .plein {
-    background: var(--couleur);
+    background: var(--couleur-pole);
     color: var(--blanc);
+  }
+  .ligne {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .boutons {
+    display: flex;
+    gap: 10px;
+  }
+  .boutons .action {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 14px;
+  }
+  .boutons .action.bas {
+    height: 44px;
   }
 
   /* ---------- Photos ---------- */
   .photos {
-    --couleur: var(--photos);
+    --couleur-pole: var(--photos);
   }
-  .photos :global(.portrait) {
-    position: relative;
-    display: block;
-    width: min(300px, 80vw);
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: center 20%;
-  }
-  .photos .filigrane {
-    top: 120px;
-    left: 250px;
+  .filigrane {
     color: var(--photos-pale);
-    font-size: 150px;
-  }
-  .photos .long {
-    display: none;
+    font-size: calc(150 * var(--u));
+    line-height: 1;
+    font-weight: 700;
+    white-space: nowrap;
   }
   .photos .contenu {
-    position: relative;
-    display: flex;
-    flex-direction: column;
     gap: 12px;
-    padding: 24px var(--marge) 40px;
   }
   .photos .surtitre {
     color: var(--photos);
   }
   .photos h1 {
-    font-size: 32px;
-    line-height: 38px;
+    font-size: calc(32 * var(--u));
+    line-height: 1.19;
     letter-spacing: -0.01em;
   }
-  .photos .boutons {
-    margin-top: 28px;
+  .photos .contenu p {
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .photos .contenu :global(.logo) {
+    width: calc(170 * var(--u));
+    height: calc(60 * var(--u));
+  }
+  .presentation {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .presentation .surtitre {
+    color: var(--photos);
+  }
+  .trait {
+    flex: 1;
+    height: 1px;
+    background: var(--gris-fleche);
+  }
+  .texte {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .reseaux {
+    display: flex;
+    gap: 20px;
+    color: var(--etiquette);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .defilement {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--gris-sur-sombre);
+  }
+  .trait-court {
+    width: 28px;
+    height: 1px;
+    background: var(--gris-sur-sombre);
   }
 
   /* ---------- Design ---------- */
   .design {
-    --couleur: var(--design);
+    --couleur-pole: var(--design);
   }
-  .design .colonne {
-    position: relative;
-    display: flex;
-    justify-content: flex-end;
-    padding-right: var(--marge);
-  }
-  .design .visuel {
-    position: relative;
-    width: min(306px, 78vw);
-    height: 300px;
-  }
-  .design .visuel :global(.image) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .design .carre {
-    position: absolute;
-    bottom: 8px;
-    left: 16px;
-    width: 24px;
-    height: 24px;
-    background: var(--design);
-  }
-  .design .mot {
-    position: absolute;
-    bottom: 14px;
-    left: var(--marge);
-    font-size: 70px;
-    line-height: 1;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-  }
-  .design .mot span {
-    display: block;
-  }
-  .design .ombre {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    color: var(--design-ombre);
-  }
-  .design .plein-mot {
-    position: relative;
-  }
-  .design .contenu {
-    position: relative;
+  .reseaux-v {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 20px var(--marge) 28px;
-  }
-  .design :global(.logo) {
-    height: 40px;
-  }
-  .design h1 {
-    font-size: 26px;
-    line-height: 31px;
+    gap: 28px;
+    color: var(--etiquette);
+    font-size: 12px;
     font-weight: 600;
   }
-  .design .vignettes {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .reseaux-v li {
+    transform: rotate(-90deg);
+  }
+  .carre {
+    background: var(--design);
+  }
+  .mot {
+    transform: rotate(-90deg);
+    transform-origin: left top;
+    color: var(--ink);
+    font-size: calc(70 * var(--u));
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .mot.ombre {
+    color: var(--design-ombre);
+  }
+  .compteur {
+    display: flex;
+    align-items: center;
     gap: 10px;
-    order: 2;
-    margin-top: 8px;
+    color: var(--etiquette);
+    font-size: 12px;
+    font-weight: 600;
   }
-  .design .vignettes :global(.vignette) {
-    width: 100%;
-    height: 96px;
-    object-fit: cover;
+  .fonce {
+    color: var(--ink);
   }
-  .design .boutons {
-    order: 3;
-    margin-top: 16px;
+  .trait-40 {
+    width: 40px;
+    height: 1px;
+    background: var(--gris-sur-sombre);
   }
-  .design .action {
-    height: 44px;
+  .fonce-fond {
+    background: var(--ink);
+  }
+  .etiquette {
+    transform: rotate(-90deg);
+    transform-origin: left top;
+    color: var(--etiquette);
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .filet {
+    background: var(--ink);
+  }
+  .filigrane-design {
+    color: var(--design-pale);
+    font-size: calc(120 * var(--u));
+    line-height: 0.9;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .design .contenu {
+    gap: 10px;
+  }
+  .design .contenu :global(.logo) {
+    width: calc(109 * var(--u));
+    height: calc(40 * var(--u));
+  }
+  .design h1 {
+    font-size: calc(26 * var(--u));
+    line-height: 1.19;
+    font-weight: 600;
+  }
+  .design .contenu p {
+    max-width: 360px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .boutons-design {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .defiler {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
   }
 
   /* ---------- Skypixel ---------- */
   .skypixel {
-    --couleur: var(--skypixel);
-    display: flex;
-    flex-direction: column;
-    padding-top: 88px;
+    --couleur-pole: var(--skypixel);
+    border-bottom: 6px solid var(--skypixel);
   }
-  .skypixel .panneau {
-    position: absolute;
-    top: 250px;
-    right: 0;
-    left: 45%;
-    height: 224px;
+  .panneau {
+    overflow: hidden;
     background: var(--skypixel-fond);
   }
-  .skypixel .contenu {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 0 var(--marge);
+  .filigrane-sky {
+    position: absolute;
+    top: calc(250 * var(--u));
+    left: calc(30 * var(--u));
+    color: var(--skypixel-pale);
+    font-size: calc(230 * var(--u));
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
   }
-  .skypixel :global(.logo) {
-    height: 40px;
+  .drone {
+    z-index: 1;
+  }
+  .drone :global(.contient) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .skypixel .contenu {
+    z-index: 1;
+    gap: 10px;
+  }
+  .skypixel .contenu :global(.logo) {
+    width: calc(98 * var(--u));
+    height: calc(40 * var(--u));
   }
   .skypixel h1 {
-    font-size: 34px;
-    line-height: 38px;
+    font-size: calc(34 * var(--u));
+    line-height: 1.12;
     font-weight: 800;
     text-transform: uppercase;
   }
   .skypixel h1 span {
     font-weight: 400;
   }
-  .skypixel p {
+  .skypixel .contenu p {
     color: var(--ink);
-  }
-  .skypixel :global(.drone) {
-    position: relative;
-    align-self: center;
-    width: min(340px, 88vw);
-    height: auto;
-    margin: 12px 0;
+    font-size: 15px;
+    line-height: 22px;
   }
   .chiffres {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-    margin: 0;
-    padding: 0 var(--marge);
-    list-style: none;
   }
   .chiffres li {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 6px;
   }
   .chiffres strong {
-    font-size: 26px;
+    font-size: calc(26 * var(--u));
     line-height: 1;
     font-weight: 700;
   }
@@ -446,321 +509,110 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     font-size: 14px;
     font-weight: 600;
   }
-  .chiffres span {
+  .chiffres li > span {
     color: var(--etiquette);
     font-size: 12px;
     line-height: 16px;
   }
-  .skypixel .voler {
-    flex: none;
+  .voler {
     height: 44px;
-    margin: 24px var(--marge) 16px;
   }
   .reserver {
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 calc(24 * var(--u) + 2000 * var(--u)) 0 24px;
+    background: var(--skypixel);
+    color: var(--blanc);
+  }
+  .reserver-texte {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     gap: 3px;
-    height: 96px;
-    margin-top: auto;
-    padding: 0 24px;
-    background: var(--skypixel-texte);
-    color: var(--blanc);
   }
   .reserver strong {
     font-size: 19px;
     font-weight: 600;
     text-transform: uppercase;
   }
-  .reserver span {
+  .reserver-texte span {
     font-size: 12px;
     opacity: 0.85;
   }
-
-  @media (min-width: 768px) {
-    .haut {
-      padding-top: 76px;
-    }
-    .action {
-      flex: none;
-      padding: 0 22px;
-      font-size: 15px;
-    }
-    .photos :global(.portrait) {
-      width: 380px;
-    }
-    .photos .boutons,
-    .design .boutons {
-      justify-content: flex-start;
-    }
-    .photos .contenu,
-    .design .contenu,
-    .skypixel .contenu,
-    .chiffres {
-      padding-left: 40px;
-      padding-right: 40px;
-    }
-    .design .colonne {
-      padding-right: 40px;
-    }
-    .design .vignettes {
-      max-width: 480px;
-    }
-    .design .vignettes :global(.vignette) {
-      height: 140px;
-    }
-    .skypixel .voler {
-      align-self: flex-start;
-      margin-left: 40px;
-    }
+  .vols {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gris-sur-sombre);
+  }
+  .vols :global(.rond) {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .vols :global(.rond.grand) {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--skypixel);
   }
 
-  /* Ordinateur : mises en page des maquettes desktop */
+  /* ---------- Ordinateur ---------- */
   @media (min-width: 1024px) {
-    .haut {
-      height: 720px;
-      min-height: 0;
-    }
-
-    /* Photos : portrait à gauche sur toute la hauteur, texte à droite */
-    .photos {
-      display: grid;
-      grid-template-columns: min(520px, 40%) minmax(0, 1fr);
-    }
-    .photos :global(.portrait) {
-      width: 100%;
-      height: 100%;
-      aspect-ratio: auto;
-    }
-    .photos .court {
-      display: none;
-    }
-    .photos .long {
-      display: inline;
-    }
-    .photos .filigrane {
-      top: 150px;
-      left: 67%;
-      font-size: 300px;
+    .filigrane {
+      font-size: calc(300 * var(--u));
       letter-spacing: -0.04em;
     }
     .photos .contenu {
-      justify-content: center;
       gap: 18px;
-      max-width: 640px;
-      padding: 0 48px 40px 80px;
-    }
-    .photos :global(.logo) {
-      height: 60px;
     }
     .photos h1 {
-      font-size: 60px;
-      line-height: 66px;
+      font-size: calc(60 * var(--u));
+      line-height: 1.1;
       letter-spacing: -0.02em;
     }
-    .photos .presentation {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      margin-top: 40px;
-    }
-    .photos .presentation::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--ligne);
-    }
-    .photos p {
-      max-width: 420px;
-      font-size: 16px;
-      line-height: 26px;
-    }
-    .photos .boutons {
+    .boutons {
       gap: 12px;
-      margin-top: 24px;
     }
-    .photos .reseaux {
-      position: absolute;
-      right: 40px;
-      bottom: 32px;
-      display: flex;
-      gap: 20px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+    .boutons .action {
+      flex: none;
+      padding: 0 24px;
+      font-size: 15px;
     }
 
-    /* Design : réseaux, grand mot vertical et visuel à gauche, texte et vignettes à droite */
-    .design {
-      display: flex;
-      justify-content: center;
-      gap: 40px;
-      padding-right: 48px;
-      padding-left: 48px;
-    }
-    .design .filigrane {
-      bottom: -40px;
-      left: 57%;
-      color: var(--design-pale);
-      font-size: 120px;
-      line-height: 0.9;
-      font-weight: 800;
-    }
-    .design .reseaux {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 28px;
-      width: 24px;
-      font-size: 12px;
-    }
-    .design .reseaux li {
-      transform: rotate(-90deg);
-    }
-    .design .colonne {
-      flex: 0 1 560px;
-      align-items: flex-end;
-      gap: 24px;
-      padding: 44px 0 0;
-    }
-    .design .mot {
-      position: relative;
-      bottom: 120px;
-      left: auto;
-      font-size: 118px;
-      line-height: 1;
-    }
-    .design .ombre {
-      top: 14px;
-      left: 12px;
-    }
-    .design .compteur {
-      position: absolute;
-      bottom: 104px;
-      left: 0;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--etiquette);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .design .compteur span:first-child {
-      color: var(--ink);
-    }
-    .design .trait {
-      display: inline-block;
-      width: 40px;
-      height: 1px;
-      background: var(--gris-sur-sombre);
-    }
-    .design .visuel {
-      flex: 0 1 340px;
-      height: 100%;
-    }
-    .design .carre {
-      bottom: 40px;
-      left: 18px;
-      width: 40px;
-      height: 40px;
-    }
-    .design .etiquette {
-      align-self: center;
-      color: var(--etiquette);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      white-space: nowrap;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
+    .mot {
+      font-size: calc(118 * var(--u));
     }
     .design .contenu {
-      flex: 0 1 440px;
       gap: 16px;
-      padding: 40px 0 0;
     }
-    .design :global(.logo) {
-      height: 50px;
+    .design .contenu :global(.logo) {
+      width: calc(136 * var(--u));
+      height: calc(50 * var(--u));
     }
     .design h1 {
-      font-size: 40px;
-      line-height: 46px;
+      font-size: calc(40 * var(--u));
+      line-height: 1.15;
       letter-spacing: -0.01em;
     }
-    .design p {
-      max-width: 360px;
-      font-size: 15px;
-      line-height: 24px;
-    }
-    .design .boutons {
-      order: 0;
-      margin-top: 4px;
-    }
-    .design .action {
-      height: 42px;
-      padding: 0 18px;
-      font-size: 14px;
-    }
-    .design .vignettes {
-      order: 0;
-      gap: 16px;
-      max-width: none;
-      margin-top: 32px;
-    }
-    .design .vignettes :global(.vignette) {
-      height: 190px;
-    }
-    .design .defiler {
-      position: absolute;
-      right: 48px;
-      bottom: 34px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .design .defiler .trait {
-      background: var(--ink);
-    }
 
-    /* Skypixel : texte à gauche, panneau clair et drone à droite, bloc de réservation en bas */
     .skypixel {
-      display: block;
-      padding: 0;
-    }
-    .skypixel .panneau {
-      top: 0;
-      bottom: 0;
-      left: auto;
-      width: 30%;
-      height: auto;
-    }
-    .skypixel .filigrane {
-      top: 250px;
-      left: 30px;
-      color: var(--skypixel-pale);
-      font-size: 230px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      border-bottom: 0;
     }
     .skypixel .contenu {
-      position: absolute;
-      top: 200px;
-      left: 96px;
-      z-index: 1;
-      width: 480px;
       gap: 18px;
-      padding: 0;
     }
-    .skypixel :global(.logo) {
-      height: 52px;
+    .skypixel .contenu :global(.logo) {
+      width: calc(128 * var(--u));
+      height: calc(52 * var(--u));
     }
     .skypixel h1 {
-      font-size: 58px;
-      line-height: 62px;
+      font-size: calc(58 * var(--u));
+      line-height: 1.07;
       letter-spacing: -0.02em;
     }
-    .skypixel p {
+    .skypixel .contenu p {
       font-size: 19px;
       line-height: 28px;
     }
@@ -768,47 +620,36 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
       align-self: flex-start;
       margin-top: 6px;
     }
-    .skypixel :global(.drone) {
-      position: absolute;
-      top: 130px;
-      right: 8%;
-      width: min(620px, 48%);
-      margin: 0;
-    }
     .chiffres {
-      position: absolute;
-      top: 600px;
-      left: 96px;
-      width: 480px;
+      display: flex;
       gap: 0;
-      padding: 0;
     }
     .chiffres li {
+      flex: 1;
       align-items: center;
-      text-align: center;
     }
     .chiffres li + li {
       border-left: 1px solid var(--ligne);
     }
     .chiffres strong {
-      font-size: 30px;
+      font-size: calc(30 * var(--u));
     }
     .chiffres small {
       font-size: 16px;
     }
+    .chiffres li > span {
+      text-align: center;
+    }
     .reserver {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      z-index: 2;
-      width: 30%;
-      height: 108px;
-      padding: 0 48px;
+      padding: 0 calc(48 * var(--u) + 2000 * var(--u)) 0 calc(48 * var(--u));
+    }
+    .reserver-texte {
+      gap: 4px;
     }
     .reserver strong {
       font-size: 22px;
     }
-    .reserver span {
+    .reserver-texte span {
       font-size: 13px;
     }
   }

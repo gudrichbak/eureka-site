@@ -7,6 +7,7 @@ annee: 2026
 categorie_fr: "Studio"
 categorie_en: "Studio"
 image: ../../assets/realisations/photos-07.jpg
-phare: true
+phare: false
+ordre: 2
 brouillon: false
 ---
