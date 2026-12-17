@@ -173,7 +173,6 @@ const projets = phares.map((r) => ({
 
       <a class="pos d-tuile" style="--x: 110; --y: 214; --w: 220; --h: 220; --mx: 20; --my: 396; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[0]}>
         <Image class="remplit" src={designApps} alt="" width={440} />
-        <span class="d-nom ordi" aria-hidden="true">{a.design.tuiles[0]}</span>
       </a>
       <a class="pos d-tuile phare" style="--x: 330; --y: 150; --w: 400; --h: 400; --mx: 20; --my: 96; --mw: 350; --mh: 290" href={lien('design', '#realisations')}>
         <Image class="remplit" style="--cadrage: 50% 30%" src={designPhare} alt="" width={800} />
@@ -185,11 +184,9 @@ const projets = phares.map((r) => ({
       </a>
       <a class="pos d-tuile" style="--x: 730; --y: 214; --w: 220; --h: 220; --mx: 140; --my: 396; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[1]}>
         <Image class="remplit" style="--cadrage: 50% 30%" src={designFlyers} alt="" width={440} />
-        <span class="d-nom ordi" aria-hidden="true">{a.design.tuiles[1]}</span>
       </a>
       <a class="pos d-tuile" style="--x: 950; --y: 214; --w: 220; --h: 220; --mx: 260; --my: 396; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[2]}>
         <Image class="remplit" src={designLivres} alt="" width={440} />
-        <span class="d-nom ordi" aria-hidden="true">{a.design.tuiles[2]}</span>
       </a>
 
       <div class="pos progression" style="--x: 730; --y: 470; --w: 440; --mx: 20; --my: 522; --mw: 350" aria-hidden="true">
@@ -231,7 +228,6 @@ const projets = phares.map((r) => ({
         <div class="store-texte">
           <div class="store-marque">
             <h2><Image class="store-logo" src={logoStore} alt="Eureka Store" width={268} /></h2>
-            <span class="pastille">{a.bientot}</span>
           </div>
           <p class="store-titre">{a.poles.store}</p>
           <p class="store-phrase ordi">{a.store.texte}</p>
@@ -575,17 +571,6 @@ const projets = phares.map((r) => ({
   .phare {
     z-index: 1;
   }
-  .d-nom {
-    position: absolute;
-    bottom: 12px;
-    left: 12px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--blanc);
-    color: var(--ink);
-    font-size: 12px;
-    font-weight: 600;
-  }
   .d-voile {
     position: absolute;
     right: 0;
@@ -678,16 +663,6 @@ const projets = phares.map((r) => ({
   .store-marque :global(.store-logo) {
     width: calc(115 * var(--u));
     height: calc(48 * var(--u));
-  }
-  .pastille {
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--blanc);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
   .store-titre {
     font-size: calc(24 * var(--u));
@@ -848,10 +823,6 @@ const projets = phares.map((r) => ({
     .store-marque :global(.store-logo) {
       width: calc(134 * var(--u));
       height: calc(56 * var(--u));
-    }
-    .pastille {
-      padding: 6px 14px;
-      font-size: 12px;
     }
     .store-titre {
       font-size: calc(38 * var(--u));

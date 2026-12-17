@@ -1,6 +1,6 @@
 ---
 // Bloc « Parlez-nous de votre projet » : WhatsApp à gauche, formulaire de devis à droite.
-// Fond de la couleur du pôle sur les pages pôles, gris clair sur l'accueil.
+// Fond gris clair partout ; sur les pages pôles, le surtitre « Contact » prend la couleur du pôle.
 // Sert sur l'accueil et sur les pages pôles (id="devis").
 // Envoi : tant qu'il n'y a pas de serveur d'e-mails, le formulaire ouvre la messagerie du visiteur.
 import EnteteBloc from './EnteteBloc.astro';
@@ -12,7 +12,7 @@ interface Props {
   langue: Langue;
   titre: string;
   texte: string;
-  /** Couleur de fond (variable CSS du pôle) ; sans couleur, le fond est gris clair */
+  /** Couleur du surtitre (variable CSS du pôle) ; sans couleur, gris étiquette */
   couleur?: string;
   typeLabel: string;
   types: string[];
@@ -37,9 +37,9 @@ const f = t.formulaire;
 const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} - ${titre}`)}`;
 ---
 
-<section class:list={['devis', { colore: couleur }]} id="devis" style={couleur ? `--fond-devis: ${couleur}` : undefined}>
+<section class:list={['devis', { pole: couleur }]} id="devis">
   <div class="gauche">
-    <EnteteBloc surtitre={t.blocs.contact} titre={titre} couleur={couleur ? 'var(--blanc)' : 'var(--etiquette)'} grand />
+    <EnteteBloc surtitre={t.blocs.contact} titre={titre} couleur={couleur ?? 'var(--etiquette)'} grand />
     <p class="texte">{texte}</p>
     <a class="action whatsapp" href={`https://wa.me/${CONTACT.whatsapp}`}>
       <Icone nom="message" />
@@ -100,13 +100,9 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     background: var(--gris-clair);
     color: var(--ink);
   }
-  .colore {
-    background: var(--fond-devis);
-    color: var(--blanc);
-  }
   /* Pages pôles, téléphone : le titre garde deux lignes de haut, comme sur la maquette */
   @media (max-width: 1023px) {
-    .colore .gauche :global(h2) {
+    .pole .gauche :global(h2) {
       min-height: 70px;
     }
   }
@@ -139,14 +135,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
   }
   .action:hover {
     opacity: 0.88;
-  }
-  .colore .texte {
-    color: inherit;
-    opacity: 0.92;
-  }
-  .colore .action {
-    background: var(--blanc);
-    color: var(--noir);
   }
   form {
     display: flex;
