@@ -7,7 +7,7 @@ ouverture:
   titre:
     - Eureka,
     - more than creation
-  texte: "A creative studio based in Brazzaville. Films, photos, design, drone footage and gear: we bring your stories, your events and your brands to life."
+  texte: "Films, photos, design, drone footage and gear: we bring your stories, your events and your brands to life."
   bouton_contact: Let's work together
   bouton_poles: Discover our divisions
   visuel: The Eureka team on set
@@ -20,6 +20,12 @@ histoire:
     - Founded in Brazzaville, the agency now brings together directors, photographers, designers and drone pilots who share the same commitment to quality.
     - "Companies, institutions, artists or individuals: we support every client from idea to delivery, with a single contact for every visual craft."
   visuel: Team or on-set photo
+  carte_poles:
+    titre: 5 divisions
+    texte: "Films, Photos, Design, drone and Store: one team."
+  carte_reponse:
+    titre: Fast reply
+    texte: Within 24 hours
 
 guide:
   surtitre: What drives us
@@ -30,6 +36,7 @@ guide:
   vision:
     surtitre: Our vision
     texte: Becoming the creative reference, combining local know-how with international standards.
+  valeurs_titre: Our values
   valeurs:
     - nom: Creativity
       texte: Every project starts from a strong idea, designed for your audience.

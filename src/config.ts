@@ -5,6 +5,8 @@ export const OUVERTURE = '2027-01-01T09:00:00+01:00';
 
 export const CONTACT = {
   email: 'contact@eureka-cg.com',
+  /** Ville affichée sur la page Contact */
+  ville: 'Brazzaville, Congo',
   /** Numéro WhatsApp : chiffres seulement, avec l'indicatif 242. */
   whatsapp: '242061402924',
   telephones: [

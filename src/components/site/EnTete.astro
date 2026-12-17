@@ -1,10 +1,12 @@
 ---
-// En-tête du site V1 : posé en transparence sur le visuel du haut de chaque page.
+// En-tête du site V1 : posé en transparence sur le haut de chaque page.
+// Version claire (texte et logo noirs) sur les pages dont le haut est sur fond blanc.
 // Téléphone et tablette : logo, langue, bouton Menu. Ordinateur (1024 px et plus) : menu des pôles au centre.
 import { Image } from 'astro:assets';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { PAGES, POLES, autreLangue, type NomPage } from '../../i18n/pages';
-import logo from '../../assets/logos/eureka-blanc.png';
+import logoBlanc from '../../assets/logos/eureka-blanc.png';
+import logoNoir from '../../assets/logos/eureka-noir.png';
 
 interface Props {
   langue: Langue;
@@ -14,11 +16,13 @@ const { langue, page } = Astro.props;
 const t = TEXTES[langue];
 const autre = autreLangue(langue);
 const devis = PAGES.contact[langue] + '#message';
+// Pages au haut clair, d'après les maquettes
+const clair = ['accueil', 'photos', 'design', 'skypixel', 'store', 'contact'].includes(page);
 ---
 
-<header>
+<header class:list={{ clair }}>
   <a href={PAGES.accueil[langue]} class="logo" aria-label={t.accueil}>
-    <Image src={logo} alt="Eureka" width={260} loading="eager" />
+    <Image src={clair ? logoNoir : logoBlanc} alt="Eureka" width={260} loading="eager" />
   </a>
 
   <nav class="poles" aria-label={t.menuPrincipal}>
@@ -38,6 +42,9 @@ const devis = PAGES.contact[langue] + '#message';
     }
     <a href={PAGES.apropos[langue]} aria-current={page === 'apropos' ? 'page' : undefined}>
       {t.nav.apropos}
+    </a>
+    <a href={PAGES.contact[langue]} aria-current={page === 'contact' ? 'page' : undefined}>
+      {t.nav.contact}
     </a>
   </nav>
 
@@ -148,6 +155,7 @@ const devis = PAGES.contact[langue] + '#message';
     gap: var(--espace-4);
     padding: var(--espace-3) var(--marge) var(--espace-5);
     background: var(--ink);
+    color: var(--blanc);
   }
   .menu li a {
     display: block;
@@ -198,7 +206,7 @@ const devis = PAGES.contact[langue] + '#message';
       font-weight: 500;
     }
     .poles a {
-      padding: 9px 16px;
+      padding: 9px 12px;
       border-radius: 999px;
     }
     .poles a:hover {
@@ -246,6 +254,50 @@ const devis = PAGES.contact[langue] + '#message';
     .bouton-langue,
     .menu {
       display: none;
+    }
+  }
+
+  /* Petit ordinateur : menu un peu plus serré pour que tout tienne sur une ligne */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    header {
+      padding: 0 24px;
+    }
+    .poles a {
+      padding: 9px 8px;
+    }
+    .actions {
+      gap: var(--espace-2);
+    }
+  }
+
+  /* Version claire : texte noir, contours sombres, bouton devis noir */
+  .clair {
+    color: var(--ink);
+  }
+  .clair .bouton-langue,
+  .clair summary {
+    border-color: var(--ink);
+  }
+  @media (min-width: 1024px) {
+    .clair .poles a:hover {
+      background: var(--survol-sur-clair);
+    }
+    .clair .poles a[aria-current] {
+      background: var(--actif, var(--survol-sur-clair));
+    }
+    .clair .poles a[aria-current][style] {
+      color: var(--blanc);
+    }
+    .clair .langues {
+      border-color: var(--contour-sur-clair);
+    }
+    .clair .langues a[aria-current] {
+      background: var(--ink);
+      color: var(--blanc);
+    }
+    .clair .devis {
+      background: var(--noir);
+      color: var(--blanc);
     }
   }
 </style>

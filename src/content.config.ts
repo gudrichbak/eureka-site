@@ -72,11 +72,19 @@ const apropos = defineCollection({
       bouton_poles: z.string(),
       visuel: z.string(),
     }),
-    histoire: z.object({ ...bloc, paragraphes: z.array(z.string()).min(1), visuel: z.string() }),
+    histoire: z.object({
+      ...bloc,
+      paragraphes: z.array(z.string()).min(1),
+      visuel: z.string(),
+      /** Petites cartes posées sur les photos */
+      carte_poles: z.object({ titre: z.string(), texte: z.string() }),
+      carte_reponse: z.object({ titre: z.string(), texte: z.string() }),
+    }),
     guide: z.object({
       ...bloc,
       mission: z.object({ surtitre: z.string(), texte: z.string() }),
       vision: z.object({ surtitre: z.string(), texte: z.string() }),
+      valeurs_titre: z.string(),
       valeurs: z.array(z.object({ nom: z.string(), texte: z.string() })).min(1),
     }),
     poles: z.object({
