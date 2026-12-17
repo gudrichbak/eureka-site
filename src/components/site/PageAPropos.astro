@@ -5,7 +5,6 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Site from '../../layouts/Site.astro';
-import ZoneProvisoire from './ZoneProvisoire.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { PAGES, POLES } from '../../i18n/pages';
 import { CONTACT } from '../../config';
@@ -13,6 +12,8 @@ import Icone from './Icone.astro';
 import photoTournage from '../../assets/images/apropos/tournage-mobile.jpg';
 import photoPlateau from '../../assets/images/apropos/plateau.jpg';
 import photoEquipe from '../../assets/images/apropos/equipe.jpg';
+import portraitEureka from '../../assets/images/apropos/eureka.jpg';
+import portraitGudRich from '../../assets/images/apropos/gud-rich.jpg';
 import logoFilms from '../../assets/logos/films-blanc.png';
 import logoPhotos from '../../assets/logos/photos-blanc.png';
 import logoDesign from '../../assets/logos/design-blanc.png';
@@ -43,6 +44,11 @@ const guide = [
   { titre: d.guide.valeurs_titre, couleur: 'var(--skypixel)', dessin: 'pousse' },
 ] as const;
 const couleursMembres = ['var(--films)', 'var(--design)'];
+// Portraits des cofondateurs, dans l'ordre du fichier a-propos, avec leur cadrage
+const portraits = [
+  { image: portraitEureka, cadrage: '50% 50%' },
+  { image: portraitGudRich, cadrage: '50% 20%' },
+];
 ---
 
 <Site langue={langue} page="apropos">
@@ -199,7 +205,7 @@ const couleursMembres = ['var(--films)', 'var(--design)'];
       <span class="filet-poles" aria-hidden="true">
         {POLES.map((p) => <span style={`background: var(--${p})`} />)}
       </span>
-      <p class="chapo">{d.equipe.texte}</p>
+      <p class="chapo ordi">{d.equipe.texte}</p>
     </div>
     <div class="membres">
       {
@@ -207,7 +213,9 @@ const couleursMembres = ['var(--films)', 'var(--design)'];
           <figure class="membre" style={`--dos: ${couleursMembres[i % 2]}`}>
             <span class:list={['dos', { droite: i % 2 === 1 }]} aria-hidden="true" />
             <div class="fiche">
-              <ZoneProvisoire class="portrait" texte={m.photo} />
+              <span class="portrait">
+                <Image class="remplit" style={`--cadrage: ${portraits[i % 2].cadrage}`} src={portraits[i % 2].image} alt={m.photo} width={208} />
+              </span>
               <figcaption>
                 <strong>{m.nom}</strong>
                 <span>{m.role}</span>
@@ -624,29 +632,30 @@ const couleursMembres = ['var(--films)', 'var(--design)'];
   .histoire {
     display: flex;
     flex-direction: column;
-    gap: 32px;
-    padding: 56px var(--marge);
+    gap: 28px;
+    padding: 64px var(--marge);
   }
   .photos {
     position: relative;
-    height: 400px;
+    height: 357px;
   }
   .photos :global(.photo) {
     position: absolute;
     border-radius: 12px;
     object-fit: cover;
+    object-position: 50% 40%;
   }
   .photos :global(.plateau) {
-    top: 40px;
+    top: 70px;
     left: 0;
-    width: 52%;
-    height: 250px;
+    width: 168px;
+    height: 206px;
   }
   .photos :global(.equipe) {
-    top: 110px;
+    top: 132px;
     right: 0;
-    width: 52%;
-    height: 280px;
+    width: 170px;
+    height: 224px;
   }
   .flottant {
     position: absolute;
@@ -661,8 +670,9 @@ const couleursMembres = ['var(--films)', 'var(--design)'];
   }
   .poles-carte {
     top: 0;
-    right: 8px;
-    width: 200px;
+    right: 16px;
+    width: 186px;
+    padding: 16px;
   }
   .ligne-haut {
     display: flex;
@@ -677,10 +687,11 @@ const couleursMembres = ['var(--films)', 'var(--design)'];
   }
   .ligne-haut span {
     color: var(--etiquette);
-    font-size: 10px;
-    line-height: 14px;
+    font-size: 11px;
+    line-height: 16px;
   }
   .trait {
+    margin: 4px 0;
     height: 1px;
     background: var(--ligne);
   }
@@ -700,7 +711,7 @@ const couleursMembres = ['var(--films)', 'var(--design)'];
   .reponse {
     top: 262px;
     left: 18px;
-    width: 150px;
+    width: 140px;
   }
   .reponse strong {
     font-size: 13px;
@@ -750,6 +761,25 @@ const couleursMembres = ['var(--films)', 'var(--design)'];
   }
   .guide .entete {
     margin-bottom: 10px;
+  }
+  @media (max-width: 1023px) {
+    .bloc.gris {
+      gap: 24px;
+    }
+  }
+  /* Téléphone : la maquette fixe la section à 1146 px, les trois panneaux se partagent la hauteur */
+  @media (max-width: 1023px) {
+    .guide {
+      min-height: 1146px;
+    }
+    .rangee {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+    .rangee .panneau {
+      flex: 1;
+    }
   }
   .rangee {
     position: relative;
@@ -814,6 +844,22 @@ const couleursMembres = ['var(--films)', 'var(--design)'];
     align-items: center;
     text-align: center;
   }
+  /* L'équipe, aux cotes de la maquette : 714 px de haut sur téléphone, 692 px sur ordinateur */
+  .equipe-bloc {
+    overflow-x: clip;
+    align-items: center;
+    gap: 56px;
+    min-height: 714px;
+    padding: 48px var(--marge) 0;
+  }
+  .equipe-bloc .capitales {
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: 0.02em;
+  }
+  .equipe-bloc .filet-poles {
+    width: 96px;
+  }
   .filet-poles {
     display: flex;
     width: 124px;
@@ -829,17 +875,17 @@ const couleursMembres = ['var(--films)', 'var(--design)'];
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 96px;
-    padding: 60px 0 24px;
+    gap: 62px;
   }
   .membre {
     position: relative;
-    width: min(400px, 100%);
+    width: 300px;
+    max-width: 100%;
     margin: 0;
   }
   .dos {
     position: absolute;
-    inset: 8px 14px;
+    inset: 6px 10px;
     border-radius: 24px;
     background: var(--dos);
     transform: rotate(-9deg);
@@ -853,47 +899,45 @@ const couleursMembres = ['var(--films)', 'var(--design)'];
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    min-height: 300px;
-    padding: 72px 28px 44px;
+    height: 214px;
+    padding: 52px 24px 26px;
     border: 1px solid var(--ligne);
     border-radius: 24px;
     background: var(--blanc);
     text-align: center;
   }
-  .fiche :global(.portrait) {
+  .portrait {
     position: absolute;
-    top: -52px;
+    top: -36px;
     left: 50%;
-    width: 104px;
-    height: 104px;
-    margin-left: -52px;
-    padding: 0 8px;
+    width: 72px;
+    height: 72px;
+    margin-left: -36px;
+    overflow: hidden;
     border: 4px solid var(--blanc);
     border-radius: 50%;
     background: var(--ligne);
-    color: var(--etiquette);
-    font-size: 9px;
-    line-height: 11px;
-    letter-spacing: 0.04em;
   }
   figcaption {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 2px;
   }
   figcaption strong {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 400;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   figcaption span {
-    font-size: 17px;
+    font-size: 12px;
+    font-style: italic;
   }
   blockquote {
-    margin: 10px 0 0;
+    margin: 6px 0 0;
     color: var(--etiquette);
-    font-size: 15px;
-    line-height: 24px;
+    font-size: 13px;
+    line-height: 22px;
   }
   .guillemet {
     position: absolute;
@@ -1045,24 +1089,55 @@ const couleursMembres = ['var(--films)', 'var(--design)'];
     }
 
     .equipe-bloc {
-      align-items: center;
       gap: 84px;
+      min-height: 692px;
+      padding: 80px 48px 0;
+    }
+    .equipe-bloc .capitales {
+      font-size: 40px;
+      line-height: 46px;
+      letter-spacing: 0.03em;
+    }
+    .equipe-bloc .filet-poles {
+      width: 124px;
+    }
+    .equipe-bloc .chapo {
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 26px;
     }
     .membres {
       flex-direction: row;
       justify-content: center;
       gap: 120px;
-      padding: 0 0 40px;
+    }
+    .membre {
+      width: 400px;
+    }
+    .dos {
+      inset: 8px 14px;
     }
     .fiche {
+      height: 300px;
       padding: 86px 42px 44px;
+    }
+    .portrait {
+      top: -52px;
+      width: 104px;
+      height: 104px;
+      margin-left: -52px;
     }
     figcaption strong {
       font-size: 28px;
-      white-space: nowrap;
     }
     figcaption span {
       font-size: 20px;
+      font-style: normal;
+    }
+    blockquote {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 24px;
     }
   }
 </style>

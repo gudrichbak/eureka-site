@@ -8,11 +8,11 @@ import Icone from './Icone.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { CONTACT } from '../../config';
 import logoStore from '../../assets/logos/store-couleur.png';
-import produit from '../../assets/images/store/produit-phare.png';
-import vue1 from '../../assets/images/accueil/store-2.jpg';
-import vue2 from '../../assets/images/accueil/store-3.jpg';
-import vue3 from '../../assets/images/accueil/store-4.jpg';
-import vue4 from '../../assets/images/accueil/store-5.jpg';
+import produit from '../../assets/images/store/produit-phare.webp';
+import vue1 from '../../assets/images/accueil/store-1.jpg';
+import vue2 from '../../assets/images/accueil/store-2.jpg';
+import vue3 from '../../assets/images/accueil/store-3.jpg';
+import vue4 from '../../assets/images/accueil/store-4.jpg';
 
 interface Props {
   langue: Langue;
@@ -21,55 +21,63 @@ const { langue } = Astro.props;
 const t = TEXTES[langue];
 const s = t.storePage;
 const haut = t.pages.store;
+const vues = [
+  { image: vue1, mx: 36 },
+  { image: vue2, mx: 118 },
+  { image: vue3, mx: 200 },
+  { image: vue4, mx: 282 },
+];
 const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
 ---
 
 <Site langue={langue} page="store">
-  <section class="haut">
-    <span class="aplat" aria-hidden="true"></span>
-    <div class="visuel">
-      <Image class="produit" src={produit} alt="" width={1160} loading="eager" />
-      <div class="vues" aria-hidden="true">
-        {[vue1, vue2, vue3, vue4].map((v) => <Image class="vue" src={v} alt="" width={120} />)}
+  <section class="plan haut">
+    <div class="cadre" style="--haut: 720; --mhaut: 720">
+      <span class="pos aplat" style="--x: 0; --y: 76; --w: 517; --b: 0; --mx: 0; --my: 64; --mw: 390; --mh: 330" aria-hidden="true"></span>
+      <div class="pos produit" style="--x: 61; --y: 194; --w: 577; --h: 400; --mx: 30; --my: 84; --mw: 330; --mh: 220">
+        <Image class="contient" src={produit} alt="" width={1160} loading="eager" />
       </div>
-    </div>
-    <div class="haut-texte">
-      <div class="marque">
-        <Image class="logo" src={logoStore} alt="Eureka Store" width={240} loading="eager" />
-        <span class="pastille">{haut.surtitre}</span>
+      {
+        vues.map((v) => (
+          <div class="pos vue mobile" style={`--mx: ${v.mx}; --my: 320; --mw: 58; --mh: 58`} aria-hidden="true">
+            <Image class="remplit" src={v.image} alt="" width={120} />
+          </div>
+        ))
+      }
+      <div class="pos haut-texte" style="--x: 690; --y: 132; --w: 500; --mx: 20; --my: 408; --mw: 350">
+        <div class="marque">
+          <Image class="logo" src={logoStore} alt="Eureka Store" width={240} loading="eager" />
+          <span class="pastille">{haut.surtitre}</span>
+        </div>
+        <h1>{haut.titre}</h1>
+        <p class="sous-titre">
+          {haut.sousTitre}
+          <span class="mobile"> {s.ouvertureCourt} <strong>{s.dateOuverture}</strong></span>
+        </p>
+        <div class="haut-boutons ordi">
+          <a class="action encre" href="#notif">
+            <Icone nom="cloche" />
+            {haut.bouton1}
+          </a>
+          <a class="action ligne" href="#maintenant">{haut.bouton2}</a>
+        </div>
+        <p class="ouverture ordi">{s.ouverture} <strong>{s.dateOuverture}</strong></p>
+        <ul class="liste ordi">
+          {s.liste.map((l) => <li>{l}</li>)}
+        </ul>
       </div>
-      <h1>{haut.titre}</h1>
-      <p class="sous-titre">
-        {haut.sousTitre}
-        <span class="mobile"> {s.ouvertureCourt} <strong>{s.dateOuverture}</strong></span>
-      </p>
-      <div class="haut-boutons">
+      <div class="pos haut-boutons mobile" style="--mx: 20; --mb: 36; --mw: 350">
         <a class="action encre" href="#notif">
           <Icone nom="cloche" />
           {haut.bouton1}
         </a>
         <a class="action ligne" href="#maintenant">{haut.bouton2}</a>
       </div>
-      <p class="ouverture ordi">{s.ouverture} <strong>{s.dateOuverture}</strong></p>
-      <ul class="liste ordi">
-        {s.liste.map((l) => <li>{l}</li>)}
-      </ul>
+      <span class="pos coin ordi" style="--r: 0; --b: 0; --w: 120; --h: 110" aria-hidden="true"></span>
     </div>
-    <span class="coin ordi" aria-hidden="true"></span>
   </section>
 
   <div class="corps">
-  <section class="maintenant" id="maintenant">
-    <div>
-      <h2>{s.maintenantTitre}</h2>
-      <p>{s.maintenantTexte}</p>
-    </div>
-    <a class="action encre" href={`https://wa.me/${CONTACT.whatsapp}`}>
-      <Icone nom="message" />
-      {t.pages.contact.bouton1}
-    </a>
-  </section>
-
   <section class="bloc">
     <EnteteBloc surtitre={s.rayonsSurtitre} titre={s.rayonsTitre} texte={s.rayonsTexte} couleur="var(--store-texte)" />
     <ul class="rayons">
@@ -82,6 +90,17 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
         ))
       }
     </ul>
+  </section>
+
+  <section class="maintenant" id="maintenant">
+    <div>
+      <h2>{s.maintenantTitre}</h2>
+      <p>{s.maintenantTexte}</p>
+    </div>
+    <a class="action encre" href={`https://wa.me/${CONTACT.whatsapp}`}>
+      <Icone nom="message" />
+      {t.pages.contact.bouton1}
+    </a>
   </section>
 
   <section class="notif" id="notif">
@@ -115,7 +134,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
         {s.prevenir}
         <Icone nom="fleche" />
       </button>
-      <p class="note">{t.formulaire.note}</p>
     </form>
   </section>
 
@@ -135,55 +153,29 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     }
   }
 
-  /* Haut de page clair : produit phare sur un aplat vert pâle, texte dessous ou à droite */
+  /* Haut de page clair, aux cotes de la maquette (voir « Plans à cotes fixes » dans global.css) */
   .haut {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 720px;
-    padding: 84px var(--marge) 36px;
-    overflow: hidden;
     background: var(--blanc);
     color: var(--ink);
   }
   .aplat {
-    position: absolute;
-    top: 64px;
-    right: 0;
-    left: 0;
-    height: 330px;
     border-bottom-right-radius: 90px;
     background: var(--store-fond);
   }
-  .visuel {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-  }
-  .visuel :global(.produit) {
-    width: min(330px, 100%);
-    height: 220px;
+  .produit :global(.contient) {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
   }
-  .vues {
-    display: flex;
-    justify-content: space-between;
-    width: min(304px, 100%);
-  }
-  .vues :global(.vue) {
-    width: 58px;
-    height: 58px;
+  .vue {
+    overflow: hidden;
     border-radius: 10px;
-    object-fit: cover;
+    background: var(--store-fond);
   }
   .haut-texte {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 30px;
   }
   .marque {
     display: flex;
@@ -191,7 +183,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     gap: 10px;
   }
   .marque :global(.logo) {
-    width: auto;
+    width: 96px;
     height: 40px;
   }
   .pastille {
@@ -220,10 +212,8 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
   }
   .haut-boutons {
     display: flex;
-    flex-wrap: wrap;
     flex-direction: column;
     gap: 10px;
-    margin-top: 24px;
   }
   .haut-boutons .action {
     font-size: 14px;
@@ -232,6 +222,63 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
   .haut-boutons .ligne {
     border: 1.5px solid var(--ink);
     color: var(--ink);
+  }
+  .liste {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--etiquette);
+    font-size: 13px;
+    line-height: 22px;
+    list-style: disc;
+  }
+  .coin {
+    border-top-left-radius: 60px;
+    background: var(--store-fond);
+  }
+  @media (min-width: 1024px) {
+    .aplat {
+      border-bottom-right-radius: 0;
+      border-top-right-radius: 140px;
+    }
+    .haut-texte {
+      gap: 14px;
+    }
+    .marque {
+      gap: 12px;
+    }
+    .marque :global(.logo) {
+      width: 115px;
+      height: 48px;
+    }
+    .pastille {
+      padding: 6px 14px;
+      font-size: 12px;
+    }
+    .haut h1 {
+      margin-top: 4px;
+      font-size: 54px;
+      line-height: 58px;
+      letter-spacing: -0.02em;
+    }
+    .sous-titre {
+      font-size: 18px;
+      line-height: 27px;
+    }
+    .haut-boutons {
+      flex-direction: row;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .haut-boutons .action {
+      height: 56px;
+      padding: 0 22px;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+    .ouverture {
+      margin-top: 2px;
+      font-size: 14px;
+    }
   }
 
   /* Contenu sous le haut : sur ordinateur, le bandeau passe entre les rayons et le formulaire */
@@ -248,6 +295,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
   }
   .rayons {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin: 0;
     padding: 0;
@@ -259,23 +307,24 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     flex-direction: column;
     justify-content: flex-end;
     min-height: 120px;
-    padding: 20px;
-    border-radius: var(--rayon-m);
+    padding: 14px;
+    border-radius: 14px;
     background: var(--gris-clair);
   }
   .rayon strong {
-    font-size: 18px;
+    font-size: 14px;
+    line-height: 19px;
     font-weight: 600;
   }
   .badge {
     position: absolute;
-    top: var(--espace-3);
-    right: var(--espace-3);
-    padding: 5px 12px;
+    top: 10px;
+    right: 10px;
+    padding: 3px 9px;
     border-radius: 999px;
-    background: var(--blanc);
+    background: var(--gris-clair);
     color: var(--store-texte);
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 600;
   }
 
@@ -386,11 +435,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     background: var(--noir);
     color: var(--blanc);
   }
-  .note {
-    font-size: 13px;
-    line-height: 19px;
-    opacity: 0.85;
-  }
 
   /* Besoin de matériel maintenant */
   .maintenant {
@@ -432,125 +476,26 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     .rayon {
       min-height: 200px;
       padding: var(--espace-4);
+      border-radius: 16px;
     }
     .rayon strong {
       font-size: 20px;
+      line-height: 30px;
     }
     .badge {
       top: 20px;
       right: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
     }
     .action {
       align-self: flex-start;
     }
   }
-  @media (min-width: 768px) {
-    .haut {
-      padding: 100px 40px 48px;
-    }
-    .aplat {
-      top: 76px;
-      height: 400px;
-    }
-    .visuel :global(.produit) {
-      width: min(480px, 100%);
-      height: 300px;
-    }
-    .haut-boutons {
-      flex-direction: row;
-    }
-  }
-
   @media (min-width: 1024px) {
-    .haut {
-      display: grid;
-      grid-template-columns: minmax(0, 577px) minmax(0, 500px);
-      align-items: center;
-      justify-content: space-between;
-      gap: 52px;
-      height: 720px;
-      min-height: 0;
-      padding: 76px max(48px, calc(100% - 1190px)) 0 60px;
-    }
-    .aplat {
-      top: 76px;
-      bottom: 0;
-      width: 40%;
-      height: auto;
-      border-bottom-right-radius: 0;
-      border-top-right-radius: 140px;
-    }
-    .visuel :global(.produit) {
-      width: 100%;
-      height: 400px;
-    }
-    .vues {
-      display: none;
-    }
-    .haut-texte {
-      gap: 14px;
-      margin: 0 0 40px;
-    }
-    .marque {
-      gap: 12px;
-    }
-    .marque :global(.logo) {
-      height: 48px;
-    }
-    .pastille {
-      padding: 6px 14px;
-      font-size: 12px;
-    }
-    .haut h1 {
-      margin-top: 4px;
-      font-size: 54px;
-      line-height: 58px;
-      letter-spacing: -0.02em;
-    }
-    .sous-titre {
-      font-size: 18px;
-      line-height: 28px;
-    }
-    .haut-boutons {
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .haut-boutons .action {
-      height: 56px;
-      padding: 0 22px;
-      letter-spacing: 0.04em;
-    }
-    .ouverture {
-      margin-top: 2px;
-      font-size: 14px;
-    }
-    .liste {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      color: var(--etiquette);
-      font-size: 13px;
-      line-height: 22px;
-    }
-    .coin {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 120px;
-      height: 110px;
-      border-top-left-radius: 60px;
-      background: var(--store-fond);
-    }
-
-    /* Bandeau WhatsApp entre les rayons et le formulaire, fond blanc, bouton vert */
-    .bloc {
-      order: 1;
-    }
+    /* Bandeau WhatsApp sur fond blanc, bouton vert */
     .maintenant {
-      order: 2;
       background: var(--blanc);
-    }
-    .notif {
-      order: 3;
     }
     .maintenant .encre {
       background: var(--whatsapp);
@@ -587,6 +532,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     }
     .maintenant h2 {
       font-size: 28px;
+      line-height: 1.5;
     }
     .maintenant p {
       font-size: 16px;

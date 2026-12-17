@@ -8,5 +8,6 @@ categorie_fr: "Événements"
 categorie_en: "Events"
 image: ../../assets/realisations/photos-05.jpg
 phare: true
+ordre: 5
 brouillon: false
 ---

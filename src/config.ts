@@ -32,3 +32,16 @@ export const HORAIRES: { jours: { fr: string; en: string }; heures: { fr: string
   { jours: { fr: 'Samedi', en: 'Saturday' }, heures: { fr: '10 h - 16 h', en: '10 am - 4 pm' } },
   { jours: { fr: 'Dimanche', en: 'Sunday' }, heures: { fr: 'Fermé', en: 'Closed' } },
 ];
+
+/**
+ * Vidéos de fond (boucles courtes, sans son). Pour l'instant, des versions légères rangées dans public/videos/.
+ * Quand le stockage Cloudflare R2 sera prêt, il suffira de remplacer `/videos` par son adresse publique,
+ * par exemple 'https://videos.eureka-cg.com'.
+ */
+const DOSSIER_VIDEOS = '/videos';
+export const VIDEOS = {
+  accueilFilms: { ordi: `${DOSSIER_VIDEOS}/films-accueil.mp4`, mobile: `${DOSSIER_VIDEOS}/films-mobile.mp4` },
+  sectionFilms: { ordi: `${DOSSIER_VIDEOS}/films-section.mp4`, mobile: `${DOSSIER_VIDEOS}/films-section-mobile.mp4` },
+  sectionSkypixel: { ordi: `${DOSSIER_VIDEOS}/skypixel-section.mp4`, mobile: `${DOSSIER_VIDEOS}/skypixel-section-mobile.mp4` },
+  pageFilms: { ordi: `${DOSSIER_VIDEOS}/films-page.mp4`, mobile: `${DOSSIER_VIDEOS}/films-mobile.mp4` },
+};

@@ -7,6 +7,6 @@ annee: 2026
 categorie_fr: "Corporate"
 categorie_en: "Corporate"
 image: ../../assets/realisations/photos-12.jpg
-phare: true
+phare: false
 brouillon: false
 ---

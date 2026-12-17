@@ -41,8 +41,10 @@ const realisations = defineCollection({
       image: image().optional(),
       /** Adresse de la vidéo (R2, YouTube ou Vimeo) */
       video: z.string().optional(),
-      /** true : la réalisation apparaît aussi dans « Nos projets » sur l'accueil */
+      /** true : la réalisation apparaît aussi dans « Quelques projets » sur l'accueil */
       phare: z.boolean().default(false),
+      /** Place dans les carrousels : 1 passe en premier. Sans numéro, la réalisation vient après. */
+      ordre: z.number().int().positive().default(99),
       /** true : la réalisation est préparée mais pas encore montrée sur le site */
       brouillon: z.boolean().default(false),
     }),

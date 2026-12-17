@@ -8,5 +8,6 @@ categorie_fr: "Édition"
 categorie_en: "Publishing"
 image: ../../assets/images/accueil/design-livres.jpg
 phare: false
+ordre: 4
 brouillon: false
 ---

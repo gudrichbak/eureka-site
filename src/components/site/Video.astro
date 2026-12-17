@@ -1,0 +1,91 @@
+---
+// Vidéo de fond en boucle, sans son, comme sur les maquettes (Films, Skypixel).
+// Une image fixe s'affiche d'abord (et reste seule si le visiteur a demandé moins d'animations) ;
+// la vidéo se charge ensuite : celle du téléphone ou celle de l'ordinateur, jamais les deux.
+// Adresses des vidéos : src/config.ts (VIDEOS).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** Adresse de la vidéo pour l'ordinateur */
+  ordi: string;
+  /** Adresse de la vidéo pour le téléphone (par défaut, la même) */
+  mobile?: string;
+  /** Image affichée avant la vidéo, sur ordinateur */
+  image: ImageMetadata;
+  /** Image affichée avant la vidéo, sur téléphone (par défaut, la même) */
+  imageMobile?: ImageMetadata;
+  class?: string;
+}
+const { ordi, mobile = ordi, image, imageMobile, class: classe } = Astro.props;
+---
+
+<div class:list={['video', classe]}>
+  {
+    imageMobile ? (
+      <>
+        <Image class="remplit ordi" src={image} alt="" width={1600} loading="eager" />
+        <Image class="remplit mobile" src={imageMobile} alt="" width={800} loading="eager" />
+      </>
+    ) : (
+      <Image class="remplit" src={image} alt="" width={1600} loading="eager" />
+    )
+  }
+  <video class="remplit" data-ordi={ordi} data-mobile={mobile} muted loop playsinline preload="none" aria-hidden="true"
+  ></video>
+</div>
+
+<style>
+  .video {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  video {
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  video.prete {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  // Choisit la vidéo selon la largeur de l'écran et la lance quand elle est visible
+  const ordinateur = window.matchMedia('(min-width: 1024px)');
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-ordi]');
+
+  const charger = (v: HTMLVideoElement) => {
+    const adresse = (ordinateur.matches ? v.dataset.ordi : v.dataset.mobile) ?? '';
+    if (!adresse || v.getAttribute('src') === adresse) return;
+    v.src = adresse;
+    v.addEventListener('playing', () => v.classList.add('prete'), { once: true });
+  };
+
+  if (!calme.matches) {
+    const observateur = new IntersectionObserver(
+      (entrees) => {
+        entrees.forEach(({ target, isIntersecting }) => {
+          const v = target as HTMLVideoElement;
+          if (isIntersecting) {
+            charger(v);
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      },
+      { rootMargin: '200px' },
+    );
+    videos.forEach((v) => observateur.observe(v));
+    ordinateur.addEventListener('change', () =>
+      videos.forEach((v) => {
+        v.classList.remove('prete');
+        v.removeAttribute('src');
+        charger(v);
+        v.play().catch(() => {});
+      }),
+    );
+  }
+</script>

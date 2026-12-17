@@ -110,6 +110,12 @@ const clair = ['accueil', 'photos', 'design', 'skypixel', 'store', 'contact'].in
     width: 123px;
     height: auto;
   }
+  /* Très petits écrans (320 px) : logo un peu plus petit pour laisser la place au menu */
+  @media (max-width: 359px) {
+    .logo img {
+      width: 100px;
+    }
+  }
   .poles,
   .langues,
   .devis {
