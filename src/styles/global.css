@@ -61,6 +61,8 @@
   --blanc-70: rgb(255 255 255 / 0.7);
   /* Phrase sous le titre « équipe » sur téléphone (À propos) */
   --gris-chapo: #8a8790;
+  /* Voile derrière la fenêtre de confirmation des formulaires */
+  --voile-fenetre: rgb(20 19 23 / 0.6);
   --design-tuile: #a99bb5;
   --gris-bientot: #e7e8e8;
   --gris-store: #f0f1f1;

@@ -4,8 +4,8 @@
 
 1. Le formulaire (devis sur l'accueil et les pages pôles, page Contact, page Store) part vers l'adresse `/api/formulaire` du site.
 2. Un petit serveur Cloudflare (`src/worker.ts`) transforme la demande en e-mail et l'envoie à `contact@eureka-cg.com` (adresse définie dans `src/config.ts`).
-3. Le visiteur voit « Merci, votre message est bien envoyé » et un bouton vert **Continuer sur WhatsApp**. Ce bouton ouvre WhatsApp vers le numéro d'Eureka avec sa demande déjà écrite.
-4. Si l'envoi de l'e-mail échoue, le visiteur voit un message d'erreur et le même bouton WhatsApp : la demande n'est pas perdue.
+3. Une fenêtre de confirmation s'ouvre : « Demande bien reçue », avec un bouton vert **Continuer sur WhatsApp**. Ce bouton ouvre WhatsApp vers le numéro d'Eureka avec sa demande déjà écrite.
+4. Si l'envoi de l'e-mail échoue, la fenêtre l'indique et propose le même bouton WhatsApp : la demande n'est pas perdue.
 
 L'e-mail reçu contient : le nom du formulaire (par exemple « Demande de devis - Films »), tous les champs remplis, la page d'origine et l'heure de Brazzaville. Si le visiteur a laissé un e-mail, il suffit de cliquer sur « Répondre » pour lui écrire.
 
