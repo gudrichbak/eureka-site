@@ -13,29 +13,29 @@ Aucun mot de passe ni clé n'est dans le dépôt : l'envoi passe par la liaison 
 
 ## À faire une seule fois dans Cloudflare
 
-### 1. Recevoir les e-mails sur contact@eureka-cg.com (Email Routing)
+Les e-mails d'eureka-cg.com sont reçus par **Private Email** (Namecheap) : enregistrements MX `mx1/mx2.privateemail.com`.
+**Ne pas activer Email Routing** : il remplacerait ces enregistrements et les boîtes Private Email ne recevraient plus rien.
+Le site a seulement besoin d'**envoyer** vers contact@eureka-cg.com ; Private Email continue de recevoir comme avant.
 
-1. Tableau de bord Cloudflare, domaine **eureka-cg.com**, menu **Email**, puis **Email Routing**, puis **Commencer**.
-2. Créer l'adresse personnalisée `contact@eureka-cg.com`, avec pour action « Envoyer vers » la boîte où vous lisez vos e-mails (par exemple une adresse Gmail).
-3. Cloudflare envoie un e-mail de vérification à cette boîte : cliquer sur le lien. L'adresse apparaît alors comme **vérifiée** dans « Adresses de destination ».
-4. Accepter l'ajout des enregistrements DNS proposés (MX et SPF).
+### 1. Vérifier l'adresse qui reçoit les formulaires
+
+Avec l'offre gratuite de Workers, Cloudflare n'envoie qu'à des adresses **vérifiées** (ces envois sont gratuits).
+
+1. Menu **Email**, puis **Email Routing**, bouton **Destination addresses** (en haut à droite), sans cliquer sur « Onboard Domain ».
+2. Ajouter `contact@eureka-cg.com`.
+3. Ouvrir la boîte contact@eureka-cg.com dans Private Email et cliquer sur le lien de vérification envoyé par Cloudflare.
+4. L'adresse doit apparaître comme **Verified**.
 
 ### 2. Autoriser le site à envoyer des e-mails (Email Sending)
 
 1. Menu **Compute**, puis **Email Service**, puis **Email Sending**, puis **Onboard Domain**, et choisir **eureka-cg.com**.
-2. Accepter les enregistrements DNS proposés. Ils servent à prouver que les e-mails viennent bien de vous et à éviter les spams.
+2. Relire les enregistrements DNS proposés avant de valider : ils doivent concerner le sous-domaine `cf-bounce` (et un enregistrement DMARC), **jamais** les MX de `eureka-cg.com` lui-même.
 3. Attendre que le domaine soit indiqué comme prêt. L'expéditeur des formulaires est `formulaire@eureka-cg.com`.
 
-### 3. Point important : l'offre gratuite
+### 3. Si l'adresse de réception change
 
-Avec l'offre gratuite de Workers, Cloudflare n'envoie qu'à des adresses **vérifiées** (étape 1.3), et ces envois sont gratuits.
-
-Si l'e-mail n'arrive pas sur `contact@eureka-cg.com`, on indique au site d'écrire directement à la boîte vérifiée :
-
-- Cloudflare, Workers, **eureka-site**, Paramètres, **Variables**.
-- Ajouter la variable `DESTINATION` avec, pour valeur, l'adresse vérifiée.
-
-Cette adresse reste chez Cloudflare et n'entre pas dans le dépôt.
+Pour envoyer les formulaires vers une autre boîte vérifiée : Cloudflare, Workers, **eureka-site**, Paramètres, **Variables**, ajouter la variable `DESTINATION` avec cette adresse.
+Elle reste chez Cloudflare et n'entre pas dans le dépôt.
 
 ## Vérifier que tout marche
 
