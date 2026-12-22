@@ -8,5 +8,5 @@ categorie_fr: "Corporate"
 categorie_en: "Corporate"
 image: ../../assets/realisations/photos-11.jpg
 phare: false
-brouillon: false
+brouillon: true
 ---

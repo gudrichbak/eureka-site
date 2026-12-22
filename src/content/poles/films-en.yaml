@@ -6,15 +6,20 @@ services:
   titre: "What we do"
   liste:
     - nom: "Commercials and spots"
-      texte: "For TV, the web and social media."
+      texte: "For TV, the web and social media. A strong idea, careful filming and an edit designed to grab attention in a few seconds."
+      image: ../../assets/realisations/films-01.jpg
     - nom: "Corporate films"
-      texte: "Showcase your company, your teams, your projects."
+      texte: "Present your company, your teams and your projects with a clear, professional film, from interview to cutaway."
+      image: ../../assets/realisations/films-02.jpg
     - nom: "Short films"
-      texte: "From writing the script to release."
+      texte: "From writing the script to release: casting, filming, editing, colour grading and sound."
+      image: ../../assets/realisations/films-03.jpg
     - nom: "Reels and short content"
-      texte: "Vertical formats for Instagram and TikTok."
+      texte: "Vertical formats for Instagram, TikTok and WhatsApp, delivered ready to post."
+      image: ../../assets/images/videos/films-section.jpg
     - nom: "Event coverage"
-      texte: "Concerts, weddings, conferences, launches."
+      texte: "Concerts, weddings, conferences, launches: several cameras, clean sound and a keepsake film delivered quickly."
+      image: ../../assets/realisations/films-04.jpg
 
 realisations:
   titre: "Some of our work"

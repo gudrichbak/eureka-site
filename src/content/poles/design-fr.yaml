@@ -6,15 +6,20 @@ services:
   titre: "Ce que nous faisons"
   liste:
     - nom: "Identité visuelle"
-      texte: "Logo, charte graphique, cartes de visite."
+      texte: "Logo, charte graphique et cartes de visite : une image claire et cohérente sur tous vos supports."
+      image: ../../assets/images/accueil/design-phare.jpg
     - nom: "Flyers et affiches"
-      texte: "Événements, concerts, promotions, menus."
+      texte: "Événements, concerts, promotions, menus : des visuels qui se remarquent et se lisent vite."
+      image: ../../assets/images/accueil/design-flyers.jpg
     - nom: "Livres et édition"
-      texte: "Couvertures, mise en page, magazines."
+      texte: "Couvertures, mise en page, magazines : du fichier brut au document prêt à imprimer."
+      image: ../../assets/images/accueil/design-livres.jpg
     - nom: "Apps et sites web"
-      texte: "Maquettes d'interfaces mobiles et web."
+      texte: "Maquettes d’interfaces mobiles et web, pensées pour vos utilisateurs."
+      image: ../../assets/images/accueil/design-apps.jpg
     - nom: "Réseaux sociaux"
-      texte: "Visuels et gabarits pour vos publications."
+      texte: "Visuels et gabarits pour vos publications, déclinés dans votre style."
+      image: ../../assets/images/accueil/design.jpg
 
 realisations:
   titre: "Projets"

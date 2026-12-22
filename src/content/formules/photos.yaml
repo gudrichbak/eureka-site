@@ -6,7 +6,7 @@ pole: photos
 formules:
   - nom_fr: "Séance studio"
     nom_en: "Studio session"
-    prix: 50000
+    prix: 35000
     inclus_fr:
       - "1 h en studio"
       - "10 photos retouchées"
@@ -17,7 +17,7 @@ formules:
       - "Private online gallery"
   - nom_fr: "Séance extérieure"
     nom_en: "On-location session"
-    prix: 100000
+    prix: 50000
     inclus_fr:
       - "2 h sur un lieu au choix"
       - "25 photos retouchées"
@@ -28,7 +28,7 @@ formules:
       - "Private online gallery"
   - nom_fr: "Événement"
     nom_en: "Event"
-    prix: 200000
+    prix: 150000
     inclus_fr:
       - "Demi-journée ou journée"
       - "Toutes les photos triées"

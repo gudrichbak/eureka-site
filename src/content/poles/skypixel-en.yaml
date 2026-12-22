@@ -6,15 +6,20 @@ services:
   titre: "What we do"
   liste:
     - nom: "Events"
-      texte: "Weddings, festivals, openings seen from above."
+      texte: "Weddings, festivals, openings seen from above, for images no one else will have."
+      image: ../../assets/realisations/skypixel-01.jpg
     - nom: "Real estate and hospitality"
-      texte: "Showcase a property and its surroundings."
+      texte: "Showcase a property and its surroundings: access, view, neighbourhood."
+      image: ../../assets/realisations/skypixel-03.jpg
     - nom: "Construction"
-      texte: "Progress monitoring and visual surveys."
+      texte: "Progress tracking and regular visual surveys, from the first stone to handover."
+      image: ../../assets/realisations/skypixel-04.jpg
     - nom: "Tourism and landscapes"
-      texte: "Show a region, a site, a city."
+      texte: "Show a region, a site, a city from its best angle."
+      image: ../../assets/realisations/skypixel-02.jpg
     - nom: "Commercials and music videos"
-      texte: "Aerial shots for your films and videos."
+      texte: "Aerial shots for your films, commercials and music videos."
+      image: ../../assets/realisations/skypixel-05.jpg
 
 realisations:
   titre: "Recent flights"

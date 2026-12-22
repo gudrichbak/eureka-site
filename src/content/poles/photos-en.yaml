@@ -5,16 +5,21 @@ langue: en
 services:
   titre: "What we do"
   liste:
-    - nom: "Studio shoots"
-      texte: "Portraits, portfolios, family or couple photos."
-    - nom: "On-location shoots"
-      texte: "At a place of your choice, in and around Brazzaville."
+    - nom: "Studio shoot"
+      texte: "Portraits, portfolios, family or couple photos, with controlled lighting and careful retouching."
+      image: ../../assets/realisations/photos-10.jpg
+    - nom: "Location shoot"
+      texte: "At a place of your choice, in and around Brazzaville: natural light and settings that suit you."
+      image: ../../assets/realisations/photos-07.jpg
     - nom: "Events"
-      texte: "Weddings, birthdays, conferences, parties."
+      texte: "Weddings, birthdays, conferences, parties: the big moments, without missing one."
+      image: ../../assets/realisations/photos-08.jpg
     - nom: "Product photography"
-      texte: "Catalogs, e-commerce, restaurant menus."
+      texte: "Catalogues, e-commerce, restaurant menus: sharp images that make people want to buy."
+      image: ../../assets/images/accueil/store-1.jpg
     - nom: "Corporate portraits"
-      texte: "Teams, executives, professional profiles."
+      texte: "Teams, executives, professional profiles, consistent and ready for the web."
+      image: ../../assets/images/accueil/photos-2.jpg
 
 realisations:
   titre: "Gallery"

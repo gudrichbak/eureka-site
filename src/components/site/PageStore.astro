@@ -1,18 +1,15 @@
 ---
 // Page Store, d'après la maquette HF-Store : haut clair « Bientôt disponible » avec le produit phare,
-// bandeau WhatsApp, rayons prévus et formulaire « Soyez prévenu de l'ouverture ».
+// bandeau WhatsApp et formulaire « Soyez prévenu de l'ouverture ».
 import Site from '../../layouts/Site.astro';
 import { Image } from 'astro:assets';
 import EnteteBloc from './EnteteBloc.astro';
 import Icone from './Icone.astro';
+import RetourFormulaire from './RetourFormulaire.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { CONTACT } from '../../config';
 import logoStore from '../../assets/logos/store-couleur.png';
-import produit from '../../assets/images/store/produit-phare.webp';
-import vue1 from '../../assets/images/accueil/store-1.jpg';
-import vue2 from '../../assets/images/accueil/store-2.jpg';
-import vue3 from '../../assets/images/accueil/store-3.jpg';
-import vue4 from '../../assets/images/accueil/store-4.jpg';
+import produit from '../../assets/images/store/produit-phare-shopping.webp';
 
 interface Props {
   langue: Langue;
@@ -21,12 +18,6 @@ const { langue } = Astro.props;
 const t = TEXTES[langue];
 const s = t.storePage;
 const haut = t.pages.store;
-const vues = [
-  { image: vue1, mx: 36 },
-  { image: vue2, mx: 118 },
-  { image: vue3, mx: 200 },
-  { image: vue4, mx: 282 },
-];
 const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
 ---
 
@@ -34,25 +25,16 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
   <section class="plan haut">
     <div class="cadre" style="--haut: 720; --mhaut: 720">
       <span class="pos aplat" style="--x: 0; --y: 76; --w: 517; --b: 0; --mx: 0; --my: 64; --mw: 390; --mh: 330" aria-hidden="true"></span>
-      <div class="pos produit" style="--x: 61; --y: 194; --w: 577; --h: 400; --mx: 30; --my: 84; --mw: 330; --mh: 220">
+      <div class="pos produit" style="--x: -57; --y: 185; --w: 720; --h: 535; --mx: 10; --my: 106; --mw: 370; --mh: 288">
         <Image class="contient" src={produit} alt="" width={1160} loading="eager" />
       </div>
-      {
-        vues.map((v) => (
-          <div class="pos vue mobile" style={`--mx: ${v.mx}; --my: 320; --mw: 58; --mh: 58`} aria-hidden="true">
-            <Image class="remplit" src={v.image} alt="" width={120} />
-          </div>
-        ))
-      }
-      <div class="pos haut-texte" style="--x: 690; --y: 132; --w: 500; --mx: 20; --my: 408; --mw: 350">
+      <div class="pos haut-texte" style="--x: 663; --y: 263; --w: 500; --mx: 20; --my: 408; --mw: 350">
         <div class="marque">
           <Image class="logo" src={logoStore} alt="Eureka Store" width={240} loading="eager" />
-          <span class="pastille">{haut.surtitre}</span>
         </div>
         <h1>{haut.titre}</h1>
         <p class="sous-titre">
           {haut.sousTitre}
-          <span class="mobile"> {s.ouvertureCourt} <strong>{s.dateOuverture}</strong></span>
         </p>
         <div class="haut-boutons ordi">
           <a class="action encre" href="#notif">
@@ -61,10 +43,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
           </a>
           <a class="action ligne" href="#maintenant">{haut.bouton2}</a>
         </div>
-        <p class="ouverture ordi">{s.ouverture} <strong>{s.dateOuverture}</strong></p>
-        <ul class="liste ordi">
-          {s.liste.map((l) => <li>{l}</li>)}
-        </ul>
       </div>
       <div class="pos haut-boutons mobile" style="--mx: 20; --mb: 36; --mw: 350">
         <a class="action encre" href="#notif">
@@ -78,21 +56,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
   </section>
 
   <div class="corps">
-  <!-- Rayons : sur téléphone seulement, la maquette ordinateur les a retirés -->
-  <section class="bloc mobile">
-    <EnteteBloc surtitre={s.rayonsSurtitre} titre={s.rayonsTitre} texte={s.rayonsTexte} couleur="var(--store-texte)" />
-    <ul class="rayons">
-      {
-        s.rayons.map((r) => (
-          <li class="rayon">
-            <span class="badge">{s.bientot}</span>
-            <strong>{r}</strong>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
   <section class="maintenant" id="maintenant">
     <div>
       <h2>{s.maintenantTitre}</h2>
@@ -109,7 +72,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
       <EnteteBloc surtitre={s.notifSurtitre} titre={s.notifTitre} couleur="var(--blanc)" grand />
       <p>{s.notifTexte}</p>
     </div>
-    <form action={envoi} method="post" enctype="text/plain">
+    <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
       <div>
         <label for="s-nom">{s.prenom}</label>
         <input id="s-nom" name={s.prenom} type="text" autocomplete="given-name" required />
@@ -135,6 +98,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
         {s.prevenir}
         <Icone nom="fleche" />
       </button>
+      <RetourFormulaire langue={langue} formulaire="Store - prévenir à l'ouverture" clair />
     </form>
   </section>
 
@@ -168,11 +132,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     height: 100%;
     object-fit: contain;
   }
-  .vue {
-    overflow: hidden;
-    border-radius: 10px;
-    background: var(--store-fond);
-  }
   .haut-texte {
     display: flex;
     flex-direction: column;
@@ -187,16 +146,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     width: 96px;
     height: 40px;
   }
-  .pastille {
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--blanc);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
   .haut h1 {
     font-size: 32px;
     line-height: 36px;
@@ -207,10 +156,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     font-size: 14px;
     line-height: 21px;
   }
-  .sous-titre strong,
-  .ouverture strong {
-    color: var(--ink);
-  }
+
   .haut-boutons {
     display: flex;
     flex-direction: column;
@@ -223,14 +169,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
   .haut-boutons .ligne {
     border: 1.5px solid var(--ink);
     color: var(--ink);
-  }
-  .liste {
-    margin: 8px 0 0;
-    padding-left: 18px;
-    color: var(--etiquette);
-    font-size: 13px;
-    line-height: 22px;
-    list-style: disc;
   }
   .coin {
     border-top-left-radius: 60px;
@@ -250,10 +188,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     .marque :global(.logo) {
       width: 115px;
       height: 48px;
-    }
-    .pastille {
-      padding: 6px 14px;
-      font-size: 12px;
     }
     .haut h1 {
       margin-top: 4px;
@@ -276,58 +210,14 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
       font-size: 15px;
       letter-spacing: 0.04em;
     }
-    .ouverture {
-      margin-top: 2px;
-      font-size: 14px;
-    }
   }
 
-  /* Contenu sous le haut : sur ordinateur, le bandeau passe entre les rayons et le formulaire */
+  /* Contenu sous le haut : bandeau WhatsApp puis formulaire */
   .corps {
     display: flex;
     flex-direction: column;
   }
 
-  .bloc {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espace-4);
-    padding: 56px var(--marge);
-  }
-  .rayons {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .rayon {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: 120px;
-    padding: 14px;
-    border-radius: 14px;
-    background: var(--gris-clair);
-  }
-  .rayon strong {
-    font-size: 14px;
-    line-height: 19px;
-    font-weight: 600;
-  }
-  .badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--gris-clair);
-    color: var(--store-texte);
-    font-size: 10px;
-    font-weight: 600;
-  }
 
   /* Soyez prévenu */
   .notif {
@@ -465,29 +355,9 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
   }
 
   @media (min-width: 768px) {
-    .bloc,
     .notif,
     .maintenant {
       padding: 72px 40px;
-    }
-    .rayons {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--espace-4);
-    }
-    .rayon {
-      min-height: 200px;
-      padding: var(--espace-4);
-      border-radius: 16px;
-    }
-    .rayon strong {
-      font-size: 20px;
-      line-height: 30px;
-    }
-    .badge {
-      top: 20px;
-      right: 20px;
-      padding: 5px 12px;
-      font-size: 12px;
     }
     .action {
       align-self: flex-start;
@@ -501,13 +371,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     .maintenant .encre {
       background: var(--whatsapp);
       color: var(--blanc);
-    }
-    .bloc {
-      gap: 40px;
-      padding: 96px 48px;
-    }
-    .rayons {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .notif {
       flex-direction: row;

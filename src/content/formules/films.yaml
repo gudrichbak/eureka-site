@@ -6,7 +6,7 @@ pole: films
 formules:
   - nom_fr: "Reel / contenu court"
     nom_en: "Reel / short content"
-    prix: 150000
+    prix: 50000
     inclus_fr:
       - "1 vidéo verticale jusqu'à 60 s"
       - "Tournage d'une demi-journée"

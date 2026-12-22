@@ -19,11 +19,11 @@ export type NomReseau = 'Instagram' | 'Facebook' | 'YouTube' | 'TikTok' | 'Linke
 
 /** Coller l'adresse complète entre les guillemets de `url`. Tant qu'elle est vide, l'icône s'affiche mais n'est pas cliquable. */
 export const RESEAUX: { nom: NomReseau; url: string }[] = [
-  { nom: 'Instagram', url: '' },
-  { nom: 'Facebook', url: '' },
-  { nom: 'YouTube', url: '' },
+  { nom: 'Instagram', url: 'https://www.instagram.com/eurekacg2' },
+  { nom: 'Facebook', url: 'https://www.facebook.com/share/1JRXAKK4Xv/' },
+  { nom: 'YouTube', url: 'https://www.youtube.com/@eurekacg2' },
   { nom: 'TikTok', url: '' },
-  { nom: 'LinkedIn', url: '' },
+  { nom: 'LinkedIn', url: 'https://www.linkedin.com/in/eureka-cg-958471456' },
 ];
 
 /** Horaires du studio, page Contact. Valeurs reprises de la maquette : à confirmer. */

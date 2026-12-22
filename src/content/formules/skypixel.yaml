@@ -6,7 +6,7 @@ pole: skypixel
 formules:
   - nom_fr: "Photos aériennes"
     nom_en: "Aerial photos"
-    prix: 100000
+    prix: 30000
     inclus_fr:
       - "15 photos retouchées"
       - "Vol jusqu'à 30 min"
@@ -17,7 +17,7 @@ formules:
       - "High-definition delivery"
   - nom_fr: "Vidéo aérienne"
     nom_en: "Aerial video"
-    prix: 250000
+    prix: 50000
     inclus_fr:
       - "Plans en 4K"
       - "Montage court avec musique"

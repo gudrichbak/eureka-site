@@ -12,13 +12,10 @@ import logoDesign from '../../assets/logos/design-couleur.png';
 import logoSkypixel from '../../assets/logos/skypixel-couleur.png';
 import portrait from '../../assets/images/photos/portrait-studio.jpg';
 import visuelDesign from '../../assets/images/accueil/design.jpg';
-import designApps from '../../assets/images/accueil/design-apps.jpg';
-import designFlyers from '../../assets/images/accueil/design-flyers.jpg';
-import designLivres from '../../assets/images/accueil/design-livres.jpg';
+import designNtik from '../../assets/realisations/design-ntik-affiche.jpg';
+import designConference from '../../assets/realisations/design-conference-des-femmes-2.jpg';
+import designTshirt from '../../assets/realisations/design-ba-na-kimanu-tshirt-beige.jpg';
 import drone from '../../assets/images/skypixel/drone.webp';
-import vol1 from '../../assets/realisations/skypixel-05.jpg';
-import vol2 from '../../assets/realisations/skypixel-02.jpg';
-import vol3 from '../../assets/realisations/skypixel-03.jpg';
 
 interface Props {
   langue: Langue;
@@ -40,9 +37,9 @@ const aPartir = minimum
 
 // Vignettes Design : image, cadrage et position (ordinateur, téléphone)
 const vignettes = [
-  { image: designApps, cadrage: '50% 50%', x: 760, mx: 20 },
-  { image: designFlyers, cadrage: '50% 30%', x: 920, mx: 140 },
-  { image: designLivres, cadrage: '50% 50%', x: 1080, mx: 260 },
+  { image: designNtik, cadrage: '50% 48%', cadrageMobile: '50% 95%', x: 760, mx: 20 },
+  { image: designConference, cadrage: '50% 45%', cadrageMobile: '50% 45%', x: 920, mx: 140 },
+  { image: designTshirt, cadrage: '50% 40%', cadrageMobile: '50% 40%', x: 1080, mx: 260 },
 ];
 const abreges: Record<string, string> = { Instagram: 'Ig', Facebook: 'Fb', TikTok: 'Tt', LinkedIn: 'In', YouTube: 'Yt' };
 const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
@@ -61,7 +58,7 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
           <Image class="logo ordi" src={logoPhotos} alt={nom} width={340} loading="eager" />
           <span class="surtitre">{h.photos.surtitre}</span>
           <h1>{haut.titre}</h1>
-          <p class="mobile">{haut.sousTitre}</p>
+          <p class="mobile">{h.photos.texte}</p>
         </div>
         <div class="pos presentation ordi" style="--x: 600; --y: 420; --r: 0">
           <span class="surtitre">{h.photos.presentation}</span>
@@ -130,17 +127,13 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
         </div>
         {vignettes.map((v) => (
           <div class="pos vignette" style={`--x: ${v.x}; --y: 452; --w: 144; --h: 190; --mx: ${v.mx}; --my: 532; --mw: 110; --mh: 96`}>
-            <Image class="remplit" style={`--cadrage: ${v.cadrage}`} src={v.image} alt="" width={300} />
+            <Image class="remplit cadrage-double" style={`--cadrage-ordi: ${v.cadrage}; --cadrage-mobile: ${v.cadrageMobile}`} src={v.image} alt="" width={300} />
           </div>
         ))}
         <div class="pos boutons mobile" style="--mx: 20; --mb: 28; --mw: 350">
           <a class="action ligne bas" href="#realisations">{haut.bouton1}</a>
           <a class="action plein bas" href="#devis">{haut.bouton2}</a>
         </div>
-        <a class="pos defiler ordi" style="--r: 48; --b: 34" href="#realisations">
-          {h.design.defiler}
-          <span class="trait-40 fonce-fond" />
-        </a>
       </div>
     </section>
   )
@@ -175,13 +168,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
             </li>
           ))}
         </ul>
-        <div class="pos vols ordi" style="--x: 630; --y: 620" aria-hidden="true">
-          <span>‹</span>
-          <Image class="rond" src={vol1} alt="" width={96} />
-          <Image class="rond grand" src={vol2} alt="" width={96} />
-          <Image class="rond" src={vol3} alt="" width={96} />
-          <span>›</span>
-        </div>
         <a class="pos action ligne mobile voler" style="--mx: 20; --mb: 112; --mw: 350" href="#realisations">
           {haut.bouton1}
         </a>
@@ -224,6 +210,15 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
   .visuel,
   .vignette {
     overflow: hidden;
+  }
+  /* Vignettes Design : cadrage propre au téléphone puis à l'ordinateur */
+  .vignette :global(.cadrage-double) {
+    --cadrage: var(--cadrage-mobile);
+  }
+  @media (min-width: 1024px) {
+    .vignette :global(.cadrage-double) {
+      --cadrage: var(--cadrage-ordi);
+    }
   }
 
   /* Boutons */
@@ -430,13 +425,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     gap: 10px;
     margin-top: 4px;
   }
-  .defiler {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 12px;
-    font-weight: 600;
-  }
 
   /* ---------- Skypixel ---------- */
   .skypixel {
@@ -540,24 +528,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     font-size: 12px;
     opacity: 0.85;
   }
-  .vols {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--gris-sur-sombre);
-  }
-  .vols :global(.rond) {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-  .vols :global(.rond.grand) {
-    width: 48px;
-    height: 48px;
-    border: 2px solid var(--skypixel);
-  }
-
   /* ---------- Ordinateur ---------- */
   @media (min-width: 1024px) {
     .filigrane {

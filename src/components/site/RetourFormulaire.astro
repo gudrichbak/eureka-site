@@ -1,0 +1,83 @@
+---
+// À placer à la fin de chaque <form data-envoi> : nom du formulaire pour l'e-mail, piège à robots,
+// et zone de retour (message + bouton WhatsApp prérempli). Le script d'envoi est dans src/scripts/formulaire.ts.
+import Icone from './Icone.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+
+interface Props {
+  langue: Langue;
+  /** Nom du formulaire dans l'objet de l'e-mail reçu par Eureka, par exemple « Demande de devis - Films » */
+  formulaire: string;
+  /** Fond sombre (formulaire Store) : texte du retour en blanc */
+  clair?: boolean;
+}
+const { langue, formulaire, clair = false } = Astro.props;
+const e = TEXTES[langue].envoi;
+---
+
+<input type="hidden" name="_formulaire" value={formulaire} />
+<div class="piege" aria-hidden="true">
+  <label>
+    {e.piege}
+    <input type="text" name="_site" tabindex="-1" autocomplete="off" />
+  </label>
+</div>
+<div
+  class:list={['retour', { clair }]}
+  role="status"
+  aria-live="polite"
+  hidden
+  data-attente={e.attente}
+  data-succes={e.succes}
+  data-erreur={e.erreur}
+  data-intro={e.intro}
+>
+  <p></p>
+  <a class="suite" target="_blank" rel="noopener" hidden>
+    <Icone nom="message" />
+    {e.whatsapp}
+  </a>
+</div>
+
+<script src="../../scripts/formulaire.ts"></script>
+
+<style>
+  /* Invisible pour les visiteurs, mais rempli par les robots qui remplissent tout */
+  .piege {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .retour {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .retour[hidden] {
+    display: none;
+  }
+  .retour.clair {
+    color: var(--blanc);
+  }
+  .suite {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: var(--rayon-s);
+    background: var(--whatsapp);
+    color: var(--blanc);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .suite[hidden] {
+    display: none;
+  }
+</style>

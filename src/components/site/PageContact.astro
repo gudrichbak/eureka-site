@@ -2,10 +2,9 @@
 // Page Contact, d'après la maquette HF-Contact : grand « Parlons-en », coordonnées en trois colonnes,
 // réseaux et formulaire de message. Coordonnées et réseaux : src/config.ts.
 import Site from '../../layouts/Site.astro';
-import { Image } from 'astro:assets';
 import IconeReseau from '../IconeReseau.astro';
-import studio from '../../assets/images/contact/studio.jpg';
 import Icone, { type NomIcone } from './Icone.astro';
+import RetourFormulaire from './RetourFormulaire.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { POLES } from '../../i18n/pages';
 import { CONTACT, RESEAUX } from '../../config';
@@ -39,7 +38,7 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
     <div class="haut-texte">
       <h1>{haut.titre}</h1>
       <span class="points" aria-hidden="true">
-        <span style="background: var(--films)"></span>
+        <span class="cercle" style="background: var(--films)"></span>
         <span style="background: var(--photos)"></span>
         <span style="background: var(--design)"></span>
         <span style="background: var(--skypixel)"></span>
@@ -47,7 +46,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
       </span>
       <p>{haut.sousTitre}</p>
     </div>
-    <Image class="bandeau" src={studio} alt={t.visuels.contact} width={2000} loading="eager" />
   </section>
 
   <section class="bloc" id="coordonnees">
@@ -107,9 +105,8 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
   <section class="message" id="message">
     <div class="message-texte">
       <h2>{c.messageTitre}</h2>
-      <p class="ordi">{c.messageTexte}</p>
-      <p class="mobile">{c.messageCourt}</p>
-      <ul class="ordi">
+      <p>{c.messageTexte}</p>
+      <ul>
         {
           c.atouts.map((a) => (
             <li>
@@ -120,7 +117,7 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
         }
       </ul>
     </div>
-    <form action={envoi} method="post" enctype="text/plain">
+    <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
       <div>
         <label for="c-nom">{f.nom}</label>
         <input id="c-nom" name={f.nom} type="text" autocomplete="name" required />
@@ -153,27 +150,25 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
         {c.accord}
       </label>
       <button type="submit" class="envoyer">{c.envoyer}</button>
+      <RetourFormulaire langue={langue} formulaire="Message - page Contact" />
     </form>
   </section>
 </Site>
 
 <style>
-  /* Haut de page : grand titre, points aux couleurs des pôles, photo en bandeau */
+  /* Haut de page : grand titre blanc sur bordeaux, points aux couleurs des pôles */
   .haut {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 540px;
+    height: 297px;
     padding-top: 96px;
-    background: var(--blanc);
-    color: var(--ink);
+    background: var(--heros-panneau);
+    color: var(--blanc);
   }
   .haut-texte {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0 var(--marge) 32px;
+    padding: 0 var(--marge);
     text-align: center;
   }
   .haut h1 {
@@ -194,17 +189,17 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
     height: 6px;
     border-radius: 50%;
   }
+  /* Le point bordeaux, invisible sur le fond bordeaux, est cerclé de blanc */
+  .points .cercle {
+    outline: 1.5px solid var(--blanc-70);
+  }
   .haut p {
     max-width: 300px;
     margin-top: 14px;
-    color: var(--etiquette);
+    color: var(--blanc);
     font-size: 14px;
     line-height: 21px;
-  }
-  .haut :global(.bandeau) {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
+    opacity: 0.85;
   }
 
   .bloc {
@@ -345,7 +340,7 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
   .message-texte p {
     color: var(--etiquette);
     font-size: 15px;
-    line-height: 24px;
+    line-height: 22px;
   }
   .message ul {
     display: flex;
@@ -435,7 +430,7 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
       padding: 72px 40px;
     }
     .haut {
-      min-height: 520px;
+      height: 389px;
       padding-top: 104px;
     }
     .haut h1 {
@@ -450,9 +445,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
       margin-top: 18px;
       font-size: 15px;
       line-height: 24px;
-    }
-    .haut :global(.bandeau) {
-      height: 190px;
     }
     .envoyer {
       align-self: flex-start;

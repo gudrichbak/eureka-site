@@ -10,7 +10,8 @@ import { PAGES, POLES } from '../../i18n/pages';
 import { CONTACT } from '../../config';
 import Icone from './Icone.astro';
 import photoTournage from '../../assets/images/apropos/tournage-mobile.jpg';
-import photoPlateau from '../../assets/images/apropos/plateau.jpg';
+import portraitSourire from '../../assets/images/apropos/portrait-sourire.jpg';
+import portraitCube from '../../assets/images/apropos/portrait-cube.jpg';
 import photoEquipe from '../../assets/images/apropos/equipe.jpg';
 import portraitEureka from '../../assets/images/apropos/eureka.jpg';
 import portraitGudRich from '../../assets/images/apropos/gud-rich.jpg';
@@ -57,7 +58,8 @@ const portraits = [
     <div class="voile"></div>
     <div class="ouverture-texte">
       <h1>{d.ouverture.titre.map((ligne, i) => (i > 0 ? [<br />, ligne] : ligne))}</h1>
-      <p>{d.ouverture.texte}</p>
+      <p class="ordi">{d.ouverture.texte}</p>
+      <p class="mobile">{d.ouverture.texte_court ?? d.ouverture.texte}</p>
       <div class="boutons">
         <a class="action blanc" href={PAGES.contact[langue]}>
           {d.ouverture.bouton_contact}
@@ -69,7 +71,8 @@ const portraits = [
 
   <section class="histoire">
     <div class="photos">
-      <Image class="photo plateau" src={photoPlateau} alt="" width={560} />
+      <Image class="photo plateau ordi" style="--cadrage: 50% 20%" src={portraitSourire} alt="" width={560} />
+      <Image class="photo plateau mobile" style="--cadrage: 50% 35%" src={portraitCube} alt="" width={400} />
       <Image class="photo equipe" src={photoEquipe} alt="" width={600} />
       <div class="flottant poles-carte">
         <div class="ligne-haut">
@@ -105,10 +108,6 @@ const portraits = [
   </section>
 
   <section class="guide" aria-label={d.guide.titre}>
-    <div class="entete mobile">
-      <span class="surtitre doux">{d.guide.surtitre}</span>
-      <h2>{d.guide.titre}</h2>
-    </div>
     {
       guide.map((g, i) => (
         <div class:list={['rangee', { inverse: i % 2 === 1 }]}>
@@ -205,7 +204,7 @@ const portraits = [
       <span class="filet-poles" aria-hidden="true">
         {POLES.map((p) => <span style={`background: var(--${p})`} />)}
       </span>
-      <p class="chapo ordi">{d.equipe.texte}</p>
+      <p class="chapo">{d.equipe.texte}</p>
     </div>
     <div class="membres">
       {
@@ -373,6 +372,14 @@ const portraits = [
     color: var(--etiquette);
     font-size: 15px;
     line-height: 24px;
+  }
+  /* Équipe : phrase sous le titre, plus claire sur téléphone */
+  .equipe-bloc .chapo {
+    max-width: 330px;
+    margin-top: 6px;
+    color: var(--gris-chapo);
+    font-size: 15px;
+    line-height: 23px;
   }
 
   .etapes span {
@@ -643,7 +650,7 @@ const portraits = [
     position: absolute;
     border-radius: 12px;
     object-fit: cover;
-    object-position: 50% 40%;
+    object-position: var(--cadrage, 50% 40%);
   }
   .photos :global(.plateau) {
     top: 70px;
@@ -759,18 +766,16 @@ const portraits = [
     gap: 14px;
     padding: 56px var(--marge);
   }
-  .guide .entete {
-    margin-bottom: 10px;
-  }
   @media (max-width: 1023px) {
     .bloc.gris {
       gap: 24px;
     }
   }
-  /* Téléphone : la maquette fixe la section à 1146 px, les trois panneaux se partagent la hauteur */
+  /* Téléphone : la maquette fixe la section à 1029 px, les trois panneaux se partagent la hauteur */
   @media (max-width: 1023px) {
     .guide {
-      min-height: 1146px;
+      min-height: 1029px;
+      gap: 24px;
     }
     .rangee {
       display: flex;
@@ -1103,6 +1108,8 @@ const portraits = [
       width: 124px;
     }
     .equipe-bloc .chapo {
+      max-width: 640px;
+      color: var(--etiquette);
       margin-top: 8px;
       font-size: 16px;
       line-height: 26px;
