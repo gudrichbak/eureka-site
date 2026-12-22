@@ -5,26 +5,19 @@
 // Les images gardent le cadrage choisi dans la maquette (--cadrage).
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Site from '../../layouts/Site.astro';
 import BlocDevis from './BlocDevis.astro';
 import Carrousel from './Carrousel.astro';
 import Video from './Video.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { PAGES, POLES } from '../../i18n/pages';
-import { VIDEOS } from '../../config';
+import { CONTACT, RESEAUX, VIDEOS } from '../../config';
 import logoFilms from '../../assets/logos/films-blanc.png';
 import logoPhotos from '../../assets/logos/photos-blanc.png';
 import logoDesign from '../../assets/logos/design-couleur.png';
 import logoDesignBlanc from '../../assets/logos/design-blanc.png';
 import logoSkypixel from '../../assets/logos/skypixel-blanc.png';
 import logoStore from '../../assets/logos/store-couleur.png';
-import imgPhotos from '../../assets/images/accueil/photos.jpg';
-import imgDesign from '../../assets/images/accueil/design.jpg';
-import imgSkypixel from '../../assets/images/accueil/skypixel.jpg';
-import imgStore from '../../assets/images/accueil/store.jpg';
-import posterFilms from '../../assets/images/videos/films-accueil.jpg';
-import posterFilmsMobile from '../../assets/images/videos/films-mobile.jpg';
 import posterSectionFilms from '../../assets/images/videos/films-section.jpg';
 import posterSectionFilmsMobile from '../../assets/images/videos/films-section-mobile.jpg';
 import posterSkypixel from '../../assets/images/videos/skypixel-section.jpg';
@@ -32,15 +25,10 @@ import posterSkypixelMobile from '../../assets/images/videos/skypixel-section-mo
 import photos1 from '../../assets/images/accueil/photos-1.jpg';
 import photos2 from '../../assets/images/accueil/photos-2.jpg';
 import photos3 from '../../assets/images/accueil/photos-3.jpg';
-import designApps from '../../assets/images/accueil/design-apps.jpg';
 import designPhare from '../../assets/images/accueil/design-phare.jpg';
 import designFlyers from '../../assets/images/accueil/design-flyers.jpg';
-import designLivres from '../../assets/images/accueil/design-livres.jpg';
-import store1 from '../../assets/images/accueil/store-1.jpg';
-import store2 from '../../assets/images/accueil/store-2.jpg';
-import store3 from '../../assets/images/accueil/store-3.jpg';
-import store4 from '../../assets/images/accueil/store-4.jpg';
-import store5 from '../../assets/images/accueil/store-5.jpg';
+import designNtik from '../../assets/realisations/design-ntik-affiche.jpg';
+import designAdorons from '../../assets/realisations/design-adorons-ensemble-6-carre.jpg';
 
 interface Props {
   langue: Langue;
@@ -64,70 +52,46 @@ const carresMobile = [
 
 // Quelques projets : les réalisations « phare », dans l'ordre choisi
 const phares = (await getCollection('realisations', (r) => r.data.phare && !r.data.brouillon)).sort(
-  (x, y) => x.data.ordre - y.data.ordre || y.data.annee - x.data.annee,
+  (x, y) => x.data.ordre_accueil - y.data.ordre_accueil || x.data.ordre - y.data.ordre,
 );
 const projets = phares.map((r) => ({
   titre: langue === 'fr' ? r.data.titre_fr : r.data.titre_en,
   lien: PAGES[r.data.pole][langue] + '#realisations',
   image: r.data.image,
+  cadrage: r.data.cadrage,
+  contenir: r.data.contenir,
 }));
+
+// Bas du héros : réseaux dans l'ordre de la maquette, seulement ceux qui ont une adresse
+const ordreReseaux = ['Instagram', 'Facebook', 'LinkedIn', 'YouTube'];
+const reseaux = ordreReseaux.flatMap((nom) => RESEAUX.filter((r) => r.nom === nom && r.url));
+const [tel1, tel2] = CONTACT.telephones;
 ---
 
 <Site langue={langue} page="accueil">
-  <!-- Haut de page : titre à gauche, mosaïque des pôles à droite -->
-  <section class="plan haut">
+  <!-- Haut de page : « MORE THAN CREATION. » qui passe en blanc sur le panneau bordeaux -->
+  <section class="plan heros">
     <div class="cadre" style="--haut: 724; --mhaut: 720">
-      <div class="pos haut-texte" style="--x: 48; --y: 0; --w: 520; --h: 724; --mx: 20; --my: 88; --mw: 350">
-        <span class="surtitre">{a.surtitre}</span>
-        <p class="slogan">More than<br />creation</p>
-        <h1>{t.pages.accueil.sousTitre}</h1>
-        <a class="action noir ordi" href="#devis">{t.pages.accueil.bouton2}</a>
+      <span class="pos panneau" style="--x: 200; --y: 100; --r: 0; --b: 88; --mx: 40; --my: 170; --mr: 0; --mb: 120" aria-hidden="true"></span>
+      <p class="pos slogan" style="--x: 56; --y: 178; --mx: 20; --my: 116">
+        <span>More than</span><span>creation.</span>
+      </p>
+      <p class="pos slogan blanc-sur-panneau" style="--x: 56; --y: 178; --mx: 20; --my: 116" aria-hidden="true">
+        <span>More than</span><span>creation.</span>
+      </p>
+      <div class="pos heros-texte" style="--x: 314; --y: 441; --w: 420; --mx: 72; --my: 330; --mw: 294">
+        <h1>{a.herosTitre}</h1>
+        <p>{a.herosTexte}</p>
       </div>
-      <a class="action noir pos mobile" style="--mx: 20; --my: 274; --mw: 350; --mh: 48" href="#devis">
-        {t.pages.accueil.bouton2}
-      </a>
-
-      <a class="pos tuile" style="--x: 760; --y: 96; --w: 472; --h: 392; --mx: 20; --my: 330; --mw: 350; --mh: 140" href={lien('films')} aria-label="Eureka Films">
-        <Video ordi={VIDEOS.accueilFilms.ordi} mobile={VIDEOS.accueilFilms.mobile} image={posterFilms} imageMobile={posterFilmsMobile} />
-        <span class="tuile-nom" aria-hidden="true">{t.nav.films}</span>
-      </a>
-      <a class="pos tuile" style="--x: 520; --y: 96; --w: 232; --h: 192; --mx: 20; --my: 478; --mw: 171; --mh: 96" href={lien('photos')} aria-label="Eureka Photos">
-        <Image class="remplit" style="--cadrage: 50% 25%" src={imgPhotos} alt="" width={480} loading="eager" />
-        <span class="tuile-nom" aria-hidden="true">{t.nav.photos}</span>
-      </a>
-      <a class="pos tuile" style="--x: 448; --y: 296; --w: 304; --h: 192; --mx: 199; --my: 478; --mw: 171; --mh: 96" href={lien('design')} aria-label="Eureka Design">
-        <Image class="remplit" style="--cadrage: 50% 40%" src={imgDesign} alt="" width={620} loading="eager" />
-        <span class="tuile-nom" aria-hidden="true">{t.nav.design}</span>
-      </a>
-      <a class="pos tuile" style="--x: 520; --y: 496; --w: 232; --h: 192; --mx: 20; --my: 582; --mw: 111; --mh: 96" href={lien('skypixel')} aria-label="Eureka Skypixel">
-        <Image class="remplit" style="--cadrage: 50% 55%" src={imgSkypixel} alt="" width={480} loading="eager" />
-        <span class="tuile-nom" aria-hidden="true">{t.nav.skypixel}</span>
-      </a>
-      <a class="pos tuile" style="--x: 760; --y: 496; --w: 232; --h: 192; --mx: 139; --my: 582; --mw: 111; --mh: 96" href={lien('store')} aria-label="Eureka Store">
-        <Image class="remplit" src={imgStore} alt="" width={480} loading="eager" />
-        <span class="bientot">{a.bientotCourt}</span>
-        <span class="tuile-nom" aria-hidden="true">{t.nav.store}</span>
-      </a>
-      <div class="pos equipe" style="--x: 1000; --y: 496; --w: 232; --h: 192; --mx: 258; --my: 582; --mw: 112; --mh: 96">
-        <span class="guillemet" aria-hidden="true">“</span>
-        <p>{a.equipe}</p>
-        <span class="signature ordi">{a.signature}</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Films : vidéo plein écran -->
-  <section class="plan sombre" style="--bouton: var(--films)">
-    <Video ordi={VIDEOS.sectionFilms.ordi} mobile={VIDEOS.sectionFilms.mobile} image={posterSectionFilms} imageMobile={posterSectionFilmsMobile} />
-    <div class="voile"></div>
-    <div class="cadre" style="--haut: 713; --mhaut: 720">
-      <div class="pos sombre-texte" style="--x: 0; --y: 130; --w: 1280; --mx: 24; --my: 110; --mw: 342">
-        <h2><Image class="sombre-logo" src={logoFilms} alt="Eureka Films" width={506} /></h2>
-        <p>{a.poles.films}</p>
-      </div>
-      <div class="pos sombre-boutons" style="--x: 0; --b: 64; --w: 1280; --mx: 24; --mb: 40; --mw: 342">
-        <a class="action plein" href={lien('films', '#realisations')}>{t.pages.films.bouton1}</a>
-        <a class="action verre" href={lien('films', '#devis')}>{t.pages.films.bouton2}</a>
+      <div class="pos heros-bas" style="--x: 0; --y: 636; --r: 0; --b: 0; --mx: 20; --my: 600; --mr: 20; --mb: 0">
+        <div class="telephones">
+          <a href={`https://wa.me/${CONTACT.whatsapp}`} aria-label={`WhatsApp : ${tel1.affiche}`}>{tel1.affiche}</a>
+          <span aria-hidden="true">/</span>
+          <a href={`tel:${tel2.lien}`}>{tel2.affiche}</a>
+        </div>
+        <div class="reseaux">
+          {reseaux.map((r) => <a href={r.url} target="_blank" rel="noopener">{r.nom}</a>)}
+        </div>
       </div>
     </div>
   </section>
@@ -163,6 +127,22 @@ const projets = phares.map((r) => ({
     </div>
   </section>
 
+  <!-- Films : vidéo plein écran -->
+  <section class="plan sombre" style="--bouton: var(--films)">
+    <Video ordi={VIDEOS.sectionFilms.ordi} mobile={VIDEOS.sectionFilms.mobile} image={posterSectionFilms} imageMobile={posterSectionFilmsMobile} />
+    <div class="voile"></div>
+    <div class="cadre" style="--haut: 713; --mhaut: 720">
+      <div class="pos sombre-texte" style="--x: 0; --y: 130; --w: 1280; --mx: 24; --my: 110; --mw: 342">
+        <h2><Image class="sombre-logo" src={logoFilms} alt="Eureka Films" width={506} /></h2>
+        <p>{a.poles.films}</p>
+      </div>
+      <div class="pos sombre-boutons" style="--x: 0; --b: 64; --w: 1280; --mx: 24; --mb: 40; --mw: 342">
+        <a class="action plein" href={lien('films', '#realisations')}>{t.pages.films.bouton1}</a>
+        <a class="action verre" href={lien('films', '#devis')}>{t.pages.films.bouton2}</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Design : projet phare au centre, trois tuiles autour -->
   <section class="plan design">
     <div class="cadre" style="--haut: 720; --mhaut: 720">
@@ -171,10 +151,10 @@ const projets = phares.map((r) => ({
       </h2>
       <a class="pos action ligne petit ordi" style="--r: 110; --y: 50" href={lien('design', '#devis')}>{t.pages.design.bouton2}</a>
 
-      <a class="pos d-tuile" style="--x: 110; --y: 214; --w: 220; --h: 220; --mx: 20; --my: 396; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[0]}>
-        <Image class="remplit" src={designApps} alt="" width={440} />
+      <a class="pos d-tuile ntik" style="--x: 110; --y: 214; --w: 220; --h: 336; --mx: 20; --my: 374; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[0]}>
+        <Image class="ntik-affiche" style="--cadrage: 50% 100%" src={designNtik} alt="" width={440} />
       </a>
-      <a class="pos d-tuile phare" style="--x: 330; --y: 150; --w: 400; --h: 400; --mx: 20; --my: 96; --mw: 350; --mh: 290" href={lien('design', '#realisations')}>
+      <a class="pos d-tuile phare" style="--x: 330; --y: 150; --w: 400; --h: 400; --mx: 20; --my: 96; --mw: 350; --mh: 268" href={lien('design', '#realisations')}>
         <Image class="remplit" style="--cadrage: 50% 30%" src={designPhare} alt="" width={800} />
         <span class="d-voile">
           <Image class="d-logo" src={logoDesignBlanc} alt="" width={218} />
@@ -182,21 +162,21 @@ const projets = phares.map((r) => ({
           <span>{a.design.phareTexte}</span>
         </span>
       </a>
-      <a class="pos d-tuile" style="--x: 730; --y: 214; --w: 220; --h: 220; --mx: 140; --my: 396; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[1]}>
+      <a class="pos d-tuile" style="--x: 730; --y: 214; --w: 220; --h: 220; --mx: 140; --my: 374; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[1]}>
         <Image class="remplit" style="--cadrage: 50% 30%" src={designFlyers} alt="" width={440} />
       </a>
-      <a class="pos d-tuile" style="--x: 950; --y: 214; --w: 220; --h: 220; --mx: 260; --my: 396; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[2]}>
-        <Image class="remplit" src={designLivres} alt="" width={440} />
+      <a class="pos d-tuile" style="--x: 950; --y: 214; --w: 220; --h: 220; --mx: 260; --my: 374; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[2]}>
+        <Image class="remplit" style="--cadrage: 50% 40%" src={designAdorons} alt="" width={440} />
       </a>
 
-      <div class="pos progression" style="--x: 730; --y: 470; --w: 440; --mx: 20; --my: 522; --mw: 350" aria-hidden="true">
+      <div class="pos progression" style="--x: 730; --y: 470; --w: 440; --mx: 20; --my: 496; --mw: 350" aria-hidden="true">
         <span class="barre"><span></span></span>
         <span class="compte"><span>1</span><span class="actif">2</span><span>3</span><span>4</span></span>
       </div>
-      <p class="pos design-titre" style="--x: 110; --y: 600; --w: 180; --mx: 20; --my: 566; --mw: 350">
+      <p class="pos design-titre" style="--x: 110; --y: 600; --w: 180; --mx: 20; --my: 530; --mw: 350">
         {a.design.titre} <span>{a.design.titreFin}</span>
       </p>
-      <p class="pos design-texte ordi" style="--x: 440; --y: 604; --w: 300">{a.design.texte}</p>
+      <p class="pos design-texte" style="--x: 440; --y: 604; --w: 300; --mx: 20; --my: 582; --mw: 350">{a.design.texte}</p>
       <a class="pos action violet ordi" style="--x: 950; --y: 610; --w: 220" href={lien('design', '#realisations')}>{t.pages.design.bouton1}</a>
       <div class="pos duo mobile" style="--mx: 20; --mb: 36; --mw: 350">
         <a class="action violet" href={lien('design', '#realisations')}>{t.pages.design.bouton1}</a>
@@ -221,37 +201,23 @@ const projets = phares.map((r) => ({
     </div>
   </section>
 
-  <!-- Store : bientôt disponible, cinq photos de matériel -->
+  <!-- Store : bandeau « Bientôt disponible » -->
   <section class="plan store">
-    <div class="cadre" style="--haut: 720; --mhaut: 720">
-      <div class="pos store-haut" style="--x: 48; --y: 32; --w: 1184; --mx: 20; --my: 36; --mw: 350">
-        <div class="store-texte">
-          <div class="store-marque">
-            <h2><Image class="store-logo" src={logoStore} alt="Eureka Store" width={268} /></h2>
-          </div>
-          <p class="store-titre">{a.poles.store}</p>
-          <p class="store-phrase ordi">{a.store.texte}</p>
-        </div>
-        <div class="store-boutons ordi">
-          <a class="action vert" href={lien('store', '#notif')}>{t.pages.store.bouton1}</a>
-          <a class="action ligne" href={lien('store')}>{a.enSavoirPlus}</a>
-        </div>
+    <div class="cadre" style="--haut: 424; --mhaut: 440">
+      <div class="pos store-haut" style="--x: 200; --y: 36; --r: 48; --mx: 20; --my: 32; --mr: 20">
+        <h2><Image class="store-logo" src={logoStore} alt="Eureka Store" width={268} /></h2>
+        <p class="store-contact">
+          <a href={`tel:${tel1.lien}`}>{tel1.affiche}</a>
+          <span aria-hidden="true">/</span>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        </p>
       </div>
-      {
-        [
-          [store1, '--x: 445; --y: 192; --w: 389; --h: 496; --mx: 20; --my: 190; --mw: 350; --mh: 170'],
-          [store2, '--x: 48; --y: 192; --w: 389; --h: 244; --mx: 20; --my: 368; --mw: 171; --mh: 120'],
-          [store3, '--x: 48; --y: 444; --w: 389; --h: 244; --mx: 199; --my: 368; --mw: 171; --mh: 120'],
-          [store4, '--x: 842; --y: 192; --w: 389; --h: 244; --mx: 20; --my: 496; --mw: 171; --mh: 120'],
-          [store5, '--x: 842; --y: 444; --w: 389; --h: 244; --mx: 199; --my: 496; --mw: 171; --mh: 120'],
-        ].map(([img, cotes]) => (
-          <span class="pos s-photo" style={cotes as string} aria-hidden="true">
-            <Image class="remplit" src={img as ImageMetadata} alt="" width={780} />
-          </span>
-        ))
-      }
-      <div class="pos duo mobile" style="--mx: 20; --mb: 36; --mw: 350">
-        <a class="action vert" href={lien('store', '#notif')}>{a.store.boutonCourt}</a>
+      <p class="pos store-titre" style="--x: 0; --y: 140; --w: 1280; --mx: 20; --my: 124; --mw: 350">{a.store.titre}</p>
+      <p class="pos store-bientot" style="--x: 0; --y: 196; --w: 1280; --mx: 20; --my: 196; --mw: 350" aria-hidden="true">
+        {a.bientot.split(' ').map((mot) => <span>{mot}</span>)}
+      </p>
+      <div class="pos store-boutons" style="--x: 360; --y: 328; --w: 560; --mx: 20; --mb: 36; --mw: 350">
+        <a class="action vert" href={lien('store', '#notif')}>{t.pages.store.bouton1}</a>
         <a class="action ligne" href={lien('store')}>{a.enSavoirPlus}</a>
       </div>
     </div>
@@ -261,7 +227,6 @@ const projets = phares.map((r) => ({
   <Carrousel
     id="projets"
     titre={a.projets}
-    titreOrdi={false}
     projets={projets}
     precedent={a.precedent}
     suivant={a.suivant}
@@ -337,100 +302,70 @@ const projets = phares.map((r) => ({
     font-size: 14px;
   }
 
-  /* ---------- Haut de page ---------- */
-  .haut {
-    background: var(--blanc);
+  /* ---------- Haut de page : slogan géant et panneau bordeaux ---------- */
+  .heros {
+    background: var(--heros-fond);
     color: var(--ink);
   }
-  .haut-texte {
-    display: flex;
-    flex-direction: column;
-    gap: calc(12 * var(--u));
-  }
-  .surtitre {
-    color: var(--etiquette);
-    font-size: calc(10 * var(--u));
-    line-height: 16px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .panneau {
+    border-top-left-radius: calc(110 * var(--u));
+    background: var(--heros-panneau);
   }
   .slogan {
-    font-size: calc(40 * var(--u));
-    line-height: 1.1;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-  }
-  .haut h1 {
-    max-width: calc(320 * var(--u));
-    font-size: calc(15 * var(--u));
-    line-height: 1.47;
-    font-weight: 400;
-    opacity: 0.92;
-  }
-  .tuile {
-    display: block;
-    overflow: hidden;
-    border-radius: 12px;
-    background: var(--sombre);
-  }
-  .tuile :global(img.remplit) {
-    transition: transform 0.4s;
-  }
-  .tuile:hover :global(img.remplit) {
-    transform: scale(1.03);
-  }
-  .tuile-nom {
-    position: absolute;
-    right: 10px;
-    bottom: 8px;
-    color: var(--blanc);
-    font-size: 10px;
-    line-height: 14px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .bientot {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--blanc);
-    color: var(--store);
-    font-size: 10px;
+    margin: 0;
+    font-size: calc(56 * var(--u));
+    line-height: calc(52 * var(--u));
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
     text-transform: uppercase;
   }
-  .equipe {
+  .slogan span {
+    display: block;
+  }
+  /* Copie blanche du slogan, découpée à la forme du panneau : le texte change de couleur en entrant dedans */
+  .blanc-sur-panneau {
+    color: var(--blanc);
+    clip-path: inset(calc(54 * var(--u)) 0 0 calc(20 * var(--u)) round calc(110 * var(--u)) 0 0 0);
+  }
+  .heros-texte {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: calc(10 * var(--u)) calc(12 * var(--u));
-    border-radius: 12px;
-    background: var(--ink);
+    gap: 12px;
     color: var(--blanc);
   }
-  .guillemet {
-    color: var(--gris-sur-sombre);
-    font-size: calc(26 * var(--u));
-    line-height: calc(18 * var(--u));
-    font-weight: 700;
-  }
-  .equipe p {
-    font-size: calc(11 * var(--u));
-    line-height: 1.36;
-    font-weight: 500;
-  }
-  .signature {
-    color: var(--gris-sur-sombre);
-    font-size: 11px;
+  .heros-texte h1 {
+    font-size: calc(19 * var(--u));
+    line-height: calc(26 * var(--u));
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  }
+  .heros-texte p {
+    font-size: 14px;
+    line-height: 22px;
+    opacity: 0.8;
+  }
+  .heros-bas {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .telephones {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .telephones span {
+    color: var(--gris-barre);
+  }
+  .reseaux {
+    display: flex;
+    gap: 22px;
+  }
+  .heros-bas a:hover {
+    text-decoration: underline;
   }
 
   /* ---------- Films et Skypixel : vidéo plein écran ---------- */
@@ -571,6 +506,18 @@ const projets = phares.map((r) => ({
   .phare {
     z-index: 1;
   }
+  /* Affiche NTIK : sur ordinateur, bloc lilas en haut et affiche calée en bas de la tuile */
+  .ntik {
+    background: var(--design-tuile);
+  }
+  .ntik :global(.ntik-affiche) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--cadrage);
+  }
   .d-voile {
     position: absolute;
     right: 0;
@@ -635,100 +582,94 @@ const projets = phares.map((r) => ({
   }
   .design-texte {
     color: var(--etiquette);
-    font-size: 15px;
-    line-height: 23px;
+    font-size: 13px;
+    line-height: 19px;
   }
 
-  /* ---------- Store ---------- */
+  /* ---------- Store : bandeau bientôt disponible ---------- */
   .store {
     border-top: 2px solid var(--blanc);
-    background: var(--gris-store);
+    background: var(--blanc);
     color: var(--ink);
   }
   .store-haut {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-  .store-texte {
-    display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  .store-marque {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .store-marque :global(.store-logo) {
+  .store-haut :global(.store-logo) {
+    display: block;
     width: calc(115 * var(--u));
     height: calc(48 * var(--u));
   }
+  .store-contact {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 600;
+  }
+  .store-contact span {
+    color: var(--gris-sur-sombre);
+  }
   .store-titre {
-    font-size: calc(24 * var(--u));
-    line-height: 1.25;
+    font-size: calc(22 * var(--u));
+    line-height: calc(28 * var(--u));
     font-weight: 600;
     letter-spacing: -0.01em;
   }
-  .store-phrase {
-    color: var(--etiquette);
-    font-size: 15px;
+  .store-bientot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--gris-bientot);
+    font-size: calc(58 * var(--u));
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    text-transform: uppercase;
   }
   .store-boutons {
     display: flex;
-    gap: 12px;
+    gap: 10px;
   }
-  .s-photo {
-    overflow: hidden;
-    border-radius: 12px;
+  .store-boutons .action {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .store-boutons .vert {
+    flex: 1.4;
+  }
+  .store-boutons .ligne {
+    flex: 1;
   }
 
   /* ---------- Ordinateur : maquette desktop ---------- */
   @media (min-width: 1024px) {
-    .haut-texte {
-      justify-content: center;
-      gap: calc(20 * var(--u));
-      padding-top: calc(40 * var(--u));
-    }
-    .haut-texte .action {
-      align-self: flex-start;
-      margin-top: calc(12 * var(--u));
-    }
-    .surtitre {
-      font-size: calc(12 * var(--u));
-      letter-spacing: 0.1em;
+    .panneau {
+      border-top-left-radius: calc(180 * var(--u));
     }
     .slogan {
-      font-size: calc(64 * var(--u));
-      line-height: 1.0625;
+      font-size: calc(112 * var(--u));
+      line-height: calc(104 * var(--u));
     }
-    .haut h1 {
-      max-width: calc(460 * var(--u));
+    .blanc-sur-panneau {
+      clip-path: inset(calc(-78 * var(--u)) 0 0 calc(144 * var(--u)) round calc(180 * var(--u)) 0 0 0);
+    }
+    .heros-texte h1 {
       font-size: calc(20 * var(--u));
-      line-height: 1.5;
+      line-height: calc(28 * var(--u));
     }
-    .tuile-nom {
-      right: 16px;
-      bottom: 14px;
-      font-size: 12px;
-      line-height: 16px;
+    .heros-bas {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 calc(64 * var(--u)) 0 calc(56 * var(--u));
     }
-    .bientot {
-      top: 12px;
-      left: 12px;
-      padding: 4px 10px;
-      font-size: 11px;
-    }
-    .equipe {
-      padding: calc(22 * var(--u));
-    }
-    .guillemet {
-      font-size: calc(44 * var(--u));
-      line-height: calc(30 * var(--u));
-    }
-    .equipe p {
-      font-size: calc(19 * var(--u));
-      line-height: 1.37;
+    .reseaux {
+      gap: 28px;
     }
 
     .sombre-texte {
@@ -816,18 +757,52 @@ const projets = phares.map((r) => ({
     .design-titre span {
       display: block;
     }
-
-    .store-marque {
-      gap: 14px;
+    .design-texte {
+      font-size: 15px;
+      line-height: 23px;
     }
-    .store-marque :global(.store-logo) {
+    .ntik :global(.ntik-affiche) {
+      top: auto;
+      height: calc(207 * var(--u));
+    }
+
+    .store-haut {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .store-haut :global(.store-logo) {
       width: calc(134 * var(--u));
       height: calc(56 * var(--u));
     }
+    .store-contact {
+      font-size: 13px;
+    }
     .store-titre {
-      font-size: calc(38 * var(--u));
-      line-height: 1.16;
-      letter-spacing: -0.02em;
+      font-size: calc(28 * var(--u));
+      line-height: calc(36 * var(--u));
+      text-align: center;
+    }
+    .store-bientot {
+      flex-direction: row;
+      justify-content: center;
+      gap: calc(22 * var(--u));
+      font-size: calc(92 * var(--u));
+      line-height: 1;
+    }
+    .store-boutons {
+      gap: 12px;
+    }
+    .store-boutons .action {
+      flex: none;
+      padding: 0 24px;
+      font-size: 15px;
+    }
+    .store-boutons .vert {
+      width: calc(303 * var(--u));
+    }
+    .store-boutons .ligne {
+      width: calc(300 * var(--u));
     }
   }
 </style>

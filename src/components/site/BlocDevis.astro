@@ -2,9 +2,10 @@
 // Bloc « Parlez-nous de votre projet » : WhatsApp à gauche, formulaire de devis à droite.
 // Fond gris clair partout ; sur les pages pôles, le surtitre « Contact » prend la couleur du pôle.
 // Sert sur l'accueil et sur les pages pôles (id="devis").
-// Envoi : tant qu'il n'y a pas de serveur d'e-mails, le formulaire ouvre la messagerie du visiteur.
+// Envoi : e-mail à Eureka par /api/formulaire, puis bouton WhatsApp prérempli (voir RetourFormulaire).
 import EnteteBloc from './EnteteBloc.astro';
 import Icone from './Icone.astro';
+import RetourFormulaire from './RetourFormulaire.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { CONTACT } from '../../config';
 
@@ -34,6 +35,9 @@ const {
 } = Astro.props;
 const t = TEXTES[langue];
 const f = t.formulaire;
+// Nom du formulaire dans l'e-mail reçu par Eureka (toujours en français)
+const page = id === 'accueil' ? 'Accueil' : TEXTES.fr.nav[id as keyof typeof TEXTES.fr.nav] ?? id;
+const formulaire = `${TEXTES.fr.formulaire.objet} - ${page}`;
 const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} - ${titre}`)}`;
 ---
 
@@ -47,7 +51,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     </a>
   </div>
 
-  <form action={envoi} method="post" enctype="text/plain">
+  <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
     <div>
       <label for={`${id}-nom`}>{f.nom}</label>
       <input id={`${id}-nom`} name={f.nom} type="text" autocomplete="name" required />
@@ -88,6 +92,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
       {f.envoyer}
       <Icone nom="fleche" />
     </button>
+    <RetourFormulaire langue={langue} formulaire={formulaire} />
   </form>
 </section>
 

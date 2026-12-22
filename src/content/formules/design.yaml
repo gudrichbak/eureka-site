@@ -6,7 +6,7 @@ pole: design
 formules:
   - nom_fr: "Flyer ou affiche"
     nom_en: "Flyer or poster"
-    prix: 35000
+    prix: 25000
     inclus_fr:
       - "1 visuel recto"
       - "2 ajustements inclus"

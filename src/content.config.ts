@@ -41,8 +41,16 @@ const realisations = defineCollection({
       image: image().optional(),
       /** Adresse de la vidéo (R2, YouTube ou Vimeo) */
       video: z.string().optional(),
+      /** Cadrage de l'image dans sa carte, par exemple "50% 30%" (horizontal puis vertical) */
+      cadrage: z.string().optional(),
+      /** true : l'image est montrée en entier, sans être recadrée (t-shirt, objet détouré) */
+      contenir: z.boolean().default(false),
       /** true : la réalisation apparaît aussi dans « Quelques projets » sur l'accueil */
       phare: z.boolean().default(false),
+      /** Place dans « Quelques projets » sur l'accueil : 1 passe en premier */
+      ordre_accueil: z.number().int().positive().default(99),
+      /** false : la réalisation n'apparaît que sur l'accueil, pas dans le carrousel de son pôle */
+      page_pole: z.boolean().default(true),
       /** Place dans les carrousels : 1 passe en premier. Sans numéro, la réalisation vient après. */
       ordre: z.number().int().positive().default(99),
       /** true : la réalisation est préparée mais pas encore montrée sur le site */
@@ -70,6 +78,8 @@ const apropos = defineCollection({
       /** Une ligne du titre par tiret */
       titre: z.array(z.string()).min(1),
       texte: z.string(),
+      /** Version plus courte du texte, affichée sur téléphone */
+      texte_court: z.string().optional(),
       bouton_contact: z.string(),
       bouton_poles: z.string(),
       visuel: z.string(),
@@ -113,10 +123,14 @@ const apropos = defineCollection({
 const elements = z.array(z.object({ nom: z.string(), texte: z.string() })).min(1);
 const poles = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/poles' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     pole: z.enum(['films', 'photos', 'design', 'skypixel']),
     langue: z.enum(['fr', 'en']),
-    services: z.object({ titre: z.string(), liste: elements }),
+    services: z.object({
+      titre: z.string(),
+      /** Chaque service : son nom, son texte et la photo qui remplit son grand numéro */
+      liste: z.array(z.object({ nom: z.string(), texte: z.string(), image: image().optional() })).min(1),
+    }),
     realisations: z.object({
       titre: z.string(),
       /** Les filtres : chaque réalisation choisit l'une de ces catégories */

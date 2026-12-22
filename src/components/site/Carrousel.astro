@@ -1,7 +1,8 @@
 ---
 // Carrousel de réalisations, d'après les maquettes (accueil « Quelques projets » et pages des pôles).
-// Ordinateur : cartes de 460 x 345 px, flèches à droite. Téléphone : cartes de 300 x 225 px,
-// titre et flèches en haut, filtres par catégorie au-dessus des cartes.
+// Ordinateur : cartes de 460 x 345 px, flèches à droite. Téléphone : cartes de 300 x 225 px.
+// Format portrait (Design) : cartes de 345 x 460 px, 240 x 320 px sur téléphone.
+// Le titre n'apparaît plus sur les maquettes : il reste lu par les lecteurs d'écran.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icone from './Icone.astro';
@@ -11,13 +12,15 @@ interface Projet {
   image?: ImageMetadata;
   lien?: string;
   categorie?: string;
+  /** Cadrage propre à l'image, sinon celui du carrousel */
+  cadrage?: string;
+  /** true : image montrée en entière, sur fond clair */
+  contenir?: boolean;
 }
 interface Props {
   id: string;
   titre: string;
   surtitre?: string;
-  /** false : le titre reste caché sur ordinateur (il n'apparaît pas sur la maquette desktop) */
-  titreOrdi?: boolean;
   projets: Projet[];
   precedent: string;
   suivant: string;
@@ -33,12 +36,13 @@ interface Props {
   lecture?: boolean;
   /** Fond gris des pages pôles */
   gris?: boolean;
+  /** Cartes en hauteur (affiches Design) */
+  portrait?: boolean;
 }
 const {
   id,
   titre,
   surtitre,
-  titreOrdi = false,
   projets,
   precedent,
   suivant,
@@ -49,17 +53,18 @@ const {
   cadrage = '50% 28%',
   lecture = false,
   gris = false,
+  portrait = false,
 } = Astro.props;
 ---
 
 <section
-  class:list={['carrousel', { gris }]}
+  class:list={['carrousel', { gris, portrait }]}
   id={id}
   data-carrousel
   style={`--couleur: ${couleur}; --couleur-texte: ${couleurTexte}; --cadrage: ${cadrage}`}
 >
   <div class="haut">
-    <div class:list={['titres', { 'cache-ordi': !titreOrdi }]}>
+    <div class="titres">
       {surtitre && <span class="surtitre">{surtitre}</span>}
       <h2>{titre}</h2>
     </div>
@@ -91,7 +96,13 @@ const {
       projets.map((p) => {
         const Balise = p.lien ? 'a' : 'div';
         return (
-          <Balise class="carte" href={p.lien} data-categorie={p.categorie} aria-label={p.titre}>
+          <Balise
+            class:list={['carte', { contenir: p.contenir }]}
+            href={p.lien}
+            data-categorie={p.categorie}
+            aria-label={p.titre}
+            style={p.cadrage ? `--cadrage: ${p.cadrage}` : undefined}
+          >
             {p.image && <Image class="remplit" src={p.image} alt={p.titre} width={920} />}
             {lecture && (
               <span class="lecture" aria-hidden="true">
@@ -169,13 +180,15 @@ const {
   .haut {
     display: flex;
     align-items: flex-end;
-    justify-content: space-between;
+    justify-content: flex-end;
     padding-right: var(--marge);
   }
   .titres {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espace-2);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .surtitre {
     color: var(--couleur-texte);
@@ -252,6 +265,17 @@ const {
     background: var(--sombre);
     scroll-snap-align: start;
   }
+  .portrait .carte {
+    flex-basis: 240px;
+    height: 320px;
+    background: var(--blanc);
+  }
+  .contenir {
+    background: var(--gris-clair);
+  }
+  .contenir :global(.remplit) {
+    object-fit: contain;
+  }
   .carte[hidden] {
     display: none;
   }
@@ -270,6 +294,7 @@ const {
   }
   .points {
     display: flex;
+    align-items: center;
     justify-content: center;
     gap: 8px;
     padding-right: var(--marge);
@@ -283,7 +308,9 @@ const {
   .point[hidden] {
     display: none;
   }
+  /* Point actif : une pastille allongée de 28 px */
   .point.actif {
+    width: 28px;
     background: var(--couleur);
   }
 
@@ -301,16 +328,6 @@ const {
     .points {
       padding-right: 48px;
     }
-    .haut {
-      justify-content: flex-end;
-    }
-    .cache-ordi {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
     .fleche {
       width: 48px;
       height: 48px;
@@ -327,6 +344,10 @@ const {
     .carte {
       flex-basis: 460px;
       height: 345px;
+    }
+    .portrait .carte {
+      flex-basis: 345px;
+      height: 460px;
     }
     .lecture {
       right: 16px;

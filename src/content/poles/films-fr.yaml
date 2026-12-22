@@ -6,15 +6,20 @@ services:
   titre: "Ce que nous faisons"
   liste:
     - nom: "Publicités et spots"
-      texte: "Pour la télévision, le web et les réseaux sociaux."
+      texte: "Pour la télévision, le web et les réseaux sociaux. Une idée forte, un tournage soigné et un montage pensé pour capter l’attention en quelques secondes."
+      image: ../../assets/realisations/films-01.jpg
     - nom: "Films institutionnels"
-      texte: "Présenter votre entreprise, vos équipes, vos projets."
+      texte: "Présenter votre entreprise, vos équipes et vos projets avec un film clair et professionnel, de l’interview au plan de coupe."
+      image: ../../assets/realisations/films-02.jpg
     - nom: "Courts-métrages"
-      texte: "De l'écriture du scénario jusqu'à la diffusion."
+      texte: "De l’écriture du scénario jusqu’à la diffusion : casting, tournage, montage, étalonnage et son."
+      image: ../../assets/realisations/films-03.jpg
     - nom: "Reels et contenus courts"
-      texte: "Formats verticaux pour Instagram et TikTok."
-    - nom: "Captation d'événements"
-      texte: "Concerts, mariages, conférences, lancements."
+      texte: "Formats verticaux pour Instagram, TikTok et WhatsApp, livrés prêts à publier."
+      image: ../../assets/images/videos/films-section.jpg
+    - nom: "Captation d’événements"
+      texte: "Concerts, mariages, conférences, lancements : plusieurs caméras, un son propre et un film souvenir livré rapidement."
+      image: ../../assets/realisations/films-04.jpg
 
 realisations:
   titre: "Quelques réalisations"

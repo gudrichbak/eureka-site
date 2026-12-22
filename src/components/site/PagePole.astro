@@ -3,7 +3,7 @@
 // Textes : src/content/poles/<pole>-<langue>.yaml ; prix : src/content/formules/<pole>.yaml ;
 // galerie : les fiches de src/content/realisations/ du pôle (hors brouillons).
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import OuverturePole from './OuverturePole.astro';
 import EnteteBloc from './EnteteBloc.astro';
@@ -35,7 +35,17 @@ const [prix] = await getCollection('formules', (f) => f.data.pole === pole);
 const formules = prix?.data.formules ?? [];
 const montant = (n: number) => new Intl.NumberFormat(langue === 'fr' ? 'fr-FR' : 'en-US').format(n) + ' FCFA';
 
-const realisations = (await getCollection('realisations', (r) => r.data.pole === pole && !r.data.brouillon)).sort(
+// Services : la photo de chaque service remplit son grand numéro (image de fond découpée par le texte)
+const services = await Promise.all(
+  d.services.liste.map(async (s) => ({
+    ...s,
+    fond: s.image ? (await getImage({ src: s.image, width: 480, format: 'webp' })).src : undefined,
+  })),
+);
+
+const realisations = (
+  await getCollection('realisations', (r) => r.data.pole === pole && r.data.page_pole && !r.data.brouillon)
+).sort(
   (a, b) => a.data.ordre - b.data.ordre || b.data.annee - a.data.annee,
 );
 const projets = realisations.map((r) => ({
@@ -43,6 +53,8 @@ const projets = realisations.map((r) => ({
   categorie: langue === 'fr' ? r.data.categorie_fr : r.data.categorie_en,
   image: r.data.image,
   lien: r.data.video,
+  cadrage: r.data.cadrage,
+  contenir: r.data.contenir,
 }));
 // Cadrage des images des carrousels, repris des maquettes
 const cadrages: Record<Pole, string> = { films: '50% 50%', photos: '50% 28%', design: '50% 30%', skypixel: '50% 50%' };
@@ -75,31 +87,25 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
   }
 
   <div class="pole" style={style}>
-    <!-- Nos services -->
-    <section class="bloc">
+    <!-- Nos services : une rangée par service, numéro et texte en alternance sur ordinateur -->
+    <section class="bloc services-bloc">
       <EnteteBloc surtitre={t.blocs.services} titre={d.services.titre} couleur="var(--couleur-texte)" />
-      <div class="services">
+      <ol class="services">
         {
-          d.services.liste.map((s) => (
-            <div class="service">
-              <span class="pastille">
-                <Icone nom="etincelle" />
+          services.map((s, i) => (
+            <li class="service">
+              <span class="chiffre" aria-hidden="true" style={s.fond ? `background-image: url(${s.fond})` : undefined}>
+                {String(i + 1).padStart(2, '0')}
               </span>
               <div class="service-texte">
-                <strong>{s.nom}</strong>
-                <span>{s.texte}</span>
+                <h3>{s.nom}</h3>
+                <span class="trait" />
+                <p>{s.texte}</p>
               </div>
-            </div>
+            </li>
           ))
         }
-        <a class="besoin" href="#devis">
-          <strong>{t.besoin}</strong>
-          <span>
-            {t.parlons}
-            <Icone nom="fleche" />
-          </span>
-        </a>
-      </div>
+      </ol>
     </section>
 
     <!-- Réalisations : carrousel, avec filtres sur téléphone -->
@@ -110,12 +116,11 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       projets={projets}
       precedent={t.accueilPage.precedent}
       suivant={t.accueilPage.suivant}
-      tous={t.tous}
-      categories={d.realisations.categories}
       couleur={`var(--${pole})`}
       couleurTexte={`var(--${pole}-texte)`}
       cadrage={cadrages[pole]}
       lecture={pole === 'films'}
+      portrait={pole === 'design'}
       gris
     />
 
@@ -286,71 +291,63 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     background: var(--gris-clair);
   }
 
-  /* Services : cartes sur deux colonnes, la dernière à la couleur du pôle */
+  /* Services : grand numéro rempli par une photo, puis nom, trait et texte */
+  .services-bloc {
+    gap: var(--espace-3);
+  }
   .services {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .service {
     display: flex;
     flex-direction: column;
-    gap: var(--espace-2);
-    min-height: 184px;
-    padding: var(--espace-3);
-    border: 1px solid var(--ligne);
-    border-radius: var(--rayon-m);
-    background: var(--blanc);
+    gap: 14px;
+    padding: 28px 0;
   }
-  .pastille {
-    display: flex;
+  .service + .service {
+    border-top: 1px solid var(--ligne);
+  }
+  .chiffre {
     flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--gris-clair);
-    color: var(--couleur-texte);
+    width: 150px;
+    background-color: var(--couleur);
+    background-position: center;
+    background-size: cover;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.75px var(--contour-chiffre);
+    font-size: 96px;
+    line-height: 0.86;
+    font-weight: 800;
+    letter-spacing: -0.04em;
   }
   .service-texte {
     display: flex;
     flex-direction: column;
-    gap: var(--espace-2);
-  }
-  .service strong {
-    margin-top: 2px;
-    font-size: 15px;
-    line-height: 20px;
-    font-weight: 600;
-  }
-  .service-texte span {
-    color: var(--etiquette);
-    font-size: 13px;
-    line-height: 19px;
-  }
-  .besoin {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     gap: var(--espace-3);
-    min-height: 184px;
-    padding: var(--espace-3);
-    border-radius: var(--rayon-m);
+    max-width: 350px;
+  }
+  .service h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  .trait {
+    width: 56px;
+    height: 3px;
+    border-radius: 2px;
     background: var(--couleur);
-    color: var(--blanc);
   }
-  .besoin strong {
-    font-size: 17px;
-    line-height: 23px;
-    font-weight: 600;
-  }
-  .besoin span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+  .service p {
+    color: var(--etiquette);
     font-size: 14px;
-    font-weight: 600;
+    line-height: 1.7;
   }
 
   /* Méthode */
@@ -472,41 +469,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     .formules {
       padding-right: 0;
     }
-    .services {
-      gap: var(--espace-4);
-    }
-    .service {
-      gap: 12px;
-      min-height: 210px;
-      padding: 28px;
-    }
-    .pastille {
-      width: 48px;
-      height: 48px;
-    }
-    .service strong {
-      margin-top: var(--espace-1);
-      font-size: 19px;
-      line-height: 26px;
-    }
-    .service-texte {
-      gap: 12px;
-    }
-    .service-texte span {
-      font-size: 15px;
-      line-height: 24px;
-    }
-    .besoin {
-      min-height: 210px;
-      padding: 28px;
-    }
-    .besoin strong {
-      font-size: 22px;
-      line-height: 30px;
-    }
-    .besoin span {
-      font-size: 15px;
-    }
     .etapes {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -551,9 +513,40 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     .formules-bloc {
       padding-right: 48px;
     }
-    .services,
     .formules {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .services-bloc {
+      gap: var(--espace-4);
+    }
+    .services-bloc :global(.entete) {
+      padding: 0 64px;
+    }
+    .service {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 64px;
+      padding: 48px 64px;
+    }
+    /* Rangées impaires : texte à gauche, numéro à droite ; paires : l'inverse */
+    .service:nth-child(odd) .chiffre {
+      order: 1;
+    }
+    .chiffre {
+      width: 220.5px;
+      -webkit-text-stroke-width: 0.79px;
+      font-size: 126px;
+      text-align: center;
+    }
+    .service-texte {
+      max-width: 460px;
+    }
+    .service h3 {
+      font-size: 36px;
+    }
+    .service p {
+      font-size: 15px;
     }
     .etapes {
       grid-template-columns: repeat(4, minmax(0, 1fr));

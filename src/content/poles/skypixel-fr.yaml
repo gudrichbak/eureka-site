@@ -6,15 +6,20 @@ services:
   titre: "Ce que nous faisons"
   liste:
     - nom: "Événements"
-      texte: "Mariages, festivals, inaugurations vus d'en haut."
+      texte: "Mariages, festivals, inaugurations vus d’en haut, pour des images que personne d’autre n’aura."
+      image: ../../assets/realisations/skypixel-01.jpg
     - nom: "Immobilier et hôtellerie"
-      texte: "Mettre en valeur un bien et son environnement."
+      texte: "Mettre en valeur un bien et son environnement : accès, vue, quartier."
+      image: ../../assets/realisations/skypixel-03.jpg
     - nom: "Chantiers et BTP"
-      texte: "Suivi d'avancement et relevés visuels."
+      texte: "Suivi d’avancement et relevés visuels réguliers, de la première pierre à la livraison."
+      image: ../../assets/realisations/skypixel-04.jpg
     - nom: "Tourisme et paysages"
-      texte: "Montrer une région, un site, une ville."
+      texte: "Montrer une région, un site, une ville sous son meilleur angle."
+      image: ../../assets/realisations/skypixel-02.jpg
     - nom: "Publicités et clips"
-      texte: "Plans aériens pour vos films et clips."
+      texte: "Plans aériens pour vos films, publicités et clips musicaux."
+      image: ../../assets/realisations/skypixel-05.jpg
 
 realisations:
   titre: "Vols récents"

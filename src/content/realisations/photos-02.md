@@ -7,7 +7,7 @@ annee: 2026
 categorie_fr: "Extérieur"
 categorie_en: "On location"
 image: ../../assets/realisations/photos-02.jpg
-phare: true
+phare: false
 ordre: 2
-brouillon: false
+brouillon: true
 ---

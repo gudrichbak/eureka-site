@@ -5,16 +5,21 @@ langue: en
 services:
   titre: "What we do"
   liste:
-    - nom: "Brand identity"
-      texte: "Logo, brand guidelines, business cards."
+    - nom: "Visual identity"
+      texte: "Logo, brand guidelines and business cards: a clear, consistent image across all your media."
+      image: ../../assets/images/accueil/design-phare.jpg
     - nom: "Flyers and posters"
-      texte: "Events, concerts, promotions, menus."
+      texte: "Events, concerts, promotions, menus: visuals that stand out and read fast."
+      image: ../../assets/images/accueil/design-flyers.jpg
     - nom: "Books and publishing"
-      texte: "Covers, layout, magazines."
+      texte: "Covers, layout, magazines: from raw file to print-ready document."
+      image: ../../assets/images/accueil/design-livres.jpg
     - nom: "Apps and websites"
-      texte: "Mobile and web interface designs."
+      texte: "Mobile and web interface mockups, designed for your users."
+      image: ../../assets/images/accueil/design-apps.jpg
     - nom: "Social media"
-      texte: "Visuals and templates for your posts."
+      texte: "Visuals and templates for your posts, adapted to your style."
+      image: ../../assets/images/accueil/design.jpg
 
 realisations:
   titre: "Projects"

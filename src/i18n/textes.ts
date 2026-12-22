@@ -75,7 +75,7 @@ const fr = {
         'Studio, extérieur, événements, produits et portraits. Une équipe de photographes à Brazzaville, de la préparation à la retouche.',
       boutonCourt: 'Réserver',
     },
-    design: { etiquette: 'Identités · Print · Digital', defiler: 'Défiler' },
+    design: { etiquette: 'Identités · Print · Digital' },
     skypixel: {
       titre: 'Votre projet',
       titreFin: 'vu du ciel',
@@ -106,7 +106,19 @@ const fr = {
     message: 'Message',
     envoyer: 'Envoyer la demande',
     objet: 'Demande de devis',
-    note: 'Le bouton ouvre votre messagerie avec votre demande prête à partir.',
+  },
+  /** Envoi des formulaires : messages après le clic sur « Envoyer » */
+  envoi: {
+    attente: 'Envoi en cours…',
+    succesTitre: 'Demande bien reçue',
+    succes: 'Merci, nous avons bien pris en compte votre demande. Notre équipe vous répond sous 24 h.',
+    succesSuite: 'Vous pouvez aussi continuer la conversation sur WhatsApp : votre message est déjà prêt.',
+    erreurTitre: "L'envoi n'a pas abouti",
+    erreur: "Votre demande n'a pas pu partir par e-mail. Envoyez-la sur WhatsApp : votre message est déjà prêt.",
+    fermer: 'Fermer',
+    whatsapp: 'Continuer sur WhatsApp',
+    intro: 'Bonjour Eureka, je viens de remplir le formulaire du site :',
+    piege: 'Ne pas remplir ce champ',
   },
   accueilPage: {
     poles: {
@@ -121,10 +133,12 @@ const fr = {
     equipe: 'Cinq métiers, une seule équipe pour vos projets.',
     signature: 'Eureka · Brazzaville',
     bientotCourt: 'Bientôt',
+    herosTitre: 'Nous donnons vie à vos histoires, à vos événements, à vos marques.',
+    herosTexte: 'Films, photos, design, drone et matériel : cinq pôles, une seule équipe à Brazzaville.',
     photos: {
       titre: 'Studio & extérieur',
       texte: 'Portraits, événements, produits, corporate : de la préparation à la retouche.',
-      texteCourt: 'Portraits, événements, produits, corporate.',
+      texteCourt: 'Portraits, événements, produits, corporate : de la préparation à la retouche.',
       bouton2: 'Réserver un shooting',
     },
     design: {
@@ -136,6 +150,7 @@ const fr = {
       tuiles: ['Apps & sites', 'Flyers & affiches', 'Livres & édition'],
     },
     store: {
+      titre: 'Boutique en ligne pour Matériel audiovisuel et photo',
       texte: 'Caméras, objectifs, drones, éclairage, audio : tout pour créer, bientôt à Brazzaville.',
       boutonCourt: 'Être prévenu',
     },
@@ -143,7 +158,7 @@ const fr = {
     projets: 'Quelques projets',
     precedent: 'Projet précédent',
     suivant: 'Projet suivant',
-    devisTitre: 'Un projet, un événement ? Parlons-en.',
+    devisTitre: 'Un projet, un événement ?',
     devisTexte: 'Réponse en moins de 24 h. Vous pouvez aussi nous écrire directement sur WhatsApp.',
     type: 'Type de projet',
     types: ['Film / pub', 'Photo', 'Design', 'Drone', 'Événement'],
@@ -190,7 +205,6 @@ const fr = {
     rendezVous: 'Tournages et séances sur rendez-vous, y compris le week-end.',
     messageTitre: 'Envoyez-nous un message',
     messageTexte: 'Dites-nous ce que vous préparez : nous revenons vers vous avec une proposition et un devis.',
-    messageCourt: 'Réponse sous 24 h.',
     atouts: ['Réponse sous 24 h', 'Un seul interlocuteur pour tous les pôles'],
     pole: 'Pôle concerné',
     autre: 'Autre',
@@ -355,7 +369,7 @@ const en: typeof fr = {
         'Studio, on location, events, products and portraits. A team of photographers in Brazzaville, from preparation to retouching.',
       boutonCourt: 'Book',
     },
-    design: { etiquette: 'Identities · Print · Digital', defiler: 'Scroll' },
+    design: { etiquette: 'Identities · Print · Digital' },
     skypixel: {
       titre: 'Your project',
       titreFin: 'seen from the sky',
@@ -386,7 +400,18 @@ const en: typeof fr = {
     message: 'Message',
     envoyer: 'Send the request',
     objet: 'Quote request',
-    note: 'The button opens your email app with your request ready to send.',
+  },
+  envoi: {
+    attente: 'Sending…',
+    succesTitre: 'Request received',
+    succes: 'Thank you, we have received your request. Our team will reply within 24 hours.',
+    succesSuite: 'You can also continue the conversation on WhatsApp: your message is already written.',
+    erreurTitre: 'Sending failed',
+    erreur: 'Your request could not be sent by email. Send it on WhatsApp: your message is already written.',
+    fermer: 'Close',
+    whatsapp: 'Continue on WhatsApp',
+    intro: 'Hello Eureka, I just filled in the form on your website:',
+    piege: 'Leave this field empty',
   },
   accueilPage: {
     poles: {
@@ -401,10 +426,12 @@ const en: typeof fr = {
     equipe: 'Five crafts, one team for your projects.',
     signature: 'Eureka · Brazzaville',
     bientotCourt: 'Soon',
+    herosTitre: 'We bring your stories, your events and your brands to life.',
+    herosTexte: 'Films, photos, design, drone and gear: five divisions, one team in Brazzaville.',
     photos: {
       titre: 'Studio & on location',
       texte: 'Portraits, events, products, corporate: from preparation to retouching.',
-      texteCourt: 'Portraits, events, products, corporate.',
+      texteCourt: 'Portraits, events, products, corporate: from preparation to retouching.',
       bouton2: 'Book a shoot',
     },
     design: {
@@ -416,6 +443,7 @@ const en: typeof fr = {
       tuiles: ['Apps & websites', 'Flyers & posters', 'Books & publishing'],
     },
     store: {
+      titre: 'Online shop for audiovisual and photo gear',
       texte: 'Cameras, lenses, drones, lighting, audio: everything you need to create, soon in Brazzaville.',
       boutonCourt: 'Notify me',
     },
@@ -423,7 +451,7 @@ const en: typeof fr = {
     projets: 'Selected projects',
     precedent: 'Previous project',
     suivant: 'Next project',
-    devisTitre: "A project, an event? Let's talk.",
+    devisTitre: 'A project, an event?',
     devisTexte: 'We reply within 24 hours. You can also message us directly on WhatsApp.',
     type: 'Project type',
     types: ['Film / commercial', 'Photo', 'Design', 'Drone', 'Event'],
@@ -470,7 +498,6 @@ const en: typeof fr = {
     rendezVous: 'Shoots and sessions by appointment, weekends included.',
     messageTitre: 'Send us a message',
     messageTexte: 'Tell us what you are planning: we will get back to you with a proposal and a quote.',
-    messageCourt: 'Reply within 24 hours.',
     atouts: ['Reply within 24 hours', 'A single contact for every division'],
     pole: 'Division',
     autre: 'Other',

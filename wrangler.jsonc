@@ -3,8 +3,18 @@
   // Nom du projet chez Cloudflare : donne l'adresse provisoire eureka-site.<compte>.workers.dev
   "name": "eureka-site",
   "compatibility_date": "2026-12-01",
-  // Site statique : Cloudflare sert le dossier dist/ fabriqué par Astro
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  // Petit serveur qui reçoit les formulaires (/api/...) ; tout le reste est le site statique
+  "main": "./src/worker.ts",
+  // Site statique : Cloudflare sert le dossier dist/ fabriqué par Astro.
+  // Seules les adresses /api/... passent d'abord par le serveur.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Envoi des formulaires par e-mail (Cloudflare Email Sending), sans mot de passe ni clé
+  "send_email": [{ "name": "EMAIL" }],
   // Aperçus des branches hors production (dev...) : bloc vide, c'est tout ce que demande « wrangler preview »
   "previews": {}
 }

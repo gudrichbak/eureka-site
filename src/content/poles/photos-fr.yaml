@@ -6,15 +6,20 @@ services:
   titre: "Ce que nous faisons"
   liste:
     - nom: "Shooting studio"
-      texte: "Portraits, books, photos de famille ou de couple."
+      texte: "Portraits, books, photos de famille ou de couple, avec une lumière maîtrisée et une retouche soignée."
+      image: ../../assets/realisations/photos-10.jpg
     - nom: "Shooting extérieur"
-      texte: "Sur un lieu de votre choix, à Brazzaville et autour."
+      texte: "Sur un lieu de votre choix, à Brazzaville et autour : lumière naturelle et décors qui vous ressemblent."
+      image: ../../assets/realisations/photos-07.jpg
     - nom: "Événements"
-      texte: "Mariages, anniversaires, conférences, soirées."
+      texte: "Mariages, anniversaires, conférences, soirées : les moments forts, sans en manquer un."
+      image: ../../assets/realisations/photos-08.jpg
     - nom: "Photo produit"
-      texte: "Catalogue, e-commerce, menus de restaurant."
+      texte: "Catalogue, e-commerce, menus de restaurant : des images nettes qui donnent envie d’acheter."
+      image: ../../assets/images/accueil/store-1.jpg
     - nom: "Portraits corporate"
-      texte: "Équipes, dirigeants, profils professionnels."
+      texte: "Équipes, dirigeants, profils professionnels, homogènes et prêts pour le web."
+      image: ../../assets/images/accueil/photos-2.jpg
 
 realisations:
   titre: "Galerie"
