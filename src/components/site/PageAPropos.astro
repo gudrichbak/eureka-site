@@ -1050,8 +1050,8 @@ const portraits = [
     }
     .rangee {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 592px));
-      justify-content: space-between;
+      /* Deux moitiés égales : les panneaux se touchent au milieu et forment l'escalier de la maquette */
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       min-height: 221px;
     }
     /* Mission et valeurs : panneau à gauche, dessin à droite ; vision : l'inverse (maquette) */

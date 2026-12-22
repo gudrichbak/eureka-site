@@ -1,6 +1,6 @@
 ---
 // Petites icônes des maquettes High-fi, dessinées en traits (couleur du texte autour).
-export type NomIcone = 'etincelle' | 'fleche' | 'fleche-gauche' | 'lecture' | 'coche' | 'message' | 'telephone' | 'email' | 'cloche' | 'lieu' | 'guillemet';
+export type NomIcone = 'etincelle' | 'fleche' | 'fleche-gauche' | 'lecture' | 'coche' | 'message' | 'telephone' | 'email' | 'cloche' | 'lieu' | 'guillemet' | 'croix';
 interface Props {
   nom: NomIcone;
   taille?: number;
@@ -24,6 +24,7 @@ const { nom, taille = 18 } = Astro.props;
   {nom === 'fleche-gauche' && <path d="M15 18l-6-6 6-6" />}
   {nom === 'lecture' && <path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none" />}
   {nom === 'coche' && <path d="M5 12.5l4.5 4.5L19 7.5" />}
+  {nom === 'croix' && <path d="M6 6l12 12M18 6L6 18" />}
   {nom === 'message' && <path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z" />}
   {nom === 'telephone' && <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />}
   {nom === 'cloche' && <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" />}

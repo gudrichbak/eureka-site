@@ -62,11 +62,10 @@
   /* Phrase sous le titre « équipe » sur téléphone (À propos) */
   --gris-chapo: #8a8790;
   /* Voile derrière la fenêtre de confirmation des formulaires */
-  --voile-fenetre: rgb(20 19 23 / 0.6);
+  --voile-fenetre: rgb(20 19 23 / 0.55);
   --design-tuile: #a99bb5;
   --gris-bientot: #e7e8e8;
   --gris-store: #f0f1f1;
-  --gris-point: #c9c7ce;
   --gris-fleche: #d5d4da;
   /* Contour des grands numéros des services */
   --contour-chiffre: rgb(20 19 23 / 0.16);

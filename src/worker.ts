@@ -21,8 +21,8 @@ const TAILLE_MAX = 20_000; // octets : un formulaire rempli fait bien moins
 const CHAMPS_MAX = 30;
 const VALEUR_MAX = 3_000; // caractères par champ
 
-const reponse = (statut: number, ok: boolean) =>
-  new Response(JSON.stringify({ ok }), { status: statut, headers: { 'content-type': 'application/json; charset=utf-8' } });
+const reponse = (statut: number, ok: boolean, code?: string) =>
+  new Response(JSON.stringify(code ? { ok, code } : { ok }), { status: statut, headers: { 'content-type': 'application/json; charset=utf-8' } });
 
 async function recevoirFormulaire(requete: Request, env: Env): Promise<Response> {
   if (requete.method !== 'POST') return reponse(405, false);
@@ -82,8 +82,10 @@ async function recevoirFormulaire(requete: Request, env: Env): Promise<Response>
       text: texte,
     });
   } catch (erreur) {
-    console.error('Envoi du formulaire impossible', erreur);
-    return reponse(502, false);
+    // Le code (ex. E_SENDER_DOMAIN_NOT_AVAILABLE) aide à trouver la cause, sans rien révéler du message
+    const code = String((erreur as { code?: unknown })?.code ?? (erreur as Error)?.message ?? 'inconnu').slice(0, 120);
+    console.error('Envoi du formulaire impossible', code, erreur);
+    return reponse(502, false, code);
   }
   return reponse(200, true);
 }

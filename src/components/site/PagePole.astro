@@ -3,7 +3,7 @@
 // Textes : src/content/poles/<pole>-<langue>.yaml ; prix : src/content/formules/<pole>.yaml ;
 // galerie : les fiches de src/content/realisations/ du pôle (hors brouillons).
 import { getCollection } from 'astro:content';
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import OuverturePole from './OuverturePole.astro';
 import EnteteBloc from './EnteteBloc.astro';
@@ -15,7 +15,6 @@ import { VIDEOS } from '../../config';
 import posterFilmsPage from '../../assets/images/videos/films-page.jpg';
 import posterFilmsMobile from '../../assets/images/videos/films-mobile.jpg';
 import { TEXTES, type Langue } from '../../i18n/textes';
-import logoFilms from '../../assets/logos/films-blanc.png';
 
 type Pole = 'films' | 'photos' | 'design' | 'skypixel';
 interface Props {
@@ -70,8 +69,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
         <Video ordi={VIDEOS.pageFilms.ordi} mobile={VIDEOS.pageFilms.mobile} image={posterFilmsPage} imageMobile={posterFilmsMobile} />
         <div class="voile" />
         <div class="cadre" style="--haut: 720; --mhaut: 720">
-          <div class="pos films-texte" style="--x: 0; --y: 150; --w: 1280; --mx: 24; --my: 120; --mw: 342">
-            <Image class="films-logo" src={logoFilms} alt={`Eureka ${t.nav.films}`} width={486} loading="eager" />
+          <div class="pos films-texte" style="--x: 0; --y: 304; --w: 1280; --mx: 24; --my: 266; --mw: 342">
             <h1>{haut.titre}</h1>
             <p>{haut.sousTitre}</p>
           </div>
@@ -90,7 +88,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     <!-- Nos services : une rangée par service, numéro et texte en alternance sur ordinateur -->
     <section class="bloc services-bloc">
       <EnteteBloc surtitre={t.blocs.services} titre={d.services.titre} couleur="var(--couleur-texte)" />
-      <ol class="services">
+      <ol class:list={['services', { grands: pole === 'design' || pole === 'skypixel' }]}>
         {
           services.map((s, i) => (
             <li class="service">
@@ -209,10 +207,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     align-items: center;
     gap: 14px;
   }
-  .films-texte :global(.films-logo) {
-    width: calc(175 * var(--u));
-    height: calc(72 * var(--u));
-  }
   .films-texte h1 {
     margin-top: 6px;
     font-size: calc(32 * var(--u));
@@ -255,10 +249,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
   @media (min-width: 1024px) {
     .films-texte {
       gap: 20px;
-    }
-    .films-texte :global(.films-logo) {
-      width: calc(243 * var(--u));
-      height: calc(100 * var(--u));
     }
     .films-texte h1 {
       max-width: 900px;
@@ -313,7 +303,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
   }
   .chiffre {
     flex-shrink: 0;
-    width: 150px;
+    width: 75px;
     background-color: var(--couleur);
     background-position: center;
     background-size: cover;
@@ -321,8 +311,8 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     -webkit-background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 0.75px var(--contour-chiffre);
-    font-size: 96px;
+    -webkit-text-stroke: 0.38px var(--contour-chiffre);
+    font-size: 48px;
     line-height: 0.86;
     font-weight: 800;
     letter-spacing: -0.04em;
@@ -516,8 +506,11 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     .formules {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+    /* Sur grand écran, les services gardent la largeur de la maquette (1280 px) :
+       le numéro reste près de son texte au lieu de partir au bout de l'écran */
     .services-bloc {
       gap: var(--espace-4);
+      padding-inline: max(48px, calc((100% - 1184px) / 2));
     }
     .services-bloc :global(.entete) {
       padding: 0 64px;
@@ -538,6 +531,12 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       -webkit-text-stroke-width: 0.79px;
       font-size: 126px;
       text-align: center;
+    }
+    /* Design et Skypixel : numéros plus grands (maquettes) */
+    .grands .chiffre {
+      width: 294px;
+      -webkit-text-stroke-width: 1px;
+      font-size: 168px;
     }
     .service-texte {
       max-width: 460px;

@@ -8,7 +8,6 @@ import Icone from './Icone.astro';
 import RetourFormulaire from './RetourFormulaire.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { CONTACT } from '../../config';
-import logoStore from '../../assets/logos/store-couleur.png';
 import produit from '../../assets/images/store/produit-phare-shopping.webp';
 
 interface Props {
@@ -29,9 +28,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
         <Image class="contient" src={produit} alt="" width={1160} loading="eager" />
       </div>
       <div class="pos haut-texte" style="--x: 663; --y: 263; --w: 500; --mx: 20; --my: 408; --mw: 350">
-        <div class="marque">
-          <Image class="logo" src={logoStore} alt="Eureka Store" width={240} loading="eager" />
-        </div>
         <h1>{haut.titre}</h1>
         <p class="sous-titre">
           {haut.sousTitre}
@@ -137,15 +133,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     flex-direction: column;
     gap: 10px;
   }
-  .marque {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .marque :global(.logo) {
-    width: 96px;
-    height: 40px;
-  }
   .haut h1 {
     font-size: 32px;
     line-height: 36px;
@@ -182,15 +169,9 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     .haut-texte {
       gap: 14px;
     }
-    .marque {
-      gap: 12px;
-    }
-    .marque :global(.logo) {
-      width: 115px;
-      height: 48px;
-    }
+    /* La maquette garde, au-dessus du titre, la place du logo retiré (un écart de 14 px) */
     .haut h1 {
-      margin-top: 4px;
+      margin-top: 18px;
       font-size: 54px;
       line-height: 58px;
       letter-spacing: -0.02em;
