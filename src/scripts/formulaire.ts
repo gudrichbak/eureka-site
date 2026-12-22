@@ -1,8 +1,7 @@
 // Envoi des formulaires du site (devis, contact, Store).
 // 1. Le formulaire part vers /api/formulaire, qui l'envoie par e-mail à Eureka (voir src/worker.ts).
-// 2. Une fenêtre de confirmation s'ouvre : « Demande bien reçue », avec un bouton « Continuer sur WhatsApp »
-//    où la demande est déjà écrite.
-// Si l'envoi échoue, la fenêtre le dit et propose d'envoyer la demande sur WhatsApp.
+// 2. Une fenêtre de confirmation s'ouvre : « Message envoyé ! » et un bouton « D'accord ».
+// Si l'envoi échoue, la fenêtre le dit et propose d'envoyer la demande sur WhatsApp, déjà écrite.
 // Sans JavaScript, le formulaire garde son ancien fonctionnement (messagerie du visiteur).
 
 function messageWhatsApp(donnees: FormData, intro: string): string {
@@ -22,8 +21,8 @@ for (const formulaire of document.querySelectorAll<HTMLFormElement>('form[data-e
   const attente = formulaire.querySelector<HTMLElement>('.attente');
   if (!fenetre) continue;
 
-  // Fermer : le bouton « Fermer », la touche Échap (native) ou un clic sur le voile autour de la fenêtre
-  fenetre.querySelector('[data-fermer]')?.addEventListener('click', () => fenetre.close());
+  // Fermer : la croix, « D'accord », la touche Échap (native) ou un clic sur le voile autour de la fenêtre
+  fenetre.querySelectorAll('[data-fermer]').forEach((b) => b.addEventListener('click', () => fenetre.close()));
   fenetre.addEventListener('click', (evenement) => {
     if (evenement.target === fenetre) {
       const r = fenetre.getBoundingClientRect();
@@ -50,8 +49,10 @@ for (const formulaire of document.querySelectorAll<HTMLFormElement>('form[data-e
     let reussi = false;
     try {
       const reponse = await fetch('/api/formulaire', { method: 'POST', body: donnees });
-      const resultat = (await reponse.json()) as { ok?: boolean };
+      const resultat = (await reponse.json()) as { ok?: boolean; code?: string };
       reussi = reponse.ok && resultat.ok === true;
+      // Pour le dépannage : la raison de l'échec s'affiche dans la console du navigateur
+      if (!reussi) console.warn('Envoi du formulaire refusé :', reponse.status, resultat.code ?? '');
     } catch {
       reussi = false;
     }
@@ -63,7 +64,6 @@ for (const formulaire of document.querySelectorAll<HTMLFormElement>('form[data-e
     fenetre.dataset.etat = reussi ? 'envoye' : 'erreur';
     fenetre.querySelector('h2')!.textContent = (reussi ? d.succesTitre : d.erreurTitre) ?? '';
     fenetre.querySelector('.texte')!.textContent = (reussi ? d.succes : d.erreur) ?? '';
-    fenetre.querySelector('.suite-texte')!.textContent = d.succesSuite ?? '';
     if (reussi) formulaire.reset();
     fenetre.showModal();
   });

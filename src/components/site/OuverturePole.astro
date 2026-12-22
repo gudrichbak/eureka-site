@@ -7,9 +7,6 @@ import { Image } from 'astro:assets';
 import Icone from './Icone.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { RESEAUX } from '../../config';
-import logoPhotos from '../../assets/logos/photos-couleur.png';
-import logoDesign from '../../assets/logos/design-couleur.png';
-import logoSkypixel from '../../assets/logos/skypixel-couleur.png';
 import portrait from '../../assets/images/photos/portrait-studio.jpg';
 import visuelDesign from '../../assets/images/accueil/design.jpg';
 import designNtik from '../../assets/realisations/design-ntik-affiche.jpg';
@@ -25,7 +22,6 @@ const { langue, pole } = Astro.props;
 const t = TEXTES[langue];
 const haut = t.pages[pole];
 const h = t.heros;
-const nom = `Eureka ${t.nav[pole]}`;
 
 // Skypixel : « À partir de » reprend le plus petit prix des formules
 const [prix] = await getCollection('formules', (f) => f.data.pole === 'skypixel');
@@ -55,7 +51,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
           <Image class="remplit" style="--cadrage: 50% 30%" src={portrait} alt="" width={1040} loading="eager" />
         </div>
         <div class="pos contenu" style="--x: 600; --y: 118; --w: 560; --mx: 20; --my: 388; --mw: 350">
-          <Image class="logo ordi" src={logoPhotos} alt={nom} width={340} loading="eager" />
           <span class="surtitre">{h.photos.surtitre}</span>
           <h1>{haut.titre}</h1>
           <p class="mobile">{h.photos.texte}</p>
@@ -117,7 +112,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
         <span class="pos filet ordi" style="--x: 695; --y: 440; --w: 1; --h: 110" aria-hidden="true" />
         <span class="pos filigrane-design ordi" style="--x: 730; --y: 560" aria-hidden="true">DE<br />SIGN</span>
         <div class="pos contenu" style="--x: 760; --y: 116; --w: 440; --mx: 20; --my: 384; --mw: 350">
-          <Image class="logo" src={logoDesign} alt={nom} width={272} loading="eager" />
           <h1>{haut.titre}</h1>
           <p class="ordi">{haut.sousTitre}</p>
           <div class="boutons-design ordi">
@@ -150,12 +144,14 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
           <Image class="contient" src={drone} alt="" width={1240} loading="eager" />
         </div>
         <div class="pos contenu" style="--x: 96; --y: 200; --w: 480; --mx: 20; --my: 88; --mw: 350">
-          <Image class="logo" src={logoSkypixel} alt={nom} width={256} loading="eager" />
           <h1>
             {h.skypixel.titre} <span>{h.skypixel.titreFin}</span>
           </h1>
           <p>{haut.sousTitre}</p>
-          <a class="action ligne ordi" href="#realisations">{haut.bouton1}</a>
+          <div class="boutons-vol ordi">
+            <a class="action noir" href="#devis">{haut.bouton2}</a>
+            <a class="action ligne" href="#realisations">{haut.bouton1}</a>
+          </div>
         </div>
         <ul class="pos chiffres" style="--x: 96; --y: 600; --w: 480; --mx: 20; --my: 482; --mw: 350">
           {h.skypixel.chiffres.map((c) => (
@@ -168,9 +164,10 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
             </li>
           ))}
         </ul>
-        <a class="pos action ligne mobile voler" style="--mx: 20; --mb: 112; --mw: 350" href="#realisations">
-          {haut.bouton1}
-        </a>
+        <div class="pos boutons mobile" style="--mx: 20; --mb: 112; --mw: 350">
+          <a class="action noir bas" href="#devis">{haut.bouton2}</a>
+          <a class="action ligne bas" href="#realisations">{haut.bouton1}</a>
+        </div>
         <a class="pos reserver" style="--x: 900; --r: -2000; --b: 0; --h: 108; --mx: 0; --mr: -2000; --mb: 0; --mh: 96" href="#devis">
           <span class="reserver-texte">
             <strong>{haut.bouton2}</strong>
@@ -203,9 +200,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
   .contenu {
     display: flex;
     flex-direction: column;
-  }
-  .contenu :global(.logo) {
-    align-self: flex-start;
   }
   .visuel,
   .vignette {
@@ -250,6 +244,10 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     border-color: var(--ink);
     color: var(--ink);
   }
+  .noir {
+    background: var(--noir);
+    color: var(--blanc);
+  }
   .boutons {
     display: flex;
     gap: 10px;
@@ -288,10 +286,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
   .photos .contenu p {
     font-size: 15px;
     line-height: 23px;
-  }
-  .photos .contenu :global(.logo) {
-    width: calc(170 * var(--u));
-    height: calc(60 * var(--u));
   }
   .presentation {
     display: flex;
@@ -406,10 +400,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
   .design .contenu {
     gap: 10px;
   }
-  .design .contenu :global(.logo) {
-    width: calc(109 * var(--u));
-    height: calc(40 * var(--u));
-  }
   .design h1 {
     font-size: calc(26 * var(--u));
     line-height: 1.19;
@@ -458,10 +448,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     z-index: 1;
     gap: 10px;
   }
-  .skypixel .contenu :global(.logo) {
-    width: calc(98 * var(--u));
-    height: calc(40 * var(--u));
-  }
   .skypixel h1 {
     font-size: calc(34 * var(--u));
     line-height: 1.12;
@@ -501,9 +487,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     color: var(--etiquette);
     font-size: 12px;
     line-height: 16px;
-  }
-  .voler {
-    height: 44px;
   }
   .reserver {
     z-index: 2;
@@ -557,10 +540,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     .design .contenu {
       gap: 16px;
     }
-    .design .contenu :global(.logo) {
-      width: calc(136 * var(--u));
-      height: calc(50 * var(--u));
-    }
     .design h1 {
       font-size: calc(40 * var(--u));
       line-height: 1.15;
@@ -573,10 +552,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     .skypixel .contenu {
       gap: 18px;
     }
-    .skypixel .contenu :global(.logo) {
-      width: calc(128 * var(--u));
-      height: calc(52 * var(--u));
-    }
     .skypixel h1 {
       font-size: calc(58 * var(--u));
       line-height: 1.07;
@@ -586,8 +561,9 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
       font-size: 19px;
       line-height: 28px;
     }
-    .skypixel .contenu .action {
-      align-self: flex-start;
+    .boutons-vol {
+      display: flex;
+      gap: 12px;
       margin-top: 6px;
     }
     .chiffres {

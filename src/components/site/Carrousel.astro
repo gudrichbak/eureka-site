@@ -27,7 +27,7 @@ interface Props {
   /** Filtres (téléphone) : « Tous » puis les catégories */
   tous?: string;
   categories?: string[];
-  /** Couleur du pôle pour la flèche active, le point actif et le filtre choisi */
+  /** Couleur du pôle pour la flèche active et le filtre choisi */
   couleur?: string;
   couleurTexte?: string;
   /** Recadrage des images, comme sur la maquette */
@@ -114,18 +114,14 @@ const {
       })
     }
   </div>
-  <div class="points" aria-hidden="true">
-    {projets.map((_, i) => <span class:list={['point', { actif: i === 0 }]} />)}
-  </div>
 </section>
 
 <script>
-  // Flèches, points et filtres des carrousels
+  // Flèches et filtres des carrousels
   document.querySelectorAll<HTMLElement>('[data-carrousel]').forEach((carrousel) => {
     const piste = carrousel.querySelector<HTMLElement>('[data-piste]');
     const precedent = carrousel.querySelector<HTMLButtonElement>('[data-precedent]');
     const suivant = carrousel.querySelector<HTMLButtonElement>('[data-suivant]');
-    const points = [...carrousel.querySelectorAll<HTMLElement>('.point')];
     const cartes = [...carrousel.querySelectorAll<HTMLElement>('.carte')];
     const filtres = carrousel.querySelectorAll<HTMLButtonElement>('[data-filtre]');
     if (!piste || !precedent || !suivant) return;
@@ -138,12 +134,6 @@ const {
       const fin = piste.scrollWidth - piste.clientWidth - 2;
       precedent.disabled = piste.scrollLeft <= 2;
       suivant.disabled = piste.scrollLeft >= fin;
-      const visibles = cartes.filter((c) => !c.hidden).length;
-      const index = Math.min(Math.round(piste.scrollLeft / pas()), visibles - 1);
-      points.forEach((p, i) => {
-        p.hidden = i >= visibles;
-        p.classList.toggle('actif', i === index);
-      });
     };
     precedent.addEventListener('click', () => piste.scrollBy({ left: -pas(), behavior: 'smooth' }));
     suivant.addEventListener('click', () => piste.scrollBy({ left: pas(), behavior: 'smooth' }));
@@ -292,28 +282,6 @@ const {
     background: rgb(255 255 255 / 0.9);
     color: var(--ink);
   }
-  .points {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding-right: var(--marge);
-  }
-  .point {
-    width: 10px;
-    height: 10px;
-    border-radius: 5px;
-    background: var(--gris-point);
-  }
-  .point[hidden] {
-    display: none;
-  }
-  /* Point actif : une pastille allongée de 28 px */
-  .point.actif {
-    width: 28px;
-    background: var(--couleur);
-  }
-
   @media (min-width: 1024px) {
     .carrousel {
       gap: 32px;
@@ -324,8 +292,7 @@ const {
       padding-bottom: 48px;
     }
     .haut,
-    .piste,
-    .points {
+    .piste {
       padding-right: 48px;
     }
     .fleche {

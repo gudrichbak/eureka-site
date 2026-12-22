@@ -73,12 +73,15 @@ const [tel1, tel2] = CONTACT.telephones;
   <section class="plan heros">
     <div class="cadre" style="--haut: 724; --mhaut: 720">
       <span class="pos panneau" style="--x: 200; --y: 100; --r: 0; --b: 88; --mx: 40; --my: 170; --mr: 0; --mb: 120" aria-hidden="true"></span>
-      <p class="pos slogan" style="--x: 56; --y: 178; --mx: 20; --my: 116">
+      <p class="pos slogan" style="--x: 56; --y: 178; --mx: 41; --my: 119">
         <span>More than</span><span>creation.</span>
       </p>
-      <p class="pos slogan blanc-sur-panneau" style="--x: 56; --y: 178; --mx: 20; --my: 116" aria-hidden="true">
-        <span>More than</span><span>creation.</span>
-      </p>
+      <!-- Copie blanche du slogan, rangée dans une boîte de la forme du panneau : seule la partie sur le bordeaux est visible -->
+      <div class="pos forme-panneau" style="--x: 200; --y: 100; --r: 0; --b: 88; --mx: 40; --my: 170; --mr: 0; --mb: 120" aria-hidden="true">
+        <p class="slogan blanc-sur-panneau">
+          <span>More than</span><span>creation.</span>
+        </p>
+      </div>
       <div class="pos heros-texte" style="--x: 314; --y: 441; --w: 420; --mx: 72; --my: 330; --mw: 294">
         <h1>{a.herosTitre}</h1>
         <p>{a.herosTexte}</p>
@@ -323,10 +326,19 @@ const [tel1, tel2] = CONTACT.telephones;
   .slogan span {
     display: block;
   }
-  /* Copie blanche du slogan, découpée à la forme du panneau : le texte change de couleur en entrant dedans */
+  /* Copie blanche du slogan dans une boîte de la forme du panneau (coins arrondis, débord caché) :
+     le texte change de couleur en entrant dans le bordeaux. Téléphone : le slogan est 1 px à droite
+     et 51 px au-dessus du coin du panneau (maquette). */
+  .forme-panneau {
+    overflow: hidden;
+    border-top-left-radius: calc(110 * var(--u));
+    pointer-events: none;
+  }
   .blanc-sur-panneau {
+    position: absolute;
+    top: calc(-51 * var(--u));
+    left: calc(1 * var(--u));
     color: var(--blanc);
-    clip-path: inset(calc(54 * var(--u)) 0 0 calc(20 * var(--u)) round calc(110 * var(--u)) 0 0 0);
   }
   .heros-texte {
     display: flex;
@@ -655,8 +667,13 @@ const [tel1, tel2] = CONTACT.telephones;
       font-size: calc(112 * var(--u));
       line-height: calc(104 * var(--u));
     }
+    .forme-panneau {
+      border-top-left-radius: calc(180 * var(--u));
+    }
+    /* Ordinateur : slogan à 56, 178 et panneau à 200, 100 */
     .blanc-sur-panneau {
-      clip-path: inset(calc(-78 * var(--u)) 0 0 calc(144 * var(--u)) round calc(180 * var(--u)) 0 0 0);
+      top: calc(78 * var(--u));
+      left: calc(-144 * var(--u));
     }
     .heros-texte h1 {
       font-size: calc(20 * var(--u));

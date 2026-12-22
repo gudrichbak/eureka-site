@@ -18,9 +18,11 @@ const autre = autreLangue(langue);
 const devis = PAGES.contact[langue] + '#message';
 // Pages au haut clair, d'après les maquettes
 const clair = ['accueil', 'photos', 'design', 'skypixel', 'store', 'contact'].includes(page);
+// Contact : le haut est bordeaux, l'en-tête garde donc un fond blanc pour rester lisible (maquette)
+const fondBlanc = page === 'contact';
 ---
 
-<header class:list={{ clair }}>
+<header class:list={{ clair, 'fond-blanc': fondBlanc }}>
   <a href={PAGES.accueil[langue]} class="logo" aria-label={t.accueil}>
     <Image src={clair ? logoNoir : logoBlanc} alt="Eureka" width={260} loading="eager" />
   </a>
@@ -279,6 +281,9 @@ const clair = ['accueil', 'photos', 'design', 'skypixel', 'store', 'contact'].in
   /* Version claire : texte noir, contours sombres, bouton devis noir */
   .clair {
     color: var(--ink);
+  }
+  .fond-blanc {
+    background: var(--blanc);
   }
   .clair .bouton-langue,
   .clair summary {
