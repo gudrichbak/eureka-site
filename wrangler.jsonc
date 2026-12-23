@@ -15,6 +15,10 @@
   },
   // Envoi des formulaires par e-mail (Cloudflare Email Sending), sans mot de passe ni clé
   "send_email": [{ "name": "EMAIL" }],
-  // Aperçus des branches hors production (dev...) : bloc vide, c'est tout ce que demande « wrangler preview »
-  "previews": {}
+  // Aperçus des branches hors production (dev...), créés par « wrangler preview ».
+  // Les liaisons (comme EMAIL) ne sont pas reprises automatiquement : il faut les redéclarer ici,
+  // sinon le formulaire échoue sur l'aperçu (« Cannot read properties of undefined (reading 'send') »).
+  "previews": {
+    "send_email": [{ "name": "EMAIL" }]
+  }
 }
