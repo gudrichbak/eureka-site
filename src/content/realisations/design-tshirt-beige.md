@@ -10,7 +10,7 @@ image: ../../assets/realisations/design-ba-na-kimanu-tshirt-beige-2.jpg
 contenir: true
 phare: true
 ordre_accueil: 15
-page_pole: false
-ordre: 21
+page_pole: true
+ordre: 7
 brouillon: false
 ---

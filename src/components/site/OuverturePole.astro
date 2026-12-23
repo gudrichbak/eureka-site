@@ -17,8 +17,10 @@ import drone from '../../assets/images/skypixel/drone.webp';
 interface Props {
   langue: Langue;
   pole: 'photos' | 'design' | 'skypixel';
+  /** Faux quand la partie « Réalisations » est masquée : le bouton qui y mène disparaît aussi */
+  realisations?: boolean;
 }
-const { langue, pole } = Astro.props;
+const { langue, pole, realisations = true } = Astro.props;
 const t = TEXTES[langue];
 const haut = t.pages[pole];
 const h = t.heros;
@@ -150,7 +152,7 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
           <p>{haut.sousTitre}</p>
           <div class="boutons-vol ordi">
             <a class="action noir" href="#devis">{haut.bouton2}</a>
-            <a class="action ligne" href="#realisations">{haut.bouton1}</a>
+            {realisations && <a class="action ligne" href="#realisations">{haut.bouton1}</a>}
           </div>
         </div>
         <ul class="pos chiffres" style="--x: 96; --y: 600; --w: 480; --mx: 20; --my: 482; --mw: 350">
@@ -166,7 +168,7 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
         </ul>
         <div class="pos boutons mobile" style="--mx: 20; --mb: 112; --mw: 350">
           <a class="action noir bas" href="#devis">{haut.bouton2}</a>
-          <a class="action ligne bas" href="#realisations">{haut.bouton1}</a>
+          {realisations && <a class="action ligne bas" href="#realisations">{haut.bouton1}</a>}
         </div>
         <a class="pos reserver" style="--x: 900; --r: -2000; --b: 0; --h: 108; --mx: 0; --mr: -2000; --mb: 0; --mh: 96" href="#devis">
           <span class="reserver-texte">

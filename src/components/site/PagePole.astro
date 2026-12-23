@@ -58,6 +58,10 @@ const projets = realisations.map((r) => ({
 // Cadrage des images des carrousels, repris des maquettes
 const cadrages: Record<Pole, string> = { films: '50% 50%', photos: '50% 28%', design: '50% 30%', skypixel: '50% 50%' };
 
+// Pôles dont la partie « Réalisations » est masquée pour l'instant (pas encore de projets à montrer)
+const SANS_REALISATIONS: Pole[] = ['skypixel'];
+const avecRealisations = !SANS_REALISATIONS.includes(pole);
+
 // Couleurs du pôle : fond, texte sur blanc, texte sur sombre
 const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte); --couleur-clair: var(--${pole}-clair)`;
 ---
@@ -80,7 +84,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
         </div>
       </section>
     ) : (
-      <OuverturePole langue={langue} pole={pole} />
+      <OuverturePole langue={langue} pole={pole} realisations={avecRealisations} />
     )
   }
 
@@ -106,21 +110,25 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       </ol>
     </section>
 
-    <!-- Réalisations : carrousel, avec filtres sur téléphone -->
-    <Carrousel
-      id="realisations"
-      surtitre={t.blocs.portfolio}
-      titre={d.realisations.titre}
-      projets={projets}
-      precedent={t.accueilPage.precedent}
-      suivant={t.accueilPage.suivant}
-      couleur={`var(--${pole})`}
-      couleurTexte={`var(--${pole}-texte)`}
-      cadrage={cadrages[pole]}
-      lecture={pole === 'films'}
-      portrait={pole === 'design'}
-      gris
-    />
+    <!-- Réalisations : carrousel, avec filtres sur téléphone (masqué pour les pôles de SANS_REALISATIONS) -->
+    {
+      avecRealisations && (
+        <Carrousel
+          id="realisations"
+          surtitre={t.blocs.portfolio}
+          titre={d.realisations.titre}
+          projets={projets}
+          precedent={t.accueilPage.precedent}
+          suivant={t.accueilPage.suivant}
+          couleur={`var(--${pole})`}
+          couleurTexte={`var(--${pole}-texte)`}
+          cadrage={cadrages[pole]}
+          lecture={pole === 'films'}
+          portrait={pole === 'design'}
+          gris
+        />
+      )
+    }
 
     <!-- Formules -->
     <section class="bloc gris formules-bloc">
