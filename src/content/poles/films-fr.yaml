@@ -33,7 +33,7 @@ realisations:
     - "Événements"
 
 methode:
-  titre: "Comment ça se passe"
+  titre: "Notre méthode"
   etapes:
     - nom: "Brief et idée"
       texte: "On écoute votre besoin et on propose un concept."

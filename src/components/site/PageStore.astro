@@ -65,7 +65,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
 
   <section class="notif" id="notif">
     <div class="notif-texte">
-      <EnteteBloc surtitre={s.notifSurtitre} titre={s.notifTitre} couleur="var(--blanc)" grand />
+      <EnteteBloc titre={s.notifTitre} couleur="var(--blanc)" grand />
       <p>{s.notifTexte}</p>
     </div>
     <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>

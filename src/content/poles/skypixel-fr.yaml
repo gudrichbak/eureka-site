@@ -33,7 +33,7 @@ realisations:
     - "Pubs et clips"
 
 methode:
-  titre: "Comment ça se passe"
+  titre: "Notre méthode"
   etapes:
     - nom: "Repérage"
       texte: "Lieu, contraintes, autorisations à prévoir."

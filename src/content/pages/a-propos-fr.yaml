@@ -14,7 +14,6 @@ ouverture:
   visuel: L'équipe Eureka en tournage
 
 histoire:
-  surtitre: Notre histoire
   titre: Une agence créative née congolaise
   paragraphes:
     - "Eureka est née d'une conviction simple : chaque histoire, chaque événement et chaque marque mérite des images à la hauteur de ses ambitions et des standards internationaux."
@@ -23,7 +22,6 @@ histoire:
   visuel: Photo d'équipe ou de plateau
   carte_poles:
     titre: 5 pôles
-    texte: "Films, Photos, Design, drone et Store : une seule équipe."
   carte_reponse:
     titre: Réponse rapide
     texte: Sous 24 h
@@ -60,8 +58,7 @@ poles:
   store: Vente de matériel audiovisuel. Bientôt disponible.
 
 methode:
-  surtitre: Notre méthode
-  titre: Comment nous travaillons
+  titre: Notre méthode
   etapes:
     - nom: Écoute
       texte: Nous comprenons vos objectifs, votre public et vos contraintes.

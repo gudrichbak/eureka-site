@@ -33,7 +33,7 @@ realisations:
     - "Corporate"
 
 methode:
-  titre: "How it works"
+  titre: "Our method"
   etapes:
     - nom: "Booking"
       texte: "Date, place and photo style chosen together."

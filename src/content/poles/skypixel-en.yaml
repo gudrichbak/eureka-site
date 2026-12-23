@@ -33,7 +33,7 @@ realisations:
     - "Ads and videos"
 
 methode:
-  titre: "How it works"
+  titre: "Our method"
   etapes:
     - nom: "Scouting"
       texte: "Location, constraints, permits to plan."

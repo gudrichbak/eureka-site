@@ -10,6 +10,7 @@ import EnteteBloc from './EnteteBloc.astro';
 import BlocDevis from './BlocDevis.astro';
 import Icone from './Icone.astro';
 import Carrousel from './Carrousel.astro';
+import Confiance from './Confiance.astro';
 import Video from './Video.astro';
 import { VIDEOS } from '../../config';
 import posterFilmsPage from '../../assets/images/videos/films-page.jpg';
@@ -91,7 +92,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
   <div class="pole" style={style}>
     <!-- Nos services : une rangée par service, numéro et texte en alternance sur ordinateur -->
     <section class="bloc services-bloc">
-      <EnteteBloc surtitre={t.blocs.services} titre={d.services.titre} couleur="var(--couleur-texte)" />
+      <EnteteBloc titre={d.services.titre} />
       <ol class:list={['services', { grands: pole === 'design' || pole === 'skypixel' }]}>
         {
           services.map((s, i) => (
@@ -115,7 +116,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       avecRealisations && (
         <Carrousel
           id="realisations"
-          surtitre={t.blocs.portfolio}
           titre={d.realisations.titre}
           projets={projets}
           precedent={t.accueilPage.precedent}
@@ -132,7 +132,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
 
     <!-- Formules -->
     <section class="bloc gris formules-bloc">
-      <EnteteBloc surtitre={t.blocs.tarifs} titre={t.formulesTitre} texte={t.formulesTexte} couleur="var(--couleur-texte)" />
+      <EnteteBloc titre={t.formulesTitre} texte={t.formulesTexte} />
       <div class="formules">
         {
           formules.map((f) => (
@@ -165,7 +165,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     </section>
     <!-- Notre méthode -->
     <section class="bloc methode">
-      <EnteteBloc surtitre={t.blocs.methode} titre={d.methode.titre} couleur="var(--couleur-texte)" />
+      <EnteteBloc titre={d.methode.titre} />
       <ol class="etapes">
         {
           d.methode.etapes.map((e, i) => (
@@ -182,6 +182,8 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     </section>
 
   </div>
+
+  <Confiance langue={langue} />
 
   <BlocDevis
     langue={langue}
@@ -332,7 +334,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     max-width: 350px;
   }
   .service h3 {
-    font-size: 24px;
+    font-size: 18px;
     line-height: 1.2;
     font-weight: 600;
   }

@@ -58,13 +58,13 @@ const fr = {
     mentions: 'Mentions légales',
   },
 
-  // Blocs des pages (V1)
-  blocs: {
-    services: 'Nos services',
-    portfolio: 'Portfolio',
-    methode: 'Notre méthode',
-    tarifs: 'Tarifs',
-    contact: 'Contact',
+  // Bande des logos clients (accueil et pages des pôles)
+  confiance: {
+    titre: 'Ils nous ont fait confiance',
+    texte: 'Entreprises, institutions et particuliers\u00a0: ils nous ont confié leurs histoires, leurs événements et leurs marques.',
+    logos: 'Logos de nos clients',
+    precedent: 'Logo précédent',
+    suivant: 'Logo suivant',
   },
   // Hauts de page clairs des pôles Photos, Design et Skypixel
   heros: {
@@ -173,7 +173,6 @@ const fr = {
     rayonsTexte: "Aperçu des rayons prévus à l'ouverture.",
     rayons: ['Caméras et appareils photo', 'Objectifs', 'Drones', 'Éclairage', 'Audio et micros', 'Accessoires'],
     bientot: 'Bientôt',
-    notifSurtitre: 'Ouverture',
     notifTitre: "Soyez prévenu de l'ouverture",
     notifTexte: "Recevez un message le jour de l'ouverture du Store.",
     prenom: 'Prénom',
@@ -352,13 +351,13 @@ const en: typeof fr = {
     mentions: 'Legal notice',
   },
 
-  // Page blocks (V1)
-  blocs: {
-    services: 'Our services',
-    portfolio: 'Portfolio',
-    methode: 'Our method',
-    tarifs: 'Pricing',
-    contact: 'Contact',
+  // Client logo strip (home and division pages)
+  confiance: {
+    titre: 'They trusted us',
+    texte: 'Companies, institutions and individuals have trusted us with their stories, their events and their brands.',
+    logos: 'Our clients’ logos',
+    precedent: 'Previous logo',
+    suivant: 'Next logo',
   },
   // Light page tops for Photos, Design and Skypixel
   heros: {
@@ -466,7 +465,6 @@ const en: typeof fr = {
     rayonsTexte: 'A preview of the departments planned for opening day.',
     rayons: ['Cameras', 'Lenses', 'Drones', 'Lighting', 'Audio and microphones', 'Accessories'],
     bientot: 'Soon',
-    notifSurtitre: 'Opening',
     notifTitre: 'Get notified when we open',
     notifTexte: 'Receive a message on the day the Store opens.',
     prenom: 'First name',

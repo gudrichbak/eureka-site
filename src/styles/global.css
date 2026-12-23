@@ -52,9 +52,11 @@
   --contour-sur-clair: rgb(20 19 23 / 0.2);
   /* Fonds gris des sections Design et Store de l'accueil, points et flèches inactifs des carrousels */
   --gris-design: #eef0f2;
-  /* Accueil : fond du héros et panneau bordeaux (maquette « MORE THAN CREATION. ») */
-  --heros-fond: #efebe6;
+  /* Panneau bordeaux de la page Contact (« Parlons-en ») */
   --heros-panneau: #70283a;
+  /* Fonds des cartes de logos clients, repris des logos eux-mêmes */
+  --client-beige: #f5f0ea;
+  --client-bleu: #1760ff;
   /* Barre entre les deux numéros, tuile lilas de l'affiche NTIK, grands mots « Bientôt disponible » */
   --gris-barre: #8c8893;
   /* Contour blanc du point bordeaux sur fond bordeaux (page Contact) */

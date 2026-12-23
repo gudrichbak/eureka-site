@@ -2,7 +2,7 @@
 // Si un fichier ne respecte pas sa règle (prix écrit en lettres, année manquante...),
 // `npm run build` s'arrête et indique le fichier et la ligne à corriger.
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /** Un fichier par pôle dans src/content/formules/ : ses formules et leurs prix « à partir de ». */
@@ -85,11 +85,11 @@ const apropos = defineCollection({
       visuel: z.string(),
     }),
     histoire: z.object({
-      ...bloc,
+      titre: z.string(),
       paragraphes: z.array(z.string()).min(1),
       visuel: z.string(),
       /** Petites cartes posées sur les photos */
-      carte_poles: z.object({ titre: z.string(), texte: z.string() }),
+      carte_poles: z.object({ titre: z.string() }),
       carte_reponse: z.object({ titre: z.string(), texte: z.string() }),
     }),
     guide: z.object({
@@ -109,7 +109,7 @@ const apropos = defineCollection({
       skypixel: z.string(),
       store: z.string(),
     }),
-    methode: z.object({ ...bloc, etapes: z.array(z.object({ nom: z.string(), texte: z.string() })).min(1) }),
+    methode: z.object({ titre: z.string(), etapes: z.array(z.object({ nom: z.string(), texte: z.string() })).min(1) }),
     equipe: z.object({
       ...bloc,
       texte: z.string(),
@@ -148,4 +148,19 @@ const poles = defineCollection({
   }),
 });
 
-export const collections = { formules, realisations, pages, apropos, poles };
+/** Les clients de la bande « Ils nous ont fait confiance » : un seul fichier, src/content/clients/clients.yaml. */
+const clients = defineCollection({
+  loader: file('src/content/clients/clients.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      nom: z.string(),
+      /** Place dans la bande : 1 = premier */
+      ordre: z.number().int(),
+      logo: image(),
+      fond: z.enum(['blanc', 'noir', 'beige', 'bleu']).default('blanc'),
+      plein: z.boolean().default(false),
+      recadrer: z.boolean().default(false),
+    }),
+});
+
+export const collections = { formules, realisations, pages, apropos, poles, clients };

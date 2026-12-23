@@ -33,7 +33,7 @@ realisations:
     - "Corporate"
 
 methode:
-  titre: "Comment ça se passe"
+  titre: "Notre méthode"
   etapes:
     - nom: "Réservation"
       texte: "Date, lieu et style de photos choisis ensemble."

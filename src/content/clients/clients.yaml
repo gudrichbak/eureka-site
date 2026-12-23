@@ -1,0 +1,59 @@
+# Clients montrés dans la bande « Ils nous ont fait confiance » (accueil et pages des pôles).
+# - ordre : place dans la bande (1 = premier)
+# - logo : l'image, rangée dans src/assets/clients/
+# - fond : couleur de la carte derrière le logo (blanc, noir, beige ou bleu)
+# - plein : true si le logo occupe toute la carte, sans marge
+# - recadrer : true si le logo doit remplir la carte quitte à être un peu coupé
+- id: groupe-cofina
+  nom: Groupe Cofina
+  ordre: 1
+  logo: ../../assets/clients/groupe-cofina.jpg
+  fond: blanc
+- id: grand-hotel-kintele
+  nom: Grand Hôtel de Kintélé
+  ordre: 2
+  logo: ../../assets/clients/grand-hotel-kintele.jpg
+  fond: noir
+- id: kempinski-brazzaville
+  nom: Kempinski Hotel Brazzaville
+  ordre: 3
+  logo: ../../assets/clients/kempinski-brazzaville.jpg
+  fond: beige
+- id: ecf-brazzaville
+  nom: English Christian Fellowship of Brazzaville
+  ordre: 4
+  logo: ../../assets/clients/ecf-brazzaville.jpg
+  fond: blanc
+- id: living-water-choir
+  nom: Living Water Choir
+  ordre: 5
+  logo: ../../assets/clients/living-water-choir.jpg
+  fond: bleu
+  plein: true
+- id: shelem
+  nom: Shelem
+  ordre: 6
+  logo: ../../assets/clients/shelem.jpg
+  fond: blanc
+- id: mc-mode
+  nom: MC Mode
+  ordre: 7
+  logo: ../../assets/clients/mc-mode.jpg
+  fond: blanc
+  plein: true
+  recadrer: true
+- id: claudm-style
+  nom: Claud’M Style
+  ordre: 8
+  logo: ../../assets/clients/claudm-style.jpg
+  fond: blanc
+- id: tikuku
+  nom: Tikuku
+  ordre: 9
+  logo: ../../assets/clients/tikuku.jpg
+  fond: blanc
+- id: ba-na-kimanu
+  nom: Ba Na Kimanu
+  ordre: 10
+  logo: ../../assets/clients/ba-na-kimanu.jpg
+  fond: blanc

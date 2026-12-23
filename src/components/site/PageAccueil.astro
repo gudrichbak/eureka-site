@@ -8,14 +8,14 @@ import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import BlocDevis from './BlocDevis.astro';
 import Carrousel from './Carrousel.astro';
+import Confiance from './Confiance.astro';
 import Video from './Video.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { PAGES, POLES } from '../../i18n/pages';
-import { CONTACT, RESEAUX, VIDEOS } from '../../config';
+import { CONTACT, VIDEOS } from '../../config';
 import logoFilms from '../../assets/logos/films-blanc.png';
 import logoPhotos from '../../assets/logos/photos-blanc.png';
 import logoDesign from '../../assets/logos/design-couleur.png';
-import logoDesignBlanc from '../../assets/logos/design-blanc.png';
 import logoSkypixel from '../../assets/logos/skypixel-blanc.png';
 import logoStore from '../../assets/logos/store-couleur.png';
 import posterSectionFilms from '../../assets/images/videos/films-section.jpg';
@@ -62,21 +62,18 @@ const projets = phares.map((r) => ({
   contenir: r.data.contenir,
 }));
 
-// Bas du héros : réseaux dans l'ordre de la maquette, seulement ceux qui ont une adresse
-const ordreReseaux = ['Instagram', 'Facebook', 'LinkedIn', 'YouTube'];
-const reseaux = ordreReseaux.flatMap((nom) => RESEAUX.filter((r) => r.nom === nom && r.url));
-const [tel1, tel2] = CONTACT.telephones;
+const [tel1] = CONTACT.telephones;
 ---
 
 <Site langue={langue} page="accueil">
-  <!-- Haut de page : « MORE THAN CREATION. » qui passe en blanc sur le panneau bordeaux -->
+  <!-- Haut de page : « MORE THAN CREATION. » qui passe en blanc sur le panneau noir -->
   <section class="plan heros">
     <div class="cadre" style="--haut: 724; --mhaut: 720">
       <span class="pos panneau" style="--x: 200; --y: 100; --r: 0; --b: 88; --mx: 40; --my: 170; --mr: 0; --mb: 120" aria-hidden="true"></span>
       <p class="pos slogan" style="--x: 56; --y: 178; --mx: 41; --my: 119">
         <span>More than</span><span>creation.</span>
       </p>
-      <!-- Copie blanche du slogan, rangée dans une boîte de la forme du panneau : seule la partie sur le bordeaux est visible -->
+      <!-- Copie blanche du slogan, rangée dans une boîte de la forme du panneau : seule la partie sur le noir est visible -->
       <div class="pos forme-panneau" style="--x: 200; --y: 100; --r: 0; --b: 88; --mx: 40; --my: 170; --mr: 0; --mb: 120" aria-hidden="true">
         <p class="slogan blanc-sur-panneau">
           <span>More than</span><span>creation.</span>
@@ -85,16 +82,6 @@ const [tel1, tel2] = CONTACT.telephones;
       <div class="pos heros-texte" style="--x: 314; --y: 441; --w: 420; --mx: 72; --my: 330; --mw: 294">
         <h1>{a.herosTitre}</h1>
         <p>{a.herosTexte}</p>
-      </div>
-      <div class="pos heros-bas" style="--x: 0; --y: 636; --r: 0; --b: 0; --mx: 20; --my: 600; --mr: 20; --mb: 0">
-        <div class="telephones">
-          <a href={`https://wa.me/${CONTACT.whatsapp}`} aria-label={`WhatsApp : ${tel1.affiche}`}>{tel1.affiche}</a>
-          <span aria-hidden="true">/</span>
-          <a href={`tel:${tel2.lien}`}>{tel2.affiche}</a>
-        </div>
-        <div class="reseaux">
-          {reseaux.map((r) => <a href={r.url} target="_blank" rel="noopener">{r.nom}</a>)}
-        </div>
       </div>
     </div>
   </section>
@@ -160,7 +147,6 @@ const [tel1, tel2] = CONTACT.telephones;
       <a class="pos d-tuile phare" style="--x: 330; --y: 150; --w: 400; --h: 400; --mx: 20; --my: 96; --mw: 350; --mh: 268" href={lien('design', '#realisations')}>
         <Image class="remplit" style="--cadrage: 50% 30%" src={designPhare} alt="" width={800} />
         <span class="d-voile">
-          <Image class="d-logo" src={logoDesignBlanc} alt="" width={218} />
           <strong>{a.design.phare}</strong>
           <span>{a.design.phareTexte}</span>
         </span>
@@ -176,7 +162,7 @@ const [tel1, tel2] = CONTACT.telephones;
         <span class="barre"><span></span></span>
         <span class="compte"><span>1</span><span class="actif">2</span><span>3</span><span>4</span></span>
       </div>
-      <p class="pos design-titre" style="--x: 110; --y: 600; --w: 180; --mx: 20; --my: 530; --mw: 350">
+      <p class="pos design-titre ordi" style="--x: 110; --y: 600; --w: 180; --mx: 20; --my: 530; --mw: 350">
         {a.design.titre} <span>{a.design.titreFin}</span>
       </p>
       <p class="pos design-texte" style="--x: 440; --y: 604; --w: 300; --mx: 20; --my: 582; --mw: 350">{a.design.texte}</p>
@@ -209,7 +195,7 @@ const [tel1, tel2] = CONTACT.telephones;
     <div class="cadre" style="--haut: 424; --mhaut: 440">
       <div class="pos store-haut" style="--x: 200; --y: 36; --r: 48; --mx: 20; --my: 32; --mr: 20">
         <h2><Image class="store-logo" src={logoStore} alt="Eureka Store" width={268} /></h2>
-        <p class="store-contact">
+        <p class="store-contact ordi">
           <a href={`tel:${tel1.lien}`}>{tel1.affiche}</a>
           <span aria-hidden="true">/</span>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
@@ -234,6 +220,8 @@ const [tel1, tel2] = CONTACT.telephones;
     precedent={a.precedent}
     suivant={a.suivant}
   />
+
+  <Confiance langue={langue} />
 
   <BlocDevis
     langue={langue}
@@ -305,14 +293,14 @@ const [tel1, tel2] = CONTACT.telephones;
     font-size: 14px;
   }
 
-  /* ---------- Haut de page : slogan géant et panneau bordeaux ---------- */
+  /* ---------- Haut de page : slogan géant et panneau noir ---------- */
   .heros {
-    background: var(--heros-fond);
+    background: var(--blanc);
     color: var(--ink);
   }
   .panneau {
     border-top-left-radius: calc(110 * var(--u));
-    background: var(--heros-panneau);
+    background: var(--noir);
   }
   .slogan {
     margin: 0;
@@ -327,7 +315,7 @@ const [tel1, tel2] = CONTACT.telephones;
     display: block;
   }
   /* Copie blanche du slogan dans une boîte de la forme du panneau (coins arrondis, débord caché) :
-     le texte change de couleur en entrant dans le bordeaux. Téléphone : le slogan est 1 px à droite
+     le texte change de couleur en entrant dans le noir. Téléphone : le slogan est 1 px à droite
      et 51 px au-dessus du coin du panneau (maquette). */
   .forme-panneau {
     overflow: hidden;
@@ -355,29 +343,6 @@ const [tel1, tel2] = CONTACT.telephones;
     font-size: 14px;
     line-height: 22px;
     opacity: 0.8;
-  }
-  .heros-bas {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .telephones {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .telephones span {
-    color: var(--gris-barre);
-  }
-  .reseaux {
-    display: flex;
-    gap: 22px;
-  }
-  .heros-bas a:hover {
-    text-decoration: underline;
   }
 
   /* ---------- Films et Skypixel : vidéo plein écran ---------- */
@@ -541,10 +506,6 @@ const [tel1, tel2] = CONTACT.telephones;
     padding: calc(20 * var(--u));
     background: var(--design-voile);
   }
-  .d-voile :global(.d-logo) {
-    width: calc(82 * var(--u));
-    height: calc(30 * var(--u));
-  }
   .d-voile strong {
     font-size: calc(28 * var(--u));
     line-height: 1.1;
@@ -634,7 +595,7 @@ const [tel1, tel2] = CONTACT.telephones;
   .store-bientot {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     color: var(--gris-bientot);
     font-size: calc(58 * var(--u));
     line-height: 0.95;
@@ -678,15 +639,6 @@ const [tel1, tel2] = CONTACT.telephones;
     .heros-texte h1 {
       font-size: calc(20 * var(--u));
       line-height: calc(28 * var(--u));
-    }
-    .heros-bas {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 calc(64 * var(--u)) 0 calc(56 * var(--u));
-    }
-    .reseaux {
-      gap: 28px;
     }
 
     .sombre-texte {
@@ -753,10 +705,6 @@ const [tel1, tel2] = CONTACT.telephones;
 
     .d-voile {
       padding: calc(28 * var(--u));
-    }
-    .d-voile :global(.d-logo) {
-      width: calc(109 * var(--u));
-      height: calc(40 * var(--u));
     }
     .d-voile strong {
       font-size: calc(36 * var(--u));
