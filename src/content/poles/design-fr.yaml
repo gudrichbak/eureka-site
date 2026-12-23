@@ -33,7 +33,7 @@ realisations:
     - "Réseaux sociaux"
 
 methode:
-  titre: "Comment ça se passe"
+  titre: "Notre méthode"
   etapes:
     - nom: "Brief"
       texte: "Votre message, votre public, vos contraintes."

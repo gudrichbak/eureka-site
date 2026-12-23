@@ -1,6 +1,6 @@
 ---
 // Bloc « Parlez-nous de votre projet » : WhatsApp à gauche, formulaire de devis à droite.
-// Fond gris clair partout ; sur les pages pôles, le surtitre « Contact » prend la couleur du pôle.
+// Fond gris clair partout. Les maquettes n'affichent plus de surtitre « Contact ».
 // Sert sur l'accueil et sur les pages pôles (id="devis").
 // Envoi : e-mail à Eureka par /api/formulaire, puis bouton WhatsApp prérempli (voir RetourFormulaire).
 import EnteteBloc from './EnteteBloc.astro';
@@ -13,7 +13,7 @@ interface Props {
   langue: Langue;
   titre: string;
   texte: string;
-  /** Couleur du surtitre (variable CSS du pôle) ; sans couleur, gris étiquette */
+  /** Couleur du pôle (variable CSS) : sert à repérer les pages pôles */
   couleur?: string;
   typeLabel: string;
   types: string[];
@@ -43,7 +43,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
 
 <section class:list={['devis', { pole: couleur }]} id="devis">
   <div class="gauche">
-    <EnteteBloc surtitre={t.blocs.contact} titre={titre} couleur={couleur ?? 'var(--etiquette)'} grand />
+    <EnteteBloc titre={titre} grand />
     <p class="texte">{texte}</p>
     <a class="action whatsapp" href={`https://wa.me/${CONTACT.whatsapp}`}>
       <Icone nom="message" />

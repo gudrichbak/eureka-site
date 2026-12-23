@@ -77,7 +77,6 @@ const portraits = [
       <div class="flottant poles-carte">
         <div class="ligne-haut">
           <strong>{d.histoire.carte_poles.titre}</strong>
-          <span>{d.histoire.carte_poles.texte}</span>
         </div>
         <span class="trait"></span>
         <span class="pastilles" aria-hidden="true">
@@ -96,7 +95,6 @@ const portraits = [
     </div>
     <div class="histoire-texte">
       <div class="entete">
-        <span class="surtitre large">{d.histoire.surtitre}</span>
         <h2 class="capitales">{d.histoire.titre}</h2>
       </div>
       <div class="paragraphes">{d.histoire.paragraphes.map((p) => <p>{p}</p>)}</div>
@@ -157,7 +155,7 @@ const portraits = [
 
   <section class="bloc sans-haut" id="poles">
     <div class="entete">
-      <span class="surtitre doux">{d.poles.surtitre}</span>
+      <span class="surtitre doux mobile">{d.poles.surtitre}</span>
       <h2>{d.poles.titre}</h2>
       <p class="chapo">{d.poles.texte}</p>
     </div>
@@ -181,7 +179,6 @@ const portraits = [
 
   <section class="bloc gris">
     <div class="entete">
-      <span class="surtitre doux">{d.methode.surtitre}</span>
       <h2>{d.methode.titre}</h2>
     </div>
     <ol class="etapes">
@@ -199,7 +196,7 @@ const portraits = [
 
   <section class="bloc equipe-bloc">
     <div class="entete centre">
-      <span class="surtitre doux">{d.equipe.surtitre}</span>
+      <span class="surtitre doux ordi">{d.equipe.surtitre}</span>
       <h2 class="capitales">{d.equipe.titre}</h2>
       <span class="filet-poles" aria-hidden="true">
         {POLES.map((p) => <span style={`background: var(--${p})`} />)}
@@ -561,7 +558,7 @@ const portraits = [
       padding: 120px 48px;
     }
     .sans-haut {
-      padding-top: 0;
+      padding-top: 48px;
     }
     h2 {
       font-size: 40px;
@@ -621,11 +618,6 @@ const portraits = [
   .encre {
     background: var(--ink);
     color: var(--blanc);
-  }
-  .large {
-    color: var(--etiquette);
-    font-size: 12px;
-    letter-spacing: 0.32em;
   }
   .capitales {
     font-size: 26px;
@@ -1030,9 +1022,6 @@ const portraits = [
     }
     .histoire-texte {
       gap: 22px;
-    }
-    .large {
-      font-size: 13px;
     }
     .capitales {
       font-size: 40px;

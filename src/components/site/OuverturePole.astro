@@ -72,11 +72,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
         <ul class="pos reseaux ordi" style="--r: 40; --b: 32">
           {reseaux.map((r) => <li>{r.url ? <a href={r.url}>{r.nom}</a> : r.nom}</li>)}
         </ul>
-        <span class="pos defilement ordi" style="--r: 40; --y: 300" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6" /></svg>
-          <span class="trait-court" />
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" /></svg>
-        </span>
       </div>
     </section>
   )
@@ -314,18 +309,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-  }
-  .defilement {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    color: var(--gris-sur-sombre);
-  }
-  .trait-court {
-    width: 28px;
-    height: 1px;
-    background: var(--gris-sur-sombre);
   }
 
   /* ---------- Design ---------- */

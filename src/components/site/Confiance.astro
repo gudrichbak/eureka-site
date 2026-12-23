@@ -1,0 +1,254 @@
+---
+// Bande « Ils nous ont fait confiance », d'après les maquettes (accueil et pages des pôles).
+// Les logos défilent seuls de droite à gauche, s'arrêtent au survol ; les flèches avancent ou reculent d'un logo.
+// Liste des clients : src/content/clients/clients.yaml ; logos : src/assets/clients/.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+
+interface Props {
+  langue: Langue;
+}
+const { langue } = Astro.props;
+const c = TEXTES[langue].confiance;
+
+const clients = (await getCollection('clients')).sort((a, b) => a.data.ordre - b.data.ordre);
+// La liste est écrite deux fois pour un défilement sans fin ; la copie est cachée aux lecteurs d'écran
+const tours = [false, true];
+---
+
+<section class="confiance" aria-labelledby="confiance-titre" data-confiance>
+  <div class="carte">
+    <div class="haut">
+      <h2 id="confiance-titre">{c.titre}</h2>
+      <p>{c.texte}</p>
+      <div class="fleches ordi">
+        <button type="button" class="fleche" data-precedent aria-label={c.precedent}><Icone nom="fleche-gauche" /></button>
+        <button type="button" class="fleche pleine" data-suivant aria-label={c.suivant}><Icone nom="fleche" /></button>
+      </div>
+    </div>
+
+    <div class="fenetre" role="region" aria-label={c.logos}>
+      <ul class="piste" data-piste>
+        {
+          tours.map((copie) =>
+            clients.map((client) => (
+              <li
+                class:list={['logo', `fond-${client.data.fond}`, { plein: client.data.plein, recadrer: client.data.recadrer }]}
+                aria-hidden={copie ? 'true' : undefined}
+              >
+                <Image src={client.data.logo} alt={copie ? '' : client.data.nom} width={480} />
+              </li>
+            )),
+          )
+        }
+      </ul>
+    </div>
+
+    <div class="fleches mobile">
+      <button type="button" class="fleche" data-precedent aria-label={c.precedent}><Icone nom="fleche-gauche" /></button>
+      <button type="button" class="fleche pleine" data-suivant aria-label={c.suivant}><Icone nom="fleche" /></button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { lancerConfiance } from '../../scripts/confiance';
+  lancerConfiance();
+</script>
+
+<style>
+  /* Téléphone (maquette 390 px) */
+  .confiance {
+    background: var(--gris-clair);
+    padding: 48px 16px;
+  }
+  .carte {
+    background: var(--blanc);
+    border-radius: 20px;
+    padding: 36px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow: hidden;
+  }
+  .haut {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 20px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .haut p {
+    margin: 0;
+    color: var(--etiquette);
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .fenetre {
+    overflow: hidden;
+  }
+  .piste {
+    --duree: 35s;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 10px;
+    width: max-content;
+    animation: defiler var(--duree) linear infinite;
+  }
+  .piste:hover {
+    animation-play-state: paused;
+  }
+  @keyframes defiler {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .piste {
+      animation: none;
+    }
+  }
+
+  .logo {
+    --marge: 16px;
+    flex: 0 0 150px;
+    height: 120px;
+    border-radius: 10px;
+    border: 1px solid var(--ligne);
+    position: relative;
+    overflow: hidden;
+  }
+  .logo img {
+    position: absolute;
+    inset: var(--marge);
+    width: calc(100% - 2 * var(--marge));
+    height: calc(100% - 2 * var(--marge));
+    object-fit: contain;
+    display: block;
+  }
+  .plein {
+    --marge: 0px;
+  }
+  .recadrer img {
+    object-fit: cover;
+  }
+  .fond-blanc {
+    background: var(--blanc);
+  }
+  .fond-noir {
+    background: var(--noir);
+  }
+  .fond-beige {
+    background: var(--client-beige);
+  }
+  .fond-bleu {
+    background: var(--client-bleu);
+  }
+
+  .fleches {
+    display: flex;
+    gap: 8px;
+  }
+  .fleches.mobile {
+    justify-content: flex-end;
+    padding: 0 20px;
+  }
+  .fleches.ordi {
+    display: none;
+  }
+  .fleche {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ligne);
+    background: var(--blanc);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  .fleche.pleine {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--blanc);
+  }
+  .fleche :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Ordinateur (maquette 1280 px) */
+  @media (min-width: 1024px) {
+    .confiance {
+      padding: 64px max(48px, calc((100% - 1184px) / 2));
+    }
+    .carte {
+      border-radius: 24px;
+      padding: 56px 0;
+      gap: 44px;
+    }
+    .haut {
+      flex-direction: row;
+      align-items: center;
+      gap: 48px;
+      padding: 0 64px;
+    }
+    h2 {
+      font-size: 40px;
+      line-height: 48px;
+      letter-spacing: -0.02em;
+    }
+    .haut p {
+      flex: 1;
+      max-width: 440px;
+      font-size: 15px;
+      line-height: 24px;
+    }
+    .fleches.ordi {
+      display: flex;
+      margin-left: auto;
+    }
+    .fleches.mobile {
+      display: none;
+    }
+    .fleche {
+      width: 44px;
+      height: 44px;
+    }
+    .piste {
+      --duree: 45s;
+      gap: 12px;
+    }
+    .logo {
+      --marge: 28px;
+      flex-basis: 240px;
+      height: 200px;
+      border-radius: 12px;
+    }
+    .plein {
+      --marge: 0px;
+    }
+  }
+  @media (min-width: 1280px) {
+    h2 {
+      white-space: nowrap;
+    }
+  }
+</style>

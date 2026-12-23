@@ -14,7 +14,6 @@ ouverture:
   visuel: The Eureka team on set
 
 histoire:
-  surtitre: Our story
   titre: A creative agency born in Congo
   paragraphes:
     - "Eureka was born from a simple belief: every story, every event and every brand deserves images that live up to its ambitions and to international standards."
@@ -23,7 +22,6 @@ histoire:
   visuel: Team or on-set photo
   carte_poles:
     titre: 5 divisions
-    texte: "Films, Photos, Design, drone and Store: one team."
   carte_reponse:
     titre: Fast reply
     texte: Within 24 hours
@@ -60,8 +58,7 @@ poles:
   store: Audiovisual gear for sale. Coming soon.
 
 methode:
-  surtitre: Our method
-  titre: How we work
+  titre: Our method
   etapes:
     - nom: Listening
       texte: We understand your goals, your audience and your constraints.
