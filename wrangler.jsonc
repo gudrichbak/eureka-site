@@ -4,5 +4,7 @@
   "name": "eureka-site",
   "compatibility_date": "2026-12-01",
   // Site statique : Cloudflare sert le dossier dist/ fabriqué par Astro
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  // Aperçus des branches hors production : bloc vide, c'est tout ce que demande « wrangler preview »
+  "previews": {}
 }
