@@ -1,6 +1,7 @@
 ---
 // Page À propos, d'après la maquette HF-APropos.
 // Les textes viennent de src/content/pages/a-propos-fr.yaml et a-propos-en.yaml.
+import Confiance from './Confiance.astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -227,6 +228,8 @@ const portraits = [
     </div>
   </section>
 
+  <Confiance langue={langue} />
+
   <section class="appel">
     <div class="appel-texte">
       <h2>{d.appel.titre}</h2>
@@ -243,13 +246,13 @@ const portraits = [
 </Site>
 
 <style>
-  /* Haut de page : texte aligné à gauche, en bas du visuel */
+  /* Haut de page : texte centré en haut, boutons en bas (maquettes téléphone et ordinateur) */
   .ouverture {
     position: relative;
     display: flex;
-    align-items: flex-end;
+    align-items: stretch;
     min-height: 600px;
-    padding: 96px var(--marge) 48px;
+    padding: 150px var(--marge) 40px;
     overflow: hidden;
     color: var(--blanc);
   }
@@ -272,8 +275,14 @@ const portraits = [
     position: relative;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 14px;
-    max-width: 760px;
+    width: 100%;
+    text-align: center;
+  }
+  .ouverture-texte .boutons {
+    align-self: stretch;
+    margin-top: auto;
   }
   h1 {
     font-size: 38px;
@@ -335,10 +344,6 @@ const portraits = [
     border-color: var(--ink);
     color: var(--ink);
   }
-  /* Sur téléphone, la maquette ne garde que « Travaillons ensemble » */
-  .poles-lien {
-    display: none;
-  }
 
   /* Sections */
   .bloc {
@@ -348,6 +353,7 @@ const portraits = [
     padding: 64px var(--marge);
   }
   .sans-haut {
+    gap: 28px;
     padding-top: 0;
   }
   .gris {
@@ -439,8 +445,10 @@ const portraits = [
     padding: 20px 0;
     border-top: 1px solid var(--ligne);
   }
-  .numero {
+  /* « .etapes » en plus : sinon la règle « .etapes span » (texte de 15 px) l'emporte */
+  .etapes .numero {
     font-size: 13px;
+    line-height: 1.5;
     font-weight: 600;
     color: var(--etiquette);
   }
@@ -490,9 +498,6 @@ const portraits = [
     .boutons {
       flex-direction: row;
     }
-    .poles-lien {
-      display: inline-flex;
-    }
     .bloc {
       padding: 96px 40px;
     }
@@ -528,15 +533,10 @@ const portraits = [
       padding: 180px 48px 72px;
     }
     .ouverture-texte {
-      align-items: center;
       gap: 18px;
-      width: 100%;
-      max-width: none;
-      text-align: center;
     }
     .ouverture-texte .boutons {
       gap: var(--espace-3);
-      margin-top: auto;
       padding-top: var(--espace-5);
     }
     .ouverture-texte .action {
@@ -589,9 +589,16 @@ const portraits = [
       gap: var(--espace-6);
       padding: 96px 48px;
     }
+    .appel-texte {
+      gap: 12px;
+    }
     .appel h2 {
       font-size: 48px;
       line-height: 1.15;
+      letter-spacing: 0;
+    }
+    .equipe-bloc .entete {
+      gap: 14px;
     }
     .appel p {
       font-size: 18px;
@@ -736,7 +743,7 @@ const portraits = [
   .histoire-texte {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 28px;
   }
   .paragraphes {
     display: flex;
@@ -748,7 +755,6 @@ const portraits = [
   }
   .histoire-texte .action {
     align-self: flex-start;
-    margin-top: 8px;
   }
 
   /* Mission, vision, valeurs : un bandeau de couleur par rangée */
@@ -767,15 +773,17 @@ const portraits = [
   @media (max-width: 1023px) {
     .guide {
       min-height: 1029px;
-      gap: 24px;
+      gap: 14px;
     }
     .rangee {
       display: flex;
-      flex: 1;
+      flex: 1 1 0;
       flex-direction: column;
+      min-height: 0;
     }
     .rangee .panneau {
-      flex: 1;
+      flex: 1 1 0;
+      min-height: 0;
     }
   }
   .rangee {
@@ -812,7 +820,7 @@ const portraits = [
     text-transform: uppercase;
   }
   .panneau p {
-    padding-right: 40px;
+    margin-right: 40px;
     font-size: 16px;
     line-height: 25px;
   }
@@ -846,7 +854,7 @@ const portraits = [
     overflow-x: clip;
     align-items: center;
     gap: 56px;
-    min-height: 714px;
+    height: 714px;
     padding: 48px var(--marge) 0;
   }
   .equipe-bloc .capitales {
@@ -1023,6 +1031,13 @@ const portraits = [
     .histoire-texte {
       gap: 22px;
     }
+    .histoire-texte .action {
+      margin-top: 12px;
+    }
+    /* Paragraphes de 457 px de large, comme sur la maquette */
+    .paragraphes p {
+      max-width: 457px;
+    }
     .capitales {
       font-size: 40px;
       line-height: 46px;
@@ -1085,6 +1100,7 @@ const portraits = [
 
     .equipe-bloc {
       gap: 84px;
+      height: auto;
       min-height: 692px;
       padding: 80px 48px 0;
     }
