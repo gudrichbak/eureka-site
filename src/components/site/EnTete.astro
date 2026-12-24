@@ -74,6 +74,9 @@ const fondBlanc = page === 'contact';
       </summary>
       <nav aria-label={t.menuPrincipal}>
         <ul>
+          <li>
+            <a href={PAGES.accueil[langue]} aria-current={page === 'accueil' ? 'page' : undefined}>{t.nav.accueil}</a>
+          </li>
           {
             POLES.map((p) => (
               <li>
@@ -161,6 +164,10 @@ const fondBlanc = page === 'contact';
     display: flex;
     flex-direction: column;
     gap: var(--espace-4);
+    /* Sur un petit écran, le menu défile au lieu de dépasser le bas de l'écran */
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--espace-3) var(--marge) var(--espace-5);
     background: var(--ink);
     color: var(--blanc);
@@ -194,6 +201,7 @@ const fondBlanc = page === 'contact';
     }
     .menu nav {
       top: 76px;
+      max-height: calc(100dvh - 76px);
       padding: var(--espace-4) 40px var(--espace-6);
     }
   }
