@@ -22,7 +22,7 @@ export const RESEAUX: { nom: NomReseau; url: string }[] = [
   { nom: 'Instagram', url: 'https://www.instagram.com/eurekacg2' },
   { nom: 'Facebook', url: 'https://www.facebook.com/share/1JRXAKK4Xv/' },
   { nom: 'YouTube', url: 'https://www.youtube.com/@eurekacg2' },
-  { nom: 'TikTok', url: '' },
+  { nom: 'TikTok', url: 'https://www.tiktok.com/@eurekacg2' },
   { nom: 'LinkedIn', url: 'https://www.linkedin.com/in/eureka-cg-958471456' },
 ];
 

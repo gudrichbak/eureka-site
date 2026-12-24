@@ -6,12 +6,12 @@
   // Petit serveur qui reçoit les formulaires (/api/...) ; tout le reste est le site statique
   "main": "./src/worker.ts",
   // Site statique : Cloudflare sert le dossier dist/ fabriqué par Astro.
-  // Seules les adresses /api/... passent d'abord par le serveur.
+  // Les adresses /api/... et /_astro/... passent d'abord par le serveur (voir src/worker.ts).
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/_astro/*"]
   },
   // Envoi des formulaires par e-mail (Cloudflare Email Sending), sans mot de passe ni clé
   "send_email": [{ "name": "EMAIL" }],

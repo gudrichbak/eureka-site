@@ -30,7 +30,7 @@ const colonnes: { icone: NomIcone; titre: string; texte: string; liens: { texte:
   },
   { icone: 'email', titre: c.ecrireTitre, texte: c.ecrireTexte, liens: [{ texte: CONTACT.email, lien: `mailto:${CONTACT.email}` }] },
 ];
-const reseaux = RESEAUX.filter((r) => r.nom !== 'TikTok');
+const reseaux = RESEAUX;
 ---
 
 <Site langue={langue} page="contact">

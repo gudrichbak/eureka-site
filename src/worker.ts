@@ -1,5 +1,6 @@
 // Petit serveur Cloudflare devant le site statique.
 // - /api/formulaire : reçoit les formulaires (devis, contact, Store) et les envoie par e-mail à Eureka.
+// - /_astro/... : fichiers du site ; une erreur 404 n'y est jamais gardée en mémoire par le navigateur.
 // - tout le reste : les pages du dossier dist/ fabriquées par Astro, servies telles quelles.
 // Aucun secret ici : l'envoi passe par la liaison « EMAIL » déclarée dans wrangler.jsonc.
 import { CONTACT } from './config';
@@ -94,6 +95,15 @@ export default {
   async fetch(requete: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(requete.url);
     if (pathname === '/api/formulaire') return recevoirFormulaire(requete, env);
-    return env.ASSETS.fetch(requete);
+    const fichier = await env.ASSETS.fetch(requete);
+    // Les fichiers de /_astro/ sont gardés un an par les navigateurs (public/_headers).
+    // Une réponse « introuvable » ne doit pas l'être : pendant une mise en ligne, un navigateur
+    // peut demander un fichier pas encore en place et garderait l'erreur (page sans mise en forme).
+    if (pathname.startsWith('/_astro/') && !fichier.ok) {
+      const reponseCorrigee = new Response(fichier.body, fichier);
+      reponseCorrigee.headers.set('cache-control', 'no-store');
+      return reponseCorrigee;
+    }
+    return fichier;
   },
 };
