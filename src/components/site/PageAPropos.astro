@@ -498,6 +498,10 @@ const portraits = [
     .boutons {
       flex-direction: row;
     }
+    /* Boutons du haut centrés sous le texte, comme sur la maquette */
+    .ouverture-texte .boutons {
+      justify-content: center;
+    }
     .bloc {
       padding: 96px 40px;
     }
@@ -990,7 +994,8 @@ const portraits = [
       align-items: center;
       gap: 40px;
       min-height: 680px;
-      padding: 0 max(48px, calc(100% - 1186px)) 0 96px;
+      /* Maquette à 1280 px : 96 px à gauche, 94 px à droite. Au-delà, le bloc reste centré. */
+      padding: 0 calc(94px + max(0px, (100% - 1280px) / 2)) 0 calc(96px + max(0px, (100% - 1280px) / 2));
     }
     .photos {
       height: 680px;
