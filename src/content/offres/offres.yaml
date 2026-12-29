@@ -1,0 +1,84 @@
+# Offres et actualités : cartes « Offres & actualités » (accueil) et « Promotions & offres de saison » (page Studio).
+# - ordre : place dans le carrousel (1 = première)
+# - accueil / studio : true pour montrer l'offre sur cette page
+# - couleur : couleur de la pastille (films, photos, design, skypixel ou store)
+# - image : rangée dans src/assets/ ; cadrage : partie de l'image gardée, horizontal puis vertical
+# - image_studio / cadrage_studio : autre image ou autre cadrage sur la page Studio (facultatif)
+# - lien : page du bouton (studio, films, photos, design ou skypixel) ; devis : true pour aller au formulaire
+# - infos : la petite ligne au-dessus du titre (dates, prix)
+- id: saint-valentin
+  ordre: 1
+  accueil: true
+  studio: true
+  couleur: films
+  image: ../../assets/images/studio/studio-retouche.jpg
+  cadrage: 50% 15%
+  image_studio: ../../assets/images/studio/studio-cyclo-softbox.jpg
+  cadrage_studio: 50% 40%
+  lien: studio
+  badge_fr: Offre saisonnière
+  badge_en: Seasonal offer
+  infos_fr: Du 1er au 14 février 2027 · 28 000 FCFA au lieu de 35 000
+  infos_en: 1 to 14 February 2027 · 28,000 FCFA instead of 35,000
+  titre_fr: "Saint-Valentin : séance couple en studio"
+  titre_en: "Valentine's Day: couple session in the studio"
+  texte_fr: "Une séance photo à deux sous les lumières du studio : 10 photos retouchées et une galerie privée."
+  texte_en: "A photo session for two under the studio lights: 10 retouched photos and a private gallery."
+  bouton_fr: Réserver une séance
+  bouton_en: Book a session
+- id: pack-reseaux
+  ordre: 2
+  accueil: true
+  studio: true
+  couleur: photos
+  image: ../../assets/images/studio/studio-retouche.jpg
+  cadrage: 50% 15%
+  cadrage_studio: 50% 45%
+  lien: studio
+  badge_fr: Promo limitée
+  badge_en: Limited offer
+  infos_fr: Jusqu'au 31 janvier 2027 · 70 000 FCFA au lieu de 85 000
+  infos_en: Until 31 January 2027 · 70,000 FCFA instead of 85,000
+  titre_fr: Pack contenus réseaux
+  titre_en: Social media content pack
+  texte_fr: 10 photos retouchées et 1 reel vertical de 30 s, tournés en studio en une seule session.
+  texte_en: 10 retouched photos and one 30-second vertical reel, shot in the studio in a single session.
+  bouton_fr: Réserver
+  bouton_en: Book
+- id: evenement-du-ciel
+  ordre: 3
+  accueil: true
+  studio: false
+  couleur: skypixel
+  image: ../../assets/realisations/skypixel-01.jpg
+  cadrage: 50% 50%
+  lien: skypixel
+  devis: true
+  badge_fr: Skypixel
+  badge_en: Skypixel
+  infos_fr: Dès 30 000 FCFA · Vol jusqu'à 30 min
+  infos_en: From 30,000 FCFA · Flights up to 30 min
+  titre_fr: Votre événement vu du ciel
+  titre_en: Your event seen from the sky
+  texte_fr: "Mariage, inauguration ou chantier : 15 photos aériennes retouchées, livrées en haute définition."
+  texte_en: "Wedding, opening or building site: 15 retouched aerial photos, delivered in high definition."
+  bouton_fr: Réserver un vol
+  bouton_en: Book a flight
+- id: location-studio
+  ordre: 4
+  accueil: false
+  studio: true
+  couleur: store
+  image: ../../assets/images/studio/studio-plateau-eureka.jpg
+  cadrage: 50% 50%
+  lien: studio
+  badge_fr: Nouveau
+  badge_en: New
+  infos_fr: Dès 15 000 FCFA / h · Lumières incluses
+  infos_en: From 15,000 FCFA / h · Lighting included
+  titre_fr: Location du studio dès 1 h
+  titre_en: Studio hire from 1 hour
+  texte_fr: Fond cyclo, éclairage pro et ambiances colorées, avec ou sans photographe Eureka.
+  texte_en: Cyclorama, pro lighting and coloured moods, with or without a Eureka photographer.
+  bouton_fr: Réserver un créneau
+  bouton_en: Book a slot

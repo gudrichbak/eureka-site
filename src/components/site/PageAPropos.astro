@@ -59,8 +59,7 @@ const portraits = [
     <div class="voile"></div>
     <div class="ouverture-texte">
       <h1>{d.ouverture.titre.map((ligne, i) => (i > 0 ? [<br />, ligne] : ligne))}</h1>
-      <p class="ordi">{d.ouverture.texte}</p>
-      <p class="mobile">{d.ouverture.texte_court ?? d.ouverture.texte}</p>
+      <p>{d.ouverture.texte}</p>
       <div class="boutons">
         <a class="action blanc" href={PAGES.contact[langue]}>
           {d.ouverture.bouton_contact}
@@ -156,7 +155,6 @@ const portraits = [
 
   <section class="bloc sans-haut" id="poles">
     <div class="entete">
-      <span class="surtitre doux mobile">{d.poles.surtitre}</span>
       <h2>{d.poles.titre}</h2>
       <p class="chapo">{d.poles.texte}</p>
     </div>
@@ -197,7 +195,6 @@ const portraits = [
 
   <section class="bloc equipe-bloc">
     <div class="entete centre">
-      <span class="surtitre doux ordi">{d.equipe.surtitre}</span>
       <h2 class="capitales">{d.equipe.titre}</h2>
       <span class="filet-poles" aria-hidden="true">
         {POLES.map((p) => <span style={`background: var(--${p})`} />)}
@@ -294,16 +291,6 @@ const portraits = [
     font-size: 16px;
     line-height: 24px;
     opacity: 0.92;
-  }
-  .surtitre {
-    font-size: 12px;
-    line-height: 16px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .doux {
-    color: var(--etiquette);
   }
 
   .boutons {
@@ -603,6 +590,12 @@ const portraits = [
     }
     .equipe-bloc .entete {
       gap: 14px;
+    }
+    /* Numéros des étapes en grand (maquette ordinateur) */
+    .etapes .numero {
+      font-size: 44px;
+      line-height: 48px;
+      letter-spacing: -0.02em;
     }
     .appel p {
       font-size: 18px;

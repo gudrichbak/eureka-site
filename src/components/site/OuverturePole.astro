@@ -53,7 +53,7 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
           <Image class="remplit" style="--cadrage: 50% 30%" src={portrait} alt="" width={1040} loading="eager" />
         </div>
         <div class="pos contenu" style="--x: 600; --y: 118; --w: 560; --mx: 20; --my: 388; --mw: 350">
-          <span class="surtitre">{h.photos.surtitre}</span>
+          <span class="surtitre mobile">{h.photos.presentation}</span>
           <h1>{haut.titre}</h1>
           <p class="mobile">{h.photos.texte}</p>
         </div>
@@ -64,14 +64,8 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
         <p class="pos texte ordi" style="--x: 600; --y: 460; --w: 420">{h.photos.texte}</p>
         <div class="pos boutons" style="--x: 600; --y: 572; --mx: 20; --mb: 40; --mw: 350">
           <a class="action plein" href="#realisations">{haut.bouton1}</a>
-          <a class="action ligne" href="#devis">
-            <span class="mobile">{h.photos.boutonCourt}</span>
-            <span class="ordi">{haut.bouton2}</span>
-          </a>
+          <a class="action ligne" href="#devis">{haut.bouton2}</a>
         </div>
-        <ul class="pos reseaux ordi" style="--r: 40; --b: 32">
-          {reseaux.map((r) => <li>{r.url ? <a href={r.url}>{r.nom}</a> : r.nom}</li>)}
-        </ul>
       </div>
     </section>
   )
@@ -105,12 +99,10 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
           <span class="trait-40" />
           <span>05</span>
         </span>
-        <span class="pos etiquette ordi" style="--x: 690; --y: 400" aria-hidden="true">{h.design.etiquette}</span>
-        <span class="pos filet ordi" style="--x: 695; --y: 440; --w: 1; --h: 110" aria-hidden="true" />
         <span class="pos filigrane-design ordi" style="--x: 730; --y: 560" aria-hidden="true">DE<br />SIGN</span>
         <div class="pos contenu" style="--x: 760; --y: 116; --w: 440; --mx: 20; --my: 384; --mw: 350">
           <h1>{haut.titre}</h1>
-          <p class="ordi">{haut.sousTitre}</p>
+          <p>{haut.sousTitre}</p>
           <div class="boutons-design ordi">
             <a class="action ligne petit" href="#realisations">{haut.bouton1}</a>
             <a class="action plein petit" href="#devis">{haut.bouton2}</a>
@@ -254,6 +246,13 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     padding: 0 8px;
     font-size: 14px;
   }
+  /* Photos (téléphone) : « Réserver une séance » tient sur une ligne en 13 px */
+  @media (max-width: 1023px) {
+    .photos .boutons .action {
+      font-size: 13px;
+      white-space: nowrap;
+    }
+  }
   .boutons .action.bas {
     height: 44px;
   }
@@ -300,15 +299,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
   .texte {
     font-size: 16px;
     line-height: 26px;
-  }
-  .reseaux {
-    display: flex;
-    gap: 20px;
-    color: var(--etiquette);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 
   /* ---------- Design ---------- */
@@ -361,20 +351,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
   .fonce-fond {
     background: var(--ink);
   }
-  .etiquette {
-    transform: rotate(-90deg);
-    transform-origin: left top;
-    color: var(--etiquette);
-    font-size: 11px;
-    line-height: 1;
-    font-weight: 600;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .filet {
-    background: var(--ink);
-  }
   .filigrane-design {
     color: var(--design-pale);
     font-size: calc(120 * var(--u));
@@ -391,9 +367,9 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
     font-weight: 600;
   }
   .design .contenu p {
-    max-width: 360px;
-    font-size: 15px;
-    line-height: 24px;
+    color: var(--etiquette);
+    font-size: 14px;
+    line-height: 21px;
   }
   .boutons-design {
     display: flex;
@@ -498,6 +474,11 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
   }
   /* ---------- Ordinateur ---------- */
   @media (min-width: 1024px) {
+    .design .contenu p {
+      max-width: 360px;
+      font-size: 15px;
+      line-height: 24px;
+    }
     .filigrane {
       font-size: calc(300 * var(--u));
       letter-spacing: -0.04em;

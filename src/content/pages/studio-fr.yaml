@@ -1,0 +1,60 @@
+# Textes de la page Studio, en français. Version anglaise : studio-en.yaml.
+# Les prix de location sont dans src/content/formules/studio.yaml ; les offres dans src/content/offres/offres.yaml.
+langue: fr
+
+ouverture:
+  titre: Un plateau pensé pour vos images.
+  texte: "Fond cyclo, éclairage professionnel et ambiances colorées : un espace équipé pour vos shootings photo, vos tournages et vos contenus réseaux."
+  bouton_reserver: Réserver le studio
+  bouton_galerie: Visiter en images
+
+atouts:
+  - nom: Fond cyclo
+    texte: Un fond blanc continu pour des images nettes, sans arêtes.
+  - nom: Éclairage pro
+    texte: Softbox, bol beauté et projecteurs réglables.
+  - nom: Ambiances colorées
+    texte: Lumières RGB pour des looks rouges, bleus ou néon.
+  - nom: Retouche sur place
+    texte: Un poste de retouche pour valider les images avec vous.
+
+usages:
+  titre: Un espace, mille images
+  liste:
+    - nom: Portraits & mode
+      texte: Book, portrait pro, lookbook.
+    - nom: Produits
+      texte: Packshots et visuels e-commerce.
+    - nom: Clips & réseaux
+      texte: Reels, TikTok, clips musicaux.
+    - nom: Interviews
+      texte: Vidéos corporate et podcasts filmés.
+
+galerie:
+  titre: Le studio en images
+  images:
+    - Plateau, éclairages et poste de retouche
+    - Fond cyclo et softbox
+    - Plateau du studio en séance
+
+tarifs:
+  titre: Réservez le studio
+  texte: "Lumières incluses. Option photographe Eureka : +20 000 FCFA / h. Devis sur mesure pour les productions."
+
+offres:
+  titre: Promotions & offres de saison
+  texte: Offres limitées dans le temps, à réserver directement en ligne ou sur WhatsApp.
+
+devis:
+  titre: Réserver le studio
+  type: Type de séance
+  types:
+    - Location du studio (1 h)
+    - Location du studio (demi-journée)
+    - Location du studio (journée)
+    - Shooting en studio avec photographe
+    - Extérieur
+    - Événement
+    - Produit
+    - Corporate
+  envoyer: Envoyer la réservation

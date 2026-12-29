@@ -91,7 +91,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
 
   <div class="pole" style={style}>
     <!-- Nos services : une rangée par service, numéro et texte en alternance sur ordinateur -->
-    <section class="bloc services-bloc">
+    <section class="bloc services-bloc" style={`--titre-pole: var(--${pole}-texte)`}>
       <EnteteBloc titre={d.services.titre} />
       <ol class:list={['services', { grands: pole === 'design' || pole === 'skypixel' }]}>
         {
@@ -109,6 +109,8 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
           ))
         }
       </ol>
+      <!-- « Un besoin spécifique ? Parlons-en » : mène au formulaire (maquettes) -->
+      <a class="besoin" href="#devis">{t.besoin} {t.parlons}</a>
     </section>
 
     <!-- Réalisations : carrousel, avec filtres sur téléphone (masqué pour les pôles de SANS_REALISATIONS) -->
@@ -294,6 +296,22 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
   /* Services : grand numéro rempli par une photo, puis nom, trait et texte */
   .services-bloc {
     gap: var(--espace-3);
+  }
+  .besoin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+    padding: 16px 18px;
+    border-radius: var(--rayon-s);
+    background: var(--couleur);
+    color: var(--blanc);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .besoin:hover {
+    opacity: 0.88;
   }
   .services {
     display: flex;
@@ -520,10 +538,28 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
        le numéro reste près de son texte au lieu de partir au bout de l'écran */
     .services-bloc {
       gap: var(--espace-4);
+      padding-block: 48px;
       padding-inline: max(48px, calc((100% - 1184px) / 2));
     }
+    /* « Ce que nous faisons » : centré, en capitales, couleur du pôle (maquette) */
     .services-bloc :global(.entete) {
+      align-items: center;
+      gap: 12px;
       padding: 0 64px;
+      text-align: center;
+    }
+    .besoin {
+      align-self: center;
+      margin-top: 16px;
+      padding: 18px 28px;
+      font-size: 16px;
+    }
+    .services-bloc :global(.entete h2) {
+      color: var(--titre-pole);
+      font-size: 40px;
+      line-height: 48px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
     .service {
       flex-direction: row;

@@ -1,0 +1,44 @@
+# Location du studio : prix en FCFA (page Studio, bloc « Réservez le studio »).
+# Écrire le prix en chiffres, sans espace ni « FCFA » : 15000
+# « texte » : la phrase sous le nom ; « inclus » : une ligne par tiret, en français puis en anglais.
+# La formule « mise_en_avant: true » s'affiche sur fond sombre.
+pole: studio
+formules:
+  - nom_fr: "1 heure"
+    nom_en: "1 hour"
+    texte_fr: "Idéal pour un portrait ou quelques produits."
+    texte_en: "Ideal for a portrait or a few products."
+    prix: 15000
+    inclus_fr:
+      - "Fond cyclo et lumières"
+      - "Assistance à l'installation"
+    inclus_en:
+      - "Cyclorama and lighting"
+      - "Help with the set-up"
+  - nom_fr: "Demi-journée"
+    nom_en: "Half day"
+    texte_fr: "4 h pour un shooting complet ou un tournage court."
+    texte_en: "4 hours for a full photo shoot or a short video shoot."
+    prix: 50000
+    mise_en_avant: true
+    inclus_fr:
+      - "Fond cyclo et lumières"
+      - "Ambiances colorées"
+      - "Espace loge"
+    inclus_en:
+      - "Cyclorama and lighting"
+      - "Coloured moods"
+      - "Dressing room"
+  - nom_fr: "Journée"
+    nom_en: "Full day"
+    texte_fr: "8 h pour les productions et les campagnes."
+    texte_en: "8 hours for productions and campaigns."
+    prix: 90000
+    inclus_fr:
+      - "Tout l'équipement du studio"
+      - "Ambiances colorées"
+      - "Espace loge et retouche"
+    inclus_en:
+      - "All the studio equipment"
+      - "Coloured moods"
+      - "Dressing room and retouching"

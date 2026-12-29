@@ -162,10 +162,11 @@ const {
   .gris {
     background: var(--gris-clair);
   }
-  /* Accueil : fond blanc, blocs un peu plus espacés */
+  /* Accueil : fond blanc, blocs un peu plus espacés.
+     Téléphone : la maquette donne au bloc 321 px de contenu, soit 32 px vides sous les cartes */
   .carrousel:not(.gris) {
     gap: 24px;
-    padding-bottom: 56px;
+    padding-bottom: calc(56px + 32px);
   }
   .haut {
     display: flex;

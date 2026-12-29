@@ -11,6 +11,8 @@ export const PAGES = {
   store: { fr: '/store/', en: '/en/store/' },
   apropos: { fr: '/a-propos/', en: '/en/about/' },
   contact: { fr: '/contact/', en: '/en/contact/' },
+  /** Page Studio : pas dans le menu, on y arrive par les offres de l'accueil */
+  studio: { fr: '/studio/', en: '/en/studio/' },
   mentions: { fr: '/mentions-legales/', en: '/en/legal-notice/' },
 } satisfies Record<string, Record<Langue, string>>;
 

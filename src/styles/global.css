@@ -71,6 +71,12 @@
   --gris-fleche: #d5d4da;
   /* Contour des grands numéros des services */
   --contour-chiffre: rgb(20 19 23 / 0.16);
+  /* Offres, avis et page Studio */
+  --gris-guillemet: #c9c7ce;
+  --texte-avis: #3b3940;
+  --voile-studio: rgb(20 19 23 / 0.62);
+  --blanc-75: rgb(255 255 255 / 0.75);
+  --contour-leger-sur-sombre: rgb(255 255 255 / 0.4);
 
   --espace-1: 4px;
   --espace-2: 8px;
