@@ -96,7 +96,8 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
 
   <div class="pole" style={style}>
     <!-- Nos services : une rangée par service, numéro et texte en alternance sur ordinateur -->
-    <section class="bloc services-bloc" style={`--titre-pole: var(--${pole}-texte)`}>
+    <!-- Films, téléphone : titre centré en capitales et grands numéros (maquette du 29/12) -->
+    <section class:list={['bloc services-bloc', { 'titre-centre': pole === 'films' }]} style={`--titre-pole: var(--${pole}-texte)`}>
       <EnteteBloc titre={d.services.titre} />
       <ol class:list={['services', { grands: pole === 'design' || pole === 'skypixel' }]}>
         {
@@ -349,6 +350,31 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     color: var(--etiquette);
     font-size: 14px;
     line-height: 1.7;
+  }
+
+  /* Films, téléphone (maquette) : titre centré en capitales, numéros de 72 px, noms en 24 px */
+  @media (max-width: 1023px) {
+    .titre-centre :global(.entete) {
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .titre-centre :global(.entete h2) {
+      color: var(--titre-pole);
+      font-size: 26px;
+      line-height: 32px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .titre-centre .chiffre {
+      align-self: flex-start;
+      width: auto;
+      -webkit-text-stroke-width: 0.45px;
+      font-size: 72px;
+    }
+    .titre-centre .service h3 {
+      font-size: 24px;
+    }
   }
 
   /* Méthode */

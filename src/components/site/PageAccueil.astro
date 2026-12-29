@@ -10,6 +10,7 @@ import BlocDevis from './BlocDevis.astro';
 import Carrousel from './Carrousel.astro';
 import Confiance from './Confiance.astro';
 import Icone from './Icone.astro';
+import LaisserAvis from './LaisserAvis.astro';
 import OffresAccueil from './OffresAccueil.astro';
 import Temoignages from './Temoignages.astro';
 import Video from './Video.astro';
@@ -237,19 +238,37 @@ const projets = phares.map((r) => ({
   <!-- Avis de clients (src/content/temoignages/temoignages.yaml) -->
   <Temoignages langue={langue} />
 
-  <Confiance langue={langue} />
+  <!-- Laissez-nous votre avis : formulaire envoyé par e-mail à Eureka -->
+  <LaisserAvis langue={langue} />
 
-  <BlocDevis
-    langue={langue}
-    id="accueil"
-    titre={a.devisTitre}
-    texte={a.devisTexte}
-    typeLabel={a.type}
-    types={a.types}
-  />
+  <!-- Fin de page : « Ils nous ont fait confiance » puis le devis sur téléphone ;
+       sur ordinateur, la maquette met le devis d'abord (voir .fin-de-page) -->
+  <div class="fin-de-page">
+    <Confiance langue={langue} />
+
+    <BlocDevis
+      langue={langue}
+      id="accueil"
+      titre={a.devisTitre}
+      texte={a.devisTexte}
+      typeLabel={a.type}
+      types={a.types}
+    />
+  </div>
 </Site>
 
 <style>
+  /* Fin de page : sur ordinateur, « Ils nous ont fait confiance » passe après le devis (maquette) */
+  .fin-de-page {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 1024px) {
+    .fin-de-page > :global(.confiance) {
+      order: 1;
+    }
+  }
+
   /* Boutons */
   .action {
     display: inline-flex;

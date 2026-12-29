@@ -48,19 +48,16 @@ const galerie = [
     <div class="heros-texte">
       <span class="surtitre">{d.ouverture.surtitre}</span>
       <h1>{d.ouverture.titre} <span class="or">{d.ouverture.titre_fin}</span></h1>
-      <p class="mobile">{d.ouverture.texte}</p>
-      <!-- Téléphone : prix entre deux filets -->
-      <div class="prix-mobile mobile">
-        <span>{d.ouverture.prix_mobile}</span>
-        <strong>{prixHeure}<span>{d.ouverture.unite}</span></strong>
-      </div>
       <div class="heros-boutons">
-        <a class="action blanc mobile" href="#devis">
-          {d.ouverture.bouton_reserver}
-          <Icone nom="fleche-longue" />
-        </a>
-        <a class="action contour mobile" href="#galerie">{d.ouverture.bouton_galerie}</a>
-        <a class="action contour large ordi" href="#devis">{d.ouverture.bouton_reserver}</a>
+        <a class="action contour large" href="#devis">{d.ouverture.bouton_reserver}</a>
+      </div>
+      <!-- Téléphone : prix sous un filet, « Lumières incluses » à droite -->
+      <div class="prix-mobile mobile">
+        <span class="prix-gauche">
+          <span>{d.ouverture.prix_avant}</span>
+          <strong>{prixHeure}<span>{d.ouverture.unite}</span></strong>
+        </span>
+        <span class="prix-droite">{d.ouverture.prix_apres}</span>
       </div>
     </div>
     <!-- Ordinateur : prix en bas à droite -->
@@ -177,10 +174,6 @@ const galerie = [
     width: 16px;
     height: 16px;
   }
-  .blanc {
-    background: var(--blanc);
-    color: var(--noir);
-  }
   .contour {
     border-color: var(--blanc-45);
     color: var(--blanc);
@@ -232,28 +225,32 @@ const galerie = [
   .or {
     color: var(--or-studio);
   }
-  .heros-texte p {
-    color: var(--blanc-80);
-    font-size: 15px;
-    line-height: 23px;
-  }
   .prix-mobile {
-    flex-direction: column;
-    gap: 2px;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
     align-self: stretch;
-    padding: 12px 0;
+    padding-top: 14px;
     border-top: 1px solid var(--blanc-20);
-    border-bottom: 1px solid var(--blanc-20);
   }
   .prix-mobile:not(.ordi) {
     display: flex;
   }
-  .prix-mobile > span {
+  .prix-gauche {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .prix-gauche > span,
+  .prix-droite {
     color: var(--blanc-70);
     font-size: 12px;
   }
+  .prix-droite {
+    padding-bottom: 4px;
+  }
   .prix-mobile strong {
-    font-size: 24px;
+    font-size: 26px;
     line-height: 30px;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -270,11 +267,7 @@ const galerie = [
     flex-direction: column;
     gap: 10px;
     align-self: stretch;
-  }
-  @media (max-width: 1023px) {
-    .heros-boutons .mobile {
-      display: inline-flex;
-    }
+    margin-top: 4px;
   }
 
   /* ---------- Atouts ---------- */

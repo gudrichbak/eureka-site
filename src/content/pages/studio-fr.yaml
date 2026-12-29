@@ -8,15 +8,11 @@ ouverture:
   # Le titre, puis sa fin en couleur dorée
   titre: Un plateau pensé pour
   titre_fin: vos images.
-  # Phrase sous le titre (téléphone)
-  texte: "Fond cyclo, éclairage professionnel et ambiances colorées : un espace équipé pour vos shootings photo, vos tournages et vos contenus réseaux."
   # Encadré du prix (le prix vient de la première formule de src/content/formules/studio.yaml)
   prix_avant: Location dès
   prix_apres: Lumières incluses
-  prix_mobile: Location dès · lumières incluses
   unite: " / h"
   bouton_reserver: Réserver le studio
-  bouton_galerie: Visiter en images
 
 atouts:
   - nom: Fond cyclo

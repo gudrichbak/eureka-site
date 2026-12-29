@@ -8,15 +8,11 @@ ouverture:
   # The title, then its golden ending
   titre: A set designed for
   titre_fin: your images.
-  # Sentence under the title (phone)
-  texte: "Cyclorama, professional lighting and coloured moods: a fully equipped space for your photo shoots, your video shoots and your social media content."
   # Price box (the price comes from the first package in src/content/formules/studio.yaml)
   prix_avant: Hire from
   prix_apres: Lighting included
-  prix_mobile: Hire from · lighting included
   unite: " / h"
   bouton_reserver: Book the studio
-  bouton_galerie: See the studio
 
 atouts:
   - nom: Cyclorama

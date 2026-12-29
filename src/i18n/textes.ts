@@ -117,6 +117,25 @@ const fr = {
     intro: 'Bonjour Eureka, je viens de remplir le formulaire du site :',
     piege: 'Ne pas remplir ce champ',
   },
+  /** Accueil : bloc « Laissez-nous votre avis » ; l'avis arrive par e-mail à Eureka */
+  avis: {
+    titre: 'Laissez-nous votre avis',
+    texte: 'Vous avez travaillé avec Eureka ? Racontez-nous votre expérience en quelques mots. Votre message arrive directement dans notre boîte mail.',
+    garanties: [
+      'Chaque avis est relu avant publication',
+      'Seuls votre prénom et l\u2019initiale de votre nom apparaissent',
+      'Votre e-mail n\u2019est jamais affiché',
+    ],
+    nom: 'Prénom et nom',
+    contact: 'E-mail ou numéro de téléphone',
+    message: 'Votre avis',
+    accord: 'J\u2019accepte qu\u2019Eureka publie mon avis sur son site et ses réseaux.',
+    /** Valeur de la case cochée dans l'e-mail reçu */
+    accordOui: 'Oui',
+    envoyer: 'Envoyer mon avis',
+    succesTitre: 'Merci pour votre avis\u00a0!',
+    succes: 'Votre message est bien arrivé chez Eureka. Nous le relisons avant de le publier.',
+  },
   /** Bloc « Offres & actualités » (accueil) et « Promotions & offres de saison » (page Studio) */
   offres: {
     titre: 'Offres & actualités',
@@ -440,6 +459,23 @@ const en: typeof fr = {
     whatsapp: 'Continue on WhatsApp',
     intro: 'Hello Eureka, I just filled in the form on your website:',
     piege: 'Leave this field empty',
+  },
+  avis: {
+    titre: 'Leave us a review',
+    texte: 'Have you worked with Eureka? Tell us about your experience in a few words. Your message goes straight to our inbox.',
+    garanties: [
+      'Every review is read before it is published',
+      'Only your first name and the initial of your last name are shown',
+      'Your email is never displayed',
+    ],
+    nom: 'First and last name',
+    contact: 'Email or phone number',
+    message: 'Your review',
+    accord: 'I agree that Eureka may publish my review on its website and social media.',
+    accordOui: 'Yes',
+    envoyer: 'Send my review',
+    succesTitre: 'Thank you for your review!',
+    succes: 'Your message has reached Eureka. We read it before publishing it.',
   },
   offres: {
     titre: 'Offers & news',

@@ -235,13 +235,10 @@ const studio = defineCollection({
       titre: z.string(),
       /** Fin du titre, en couleur dorée */
       titre_fin: z.string(),
-      texte: z.string(),
       prix_avant: z.string(),
       prix_apres: z.string(),
-      prix_mobile: z.string(),
       unite: z.string(),
       bouton_reserver: z.string(),
-      bouton_galerie: z.string(),
     }),
     /** Bandeau sombre sous le haut de page : 4 atouts numérotés */
     atouts: z.array(element).length(4),
