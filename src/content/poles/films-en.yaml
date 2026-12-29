@@ -32,6 +32,13 @@ realisations:
     - "Reels"
     - "Events"
 
+tarifs:
+  # Bloc noir des formules (les prix sont dans src/content/formules/films.yaml)
+  titre: "Our film packages"
+  texte: "Indicative prices: every quote is tailored to your project, from a short video to a corporate film."
+  # Texte de remplacement de la photo du bandeau « TARIFS »
+  image: "Filming image"
+
 methode:
   titre: "Our method"
   etapes:

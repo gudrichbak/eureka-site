@@ -1,0 +1,302 @@
+---
+// Bloc des formules sur fond noir : titre + filet de couleur + texte, bandeau photo « TARIFS »,
+// puis 3 cartes (la formule « mise_en_avant » a son haut en couleur et l'étiquette « Le plus choisi »).
+// Utilisé par les pages des pôles et par la page Studio. Les prix sont dans src/content/formules/.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+
+interface Formule {
+  nom_fr: string;
+  nom_en: string;
+  texte_fr?: string;
+  texte_en?: string;
+  mise_en_avant: boolean;
+  prix: number | null;
+  inclus_fr: string[];
+  inclus_en: string[];
+}
+interface Props {
+  langue: Langue;
+  id?: string;
+  titre: string;
+  texte: string;
+  /** Couleur du filet et de la formule mise en avant, ex. var(--films-texte) */
+  couleur: string;
+  image: ImageMetadata;
+  /** Texte de remplacement de la photo du bandeau */
+  alt: string;
+  cadrage?: string;
+  formules: Formule[];
+  /** Page Studio : pas de « À partir de », une phrase sous le prix, 3 lignes par carte */
+  studio?: boolean;
+}
+const { langue, id, titre, texte, couleur, image, alt, cadrage = '50% 40%', formules, studio = false } = Astro.props;
+const t = TEXTES[langue];
+const montant = (prix: number) => new Intl.NumberFormat('fr-FR').format(prix).replace(/\s/g, '\u00a0');
+// Sur la page Studio, chaque carte garde 3 lignes : un tiret remplit les lignes vides
+const lignes = (f: Formule) => {
+  const liste = langue === 'fr' ? f.inclus_fr : f.inclus_en;
+  return studio ? [...liste, ...Array(Math.max(0, 3 - liste.length)).fill('')] : liste;
+};
+---
+
+<section class:list={['tarifs', { studio }]} id={id} style={`--couleur-tarif: ${couleur}`}>
+  <div class="haut">
+    <!-- Un « \n » dans le titre devient un retour à la ligne sur ordinateur -->
+    <h2>{titre.split('\n').map((ligne, i) => (i > 0 ? [<br class="ordi" />, ' ', ligne] : ligne))}</h2>
+    <span class="filet" aria-hidden="true"></span>
+    <p>{texte}</p>
+  </div>
+  <div class="bandeau">
+    <Image class="remplit" style={`--cadrage: ${cadrage}`} src={image} alt={alt} widths={[800, 1400, 2000]} sizes="100vw" />
+    <span class="voile" aria-hidden="true"></span>
+    <span class="mot" aria-hidden="true">{t.tarifsBandeau}</span>
+  </div>
+  <div class="cartes">
+    {
+      formules.map((f) => (
+        <div class:list={['carte', { choisie: f.mise_en_avant }]}>
+          {f.mise_en_avant && <span class="choix">{t.plusChoisi}</span>}
+          <div class="tete">
+            <strong>{langue === 'fr' ? f.nom_fr : f.nom_en}</strong>
+            {f.prix ? (
+              <>
+                {!studio && <span class="a-partir">{t.aPartirDe}</span>}
+                <span class="prix">
+                  <span class="montant">{montant(f.prix)}</span>
+                  <span class="devise">FCFA</span>
+                </span>
+              </>
+            ) : (
+              <span class="prix">
+                <span class="montant">{t.surDevis}</span>
+              </span>
+            )}
+            {studio && (f.texte_fr || f.texte_en) && <span class="phrase">{langue === 'fr' ? f.texte_fr : f.texte_en}</span>}
+          </div>
+          <ul>
+            {lignes(f).map((ligne) => (ligne ? <li>{ligne}</li> : <li class="vide" aria-hidden="true">-</li>))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  /* Téléphone */
+  .tarifs {
+    padding: 56px 0 64px;
+    background: var(--ink);
+    color: var(--blanc);
+  }
+  .haut {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 var(--marge) 32px;
+  }
+  h2 {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .filet {
+    width: 48px;
+    height: 2px;
+    background: var(--couleur-tarif);
+  }
+  .haut p {
+    color: var(--blanc-72);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .bandeau {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+    background: var(--sombre);
+  }
+  .voile {
+    position: absolute;
+    inset: 0;
+    background: var(--voile-tarifs);
+  }
+  .mot {
+    position: absolute;
+    bottom: 12px;
+    left: var(--marge);
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+  .cartes {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 44px var(--marge) 0;
+  }
+  .carte {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--contour-tarif);
+    background: var(--carte-tarif);
+    text-align: center;
+  }
+  .carte.choisie {
+    border-color: var(--couleur-tarif);
+  }
+  .choix {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 4px;
+    background: var(--blanc);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .tete {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 32px 20px 28px;
+  }
+  .choisie .tete {
+    background: var(--couleur-tarif);
+  }
+  .tete strong {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .a-partir {
+    color: var(--blanc-70);
+    font-size: 12px;
+  }
+  .prix {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .montant {
+    font-size: 40px;
+    line-height: 44px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .devise {
+    margin-top: 6px;
+    color: var(--blanc-75);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .phrase {
+    max-width: 260px;
+    color: var(--blanc-75);
+    font-size: 13px;
+    line-height: 20px;
+  }
+  ul {
+    margin: 0;
+    padding: 4px 24px 16px;
+    list-style: none;
+  }
+  li {
+    padding: 13px 0;
+    border-top: 1px solid var(--ligne-tarif);
+    color: var(--blanc-82);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  li.vide {
+    color: var(--blanc-45);
+  }
+
+  /* Ordinateur : titre | filet | texte sur une ligne, 3 cartes côte à côte */
+  @media (min-width: 1024px) {
+    .tarifs {
+      --bord: calc(96px + max(0px, (100% - 1280px) / 2));
+      padding: 96px 0 112px;
+    }
+    .haut {
+      flex-direction: row;
+      align-items: center;
+      gap: 56px;
+      padding: 0 var(--bord) 72px;
+    }
+    h2 {
+      flex: 1;
+      font-size: 40px;
+      line-height: 48px;
+    }
+    .filet {
+      align-self: stretch;
+      width: 2px;
+      height: auto;
+    }
+    .haut p {
+      flex: 1;
+      font-size: 15px;
+      line-height: 25px;
+    }
+    .bandeau {
+      height: 280px;
+    }
+    .mot {
+      bottom: 18px;
+      left: var(--bord);
+      font-size: 120px;
+    }
+    .cartes {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 24px;
+      padding: 80px var(--bord) 0;
+    }
+    .carte {
+      flex: 1;
+    }
+    .tete {
+      gap: 10px;
+      padding: 40px 28px 36px;
+    }
+    .studio .tete {
+      gap: 12px;
+    }
+    .tete strong {
+      font-size: 18px;
+    }
+    .prix {
+      gap: 6px;
+    }
+    .montant {
+      font-size: 48px;
+      line-height: 52px;
+    }
+    .devise {
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .phrase {
+      max-width: 240px;
+    }
+    ul {
+      padding: 8px 32px 20px;
+    }
+    li {
+      padding: 15px 0;
+    }
+  }
+</style>

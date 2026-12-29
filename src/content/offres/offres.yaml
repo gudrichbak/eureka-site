@@ -5,7 +5,9 @@
 # - image : rangée dans src/assets/ ; cadrage : partie de l'image gardée, horizontal puis vertical
 # - image_studio / cadrage_studio : autre image ou autre cadrage sur la page Studio (facultatif)
 # - lien : page du bouton (studio, films, photos, design ou skypixel) ; devis : true pour aller au formulaire
-# - infos : la petite ligne au-dessus du titre (dates, prix)
+# - infos : la petite ligne au-dessus du titre (page Studio)
+# - Accueil, bas de la carte : etiquette (type d'offre · pôle), quand (dates ou durée),
+#   prix en FCFA (chiffres seulement), prix_barre (ancien prix, facultatif), des: true pour écrire « Dès »
 - id: saint-valentin
   ordre: 1
   accueil: true
@@ -26,13 +28,20 @@
   texte_en: "A photo session for two under the studio lights: 10 retouched photos and a private gallery."
   bouton_fr: Réserver une séance
   bouton_en: Book a session
+  etiquette_fr: Offre saisonnière · Photos
+  etiquette_en: Seasonal offer · Photos
+  quand_fr: Du 1er au 14 février 2027
+  quand_en: 1 to 14 February 2027
+  prix: 28000
+  prix_barre: 35000
 - id: pack-reseaux
   ordre: 2
   accueil: true
   studio: true
   couleur: photos
-  image: ../../assets/images/studio/studio-retouche.jpg
-  cadrage: 50% 15%
+  image: ../../assets/images/studio/studio-cyclo-softbox.jpg
+  cadrage: 50% 21%
+  image_studio: ../../assets/images/studio/studio-retouche.jpg
   cadrage_studio: 50% 45%
   lien: studio
   badge_fr: Promo limitée
@@ -45,6 +54,12 @@
   texte_en: 10 retouched photos and one 30-second vertical reel, shot in the studio in a single session.
   bouton_fr: Réserver
   bouton_en: Book
+  etiquette_fr: Promo limitée · Films & Photos
+  etiquette_en: Limited offer · Films & Photos
+  quand_fr: Jusqu'au 31 janvier 2027
+  quand_en: Until 31 January 2027
+  prix: 70000
+  prix_barre: 85000
 - id: evenement-du-ciel
   ordre: 3
   accueil: true
@@ -64,6 +79,12 @@
   texte_en: "Wedding, opening or building site: 15 retouched aerial photos, delivered in high definition."
   bouton_fr: Réserver un vol
   bouton_en: Book a flight
+  etiquette_fr: Skypixel · Drone
+  etiquette_en: Skypixel · Drone
+  quand_fr: Vol jusqu'à 30 min
+  quand_en: Flights up to 30 min
+  prix: 30000
+  des: true
 - id: location-studio
   ordre: 4
   accueil: false
@@ -82,3 +103,9 @@
   texte_en: Cyclorama, pro lighting and coloured moods, with or without a Eureka photographer.
   bouton_fr: Réserver un créneau
   bouton_en: Book a slot
+  etiquette_fr: Nouveau · Studio
+  etiquette_en: New · Studio
+  quand_fr: Lumières incluses
+  quand_en: Lighting included
+  prix: 15000
+  des: true

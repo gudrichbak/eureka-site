@@ -74,9 +74,27 @@
   /* Offres, avis et page Studio */
   --gris-guillemet: #c9c7ce;
   --texte-avis: #3b3940;
-  --voile-studio: rgb(20 19 23 / 0.62);
   --blanc-75: rgb(255 255 255 / 0.75);
   --contour-leger-sur-sombre: rgb(255 255 255 / 0.4);
+  /* Formules sur fond noir (pôles et studio) */
+  --carte-tarif: #1c1b20;
+  --contour-tarif: rgb(255 255 255 / 0.08);
+  --ligne-tarif: rgb(255 255 255 / 0.12);
+  --voile-tarifs: rgb(20 19 23 / 0.25);
+  --blanc-45: rgb(255 255 255 / 0.45);
+  --blanc-72: rgb(255 255 255 / 0.72);
+  --blanc-80: rgb(255 255 255 / 0.8);
+  --blanc-82: rgb(255 255 255 / 0.82);
+  --blanc-90: rgb(255 255 255 / 0.9);
+  --blanc-20: rgb(255 255 255 / 0.2);
+  --blanc-28: rgb(255 255 255 / 0.28);
+  /* Bloc « offres. » de l'accueil */
+  --jaune-offres: #ffd701;
+  --ligne-offre-sombre: #3a383f;
+  /* Page Studio */
+  --or-studio: #d9b26a;
+  --voile-studio-ordi: rgb(20 19 23 / 0.46);
+  --voile-studio-mobile: rgb(20 19 23 / 0.5);
 
   --espace-1: 4px;
   --espace-2: 8px;

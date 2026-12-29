@@ -3,6 +3,7 @@
 # Laisser vide pour afficher « Sur devis ».
 # « inclus » : une ligne par tiret, en français puis en anglais.
 pole: skypixel
+# La formule « mise_en_avant: true » a son haut en couleur et l'étiquette « Le plus choisi ».
 formules:
   - nom_fr: "Photos aériennes"
     nom_en: "Aerial photos"
@@ -18,6 +19,7 @@ formules:
   - nom_fr: "Vidéo aérienne"
     nom_en: "Aerial video"
     prix: 50000
+    mise_en_avant: true
     inclus_fr:
       - "Plans en 4K"
       - "Montage court avec musique"

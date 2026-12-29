@@ -3,10 +3,16 @@
 langue: en
 
 ouverture:
-  titre: A set designed for your images.
-  texte: "Cyclorama, professional lighting and coloured moods: a fully equipped space for your photo shoots, your video shoots and your social media content."
+  # Small capital line above the title
+  surtitre: The Eureka studio · Brazzaville
+  # The title, then its golden ending
+  titre: A set designed for
+  titre_fin: your images.
+  # Price box (the price comes from the first package in src/content/formules/studio.yaml)
+  prix_avant: Hire from
+  prix_apres: Lighting included
+  unite: " / h"
   bouton_reserver: Book the studio
-  bouton_galerie: See the studio
 
 atouts:
   - nom: Cyclorama
@@ -18,17 +24,19 @@ atouts:
   - nom: On-site retouching
     texte: A retouching station to approve the images with you.
 
-usages:
-  titre: One space, a thousand images
-  liste:
-    - nom: Portraits & fashion
-      texte: Portfolio, professional portrait, lookbook.
-    - nom: Products
-      texte: Packshots and e-commerce visuals.
-    - nom: Music videos & social
-      texte: Reels, TikTok, music videos.
-    - nom: Interviews
-      texte: Corporate videos and filmed podcasts.
+plateau:
+  surtitre: One space, a thousand images
+  titre: The photo
+  titre_fin: "& video set"
+  texte: "A studio equipped for portraits, fashion, product packshots and social media content. You arrive, the lighting is ready: all that's left is to create."
+  image: The Eureka studio set in red light
+  inclus_titre: What's included
+  inclus:
+    - Seamless white cyclorama, with no edges
+    - Softboxes, beauty dish and adjustable spotlights
+    - RGB lights for red, blue or neon moods
+    - Retouching station to approve the images on site
+    - Eureka photographer option on request
 
 galerie:
   titre: The studio in pictures
@@ -36,10 +44,13 @@ galerie:
     - Set, lighting and retouching station
     - Cyclorama and softbox
     - The studio set during a shoot
+  bouton: Book a slot
 
 tarifs:
-  titre: Book the studio
-  texte: "Lighting included. Eureka photographer option: +20,000 FCFA / h. Tailored quotes for productions."
+  # The line break (\n) only applies on desktop
+  titre: "Book the studio,\nby the hour or by the day"
+  texte: "Lighting included in every package. Eureka photographer option: +20,000 FCFA / h. Tailored quotes for productions and campaigns."
+  image: Cyclorama and softbox in the studio
 
 offres:
   titre: Promotions & seasonal offers

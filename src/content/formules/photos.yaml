@@ -3,6 +3,7 @@
 # Laisser vide pour afficher « Sur devis ».
 # « inclus » : une ligne par tiret, en français puis en anglais.
 pole: photos
+# La formule « mise_en_avant: true » a son haut en couleur et l'étiquette « Le plus choisi ».
 formules:
   - nom_fr: "Séance studio"
     nom_en: "Studio session"
@@ -18,6 +19,7 @@ formules:
   - nom_fr: "Séance extérieure"
     nom_en: "On-location session"
     prix: 50000
+    mise_en_avant: true
     inclus_fr:
       - "2 h sur un lieu au choix"
       - "25 photos retouchées"

@@ -32,6 +32,13 @@ realisations:
     - "Products"
     - "Corporate"
 
+tarifs:
+  # Bloc noir des formules (les prix sont dans src/content/formules/photos.yaml)
+  titre: "Our photo packages"
+  texte: "Indicative prices: every quote is tailored to your project, in the studio, outdoors or at an event."
+  # Texte de remplacement de la photo du bandeau « TARIFS »
+  image: "Studio portrait photo"
+
 methode:
   titre: "Our method"
   etapes:

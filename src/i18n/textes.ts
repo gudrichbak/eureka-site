@@ -89,10 +89,10 @@ const fr = {
   tous: 'Tous',
   projet: 'Projet',
   bientotRealisations: 'Nos réalisations arrivent bientôt sur cette page.',
-  formulesTitre: 'Formules',
-  formulesTexte: 'Tarifs indicatifs : chaque devis est adapté à votre projet.',
   aPartirDe: 'À partir de',
   surDevis: 'Sur devis',
+  plusChoisi: 'Le plus choisi',
+  tarifsBandeau: 'TARIFS',
   devisTexte: 'Réponse sous 24 h. Vous pouvez aussi nous écrire directement sur WhatsApp.',
   formulaire: {
     nom: 'Nom',
@@ -117,27 +117,46 @@ const fr = {
     intro: 'Bonjour Eureka, je viens de remplir le formulaire du site :',
     piege: 'Ne pas remplir ce champ',
   },
+  /** Accueil : bloc « Laissez-nous votre avis » ; l'avis arrive par e-mail à Eureka */
+  avis: {
+    titre: 'Laissez-nous votre avis',
+    texte: 'Vous avez travaillé avec Eureka ? Racontez-nous votre expérience en quelques mots. Votre message arrive directement dans notre boîte mail.',
+    garanties: [
+      'Chaque avis est relu avant publication',
+      'Seuls votre prénom et l\u2019initiale de votre nom apparaissent',
+      'Votre e-mail n\u2019est jamais affiché',
+    ],
+    nom: 'Prénom et nom',
+    contact: 'E-mail ou numéro de téléphone',
+    message: 'Votre avis',
+    accord: 'J\u2019accepte qu\u2019Eureka publie mon avis sur son site et ses réseaux.',
+    /** Valeur de la case cochée dans l'e-mail reçu */
+    accordOui: 'Oui',
+    envoyer: 'Envoyer mon avis',
+    succesTitre: 'Merci pour votre avis\u00a0!',
+    succes: 'Votre message est bien arrivé chez Eureka. Nous le relisons avant de le publier.',
+  },
   /** Bloc « Offres & actualités » (accueil) et « Promotions & offres de saison » (page Studio) */
   offres: {
     titre: 'Offres & actualités',
-    texte: 'Promotions du moment, offres de saison et nouveautés du studio.',
+    texte: 'Promotions du moment, offres de saison et nouveautés du studio, à réserver en ligne ou sur WhatsApp.',
+    /** Grand mot du bloc de l'accueil, suivi d'un point blanc */
+    grand: 'offres',
+    des: 'Dès',
+    prixBarre: 'Au lieu de',
+    point: 'Afficher l\'offre',
     toutes: 'Voir toutes les offres',
     precedent: 'Offre précédente',
     suivant: 'Offre suivante',
   },
   /** Bloc des avis de clients */
   temoignages: {
-    titre: 'Ils nous ont confié leurs projets,',
-    titreFin: 'ils en parlent.',
+    titre: 'ils en parlent.',
+    texte: 'Des mots sincères laissés par celles et ceux qui nous ont confié leurs plus beaux moments.',
     sousTitre: 'Ce que disent nos clients',
     via: 'Via',
     precedent: 'Avis précédent',
     suivant: 'Avis suivant',
-  },
-  /** Galerie de la page Studio */
-  galerieStudio: {
-    precedent: 'Photo précédente',
-    suivant: 'Photo suivante',
   },
   accueilPage: {
     poles: {
@@ -159,6 +178,10 @@ const fr = {
       texte: 'Portraits, événements, produits, corporate : de la préparation à la retouche.',
       texteCourt: 'Portraits, événements, produits, corporate : de la préparation à la retouche.',
       bouton2: 'Réserver un shooting',
+      /** Lien vers la page Studio, sous les boutons ; le prix vient de src/content/formules/studio.yaml */
+      studioTitre: 'Découvrir notre studio photo',
+      studioTexte: 'Fond cyclo, éclairage pro · dès',
+      parHeure: ' / h',
     },
     design: {
       titre: 'Des visuels qui font passer',
@@ -410,10 +433,10 @@ const en: typeof fr = {
   tous: 'All',
   projet: 'Project',
   bientotRealisations: 'Our work will be shown on this page soon.',
-  formulesTitre: 'Packages',
-  formulesTexte: 'Indicative prices: every quote is tailored to your project.',
   aPartirDe: 'From',
   surDevis: 'On quote',
+  plusChoisi: 'Most popular',
+  tarifsBandeau: 'PRICES',
   devisTexte: 'We reply within 24 hours. You can also message us directly on WhatsApp.',
   formulaire: {
     nom: 'Name',
@@ -437,24 +460,41 @@ const en: typeof fr = {
     intro: 'Hello Eureka, I just filled in the form on your website:',
     piege: 'Leave this field empty',
   },
+  avis: {
+    titre: 'Leave us a review',
+    texte: 'Have you worked with Eureka? Tell us about your experience in a few words. Your message goes straight to our inbox.',
+    garanties: [
+      'Every review is read before it is published',
+      'Only your first name and the initial of your last name are shown',
+      'Your email is never displayed',
+    ],
+    nom: 'First and last name',
+    contact: 'Email or phone number',
+    message: 'Your review',
+    accord: 'I agree that Eureka may publish my review on its website and social media.',
+    accordOui: 'Yes',
+    envoyer: 'Send my review',
+    succesTitre: 'Thank you for your review!',
+    succes: 'Your message has reached Eureka. We read it before publishing it.',
+  },
   offres: {
     titre: 'Offers & news',
-    texte: 'Current promotions, seasonal offers and studio news.',
+    texte: 'Current promotions, seasonal offers and studio news, to book online or on WhatsApp.',
+    grand: 'offers',
+    des: 'From',
+    prixBarre: 'Instead of',
+    point: 'Show offer',
     toutes: 'See all offers',
     precedent: 'Previous offer',
     suivant: 'Next offer',
   },
   temoignages: {
-    titre: 'They trusted us with their projects,',
-    titreFin: 'here is what they say.',
+    titre: 'what they say.',
+    texte: 'Heartfelt words from the people who trusted us with their most precious moments.',
     sousTitre: 'What our clients say',
     via: 'On',
     precedent: 'Previous review',
     suivant: 'Next review',
-  },
-  galerieStudio: {
-    precedent: 'Previous photo',
-    suivant: 'Next photo',
   },
   accueilPage: {
     poles: {
@@ -476,6 +516,9 @@ const en: typeof fr = {
       texte: 'Portraits, events, products, corporate: from preparation to retouching.',
       texteCourt: 'Portraits, events, products, corporate: from preparation to retouching.',
       bouton2: 'Book a shoot',
+      studioTitre: 'Discover our photo studio',
+      studioTexte: 'Cyclorama, pro lighting · from',
+      parHeure: ' / h',
     },
     design: {
       titre: 'Visuals that get',

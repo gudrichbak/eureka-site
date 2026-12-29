@@ -3,10 +3,16 @@
 langue: fr
 
 ouverture:
-  titre: Un plateau pensé pour vos images.
-  texte: "Fond cyclo, éclairage professionnel et ambiances colorées : un espace équipé pour vos shootings photo, vos tournages et vos contenus réseaux."
+  # Petite ligne en capitales au-dessus du titre
+  surtitre: Le studio Eureka · Brazzaville
+  # Le titre, puis sa fin en couleur dorée
+  titre: Un plateau pensé pour
+  titre_fin: vos images.
+  # Encadré du prix (le prix vient de la première formule de src/content/formules/studio.yaml)
+  prix_avant: Location dès
+  prix_apres: Lumières incluses
+  unite: " / h"
   bouton_reserver: Réserver le studio
-  bouton_galerie: Visiter en images
 
 atouts:
   - nom: Fond cyclo
@@ -18,17 +24,20 @@ atouts:
   - nom: Retouche sur place
     texte: Un poste de retouche pour valider les images avec vous.
 
-usages:
-  titre: Un espace, mille images
-  liste:
-    - nom: Portraits & mode
-      texte: Book, portrait pro, lookbook.
-    - nom: Produits
-      texte: Packshots et visuels e-commerce.
-    - nom: Clips & réseaux
-      texte: Reels, TikTok, clips musicaux.
-    - nom: Interviews
-      texte: Vidéos corporate et podcasts filmés.
+plateau:
+  surtitre: Un espace, mille images
+  # Le titre, puis sa fin en couleur
+  titre: Le plateau
+  titre_fin: photo & vidéo
+  texte: "Un studio équipé pour les portraits, la mode, les packshots produits et les contenus réseaux. Vous arrivez, la lumière est prête : il ne reste qu'à créer."
+  image: Plateau du studio Eureka en ambiance rouge
+  inclus_titre: Ce qui est inclus
+  inclus:
+    - Fond cyclo blanc continu, sans arêtes
+    - Softbox, bol beauté et projecteurs réglables
+    - Lumières RGB pour des ambiances rouges, bleues ou néon
+    - Poste de retouche pour valider les images sur place
+    - Option photographe Eureka sur demande
 
 galerie:
   titre: Le studio en images
@@ -36,10 +45,13 @@ galerie:
     - Plateau, éclairages et poste de retouche
     - Fond cyclo et softbox
     - Plateau du studio en séance
+  bouton: Réserver un créneau
 
 tarifs:
-  titre: Réservez le studio
-  texte: "Lumières incluses. Option photographe Eureka : +20 000 FCFA / h. Devis sur mesure pour les productions."
+  # Le retour à la ligne (\n) ne s'applique que sur ordinateur
+  titre: "Réservez le studio,\nà l'heure ou à la journée"
+  texte: "Lumières incluses dans toutes les formules. Option photographe Eureka : +20 000 FCFA / h. Devis sur mesure pour les productions et les campagnes."
+  image: Fond cyclo et softbox du studio
 
 offres:
   titre: Promotions & offres de saison

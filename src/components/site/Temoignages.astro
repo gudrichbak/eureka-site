@@ -1,5 +1,5 @@
 ---
-// Avis de clients : « Ils nous ont confié leurs projets, ils en parlent. » (accueil et page Studio).
+// Avis de clients : « Ils en parlent. » (accueil).
 // Les avis se modifient dans src/content/temoignages/temoignages.yaml.
 // Ordinateur : colonne de 220 px à gauche (guillemets, phrase, flèches), bulles de 300 px.
 // Téléphone : guillemets et flèches de 40 px sur une ligne, bulles de 280 px qu'on fait glisser.
@@ -17,10 +17,10 @@ const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33
 ---
 
 <section class="temoignages" id="temoignages" data-defilement>
-  <h2>
-    {t.titre}<br />
-    <strong>{t.titreFin}</strong>
-  </h2>
+  <div class="entete">
+    <h2><strong>{t.titre}</strong></h2>
+    <p>{t.texte}</p>
+  </div>
   <div class="corps">
     <div class="cote">
       <svg class="guillemets" viewBox="0 0 72 56" aria-hidden="true"><path d={guillemets}></path></svg>
@@ -63,16 +63,28 @@ const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33
     flex-direction: column;
     gap: 24px;
     overflow: hidden;
-    padding: 56px 0 56px var(--marge);
-    background: var(--gris-clair);
+    padding: 48px 0 56px var(--marge);
+    background: var(--blanc);
+  }
+  .entete {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-right: var(--marge);
+    text-align: center;
   }
   h2 {
-    padding-right: var(--marge);
-    font-size: 26px;
-    line-height: 32px;
+    font-size: 30px;
+    line-height: 36px;
     font-weight: 500;
-    letter-spacing: -0.01em;
-    text-align: center;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .entete p {
+    color: var(--etiquette);
+    font-size: 14px;
+    line-height: 22px;
   }
   h2 strong {
     font-weight: 700;
@@ -100,8 +112,9 @@ const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33
   .piste {
     display: flex;
     gap: 14px;
+    padding-top: 4px;
     padding-right: var(--marge);
-    padding-bottom: 4px;
+    padding-bottom: 34px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -120,14 +133,15 @@ const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33
     flex-direction: column;
     min-height: 170px;
     padding: 22px;
+    border: 1px solid var(--ligne);
     border-radius: 18px;
     background: var(--blanc);
   }
   blockquote {
     margin: 0;
-    color: var(--texte-avis);
-    font-size: 14px;
-    line-height: 22px;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 24px;
   }
   .pointe {
     position: absolute;
@@ -135,6 +149,8 @@ const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33
     left: 28px;
     width: 20px;
     height: 20px;
+    border-right: 1px solid var(--ligne);
+    border-bottom: 1px solid var(--ligne);
     border-radius: 3px;
     background: var(--blanc);
     transform: rotate(45deg);
@@ -176,11 +192,18 @@ const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33
       gap: 56px;
       padding: 48px 0 96px calc(96px + max(0px, (100% - 1280px) / 2));
     }
-    h2 {
+    .entete {
+      gap: 14px;
       padding-right: calc(96px + max(0px, (100% - 1280px) / 2));
+    }
+    h2 {
       font-size: 44px;
       line-height: 52px;
-      letter-spacing: -0.02em;
+    }
+    .entete p {
+      max-width: 520px;
+      font-size: 16px;
+      line-height: 26px;
     }
     .corps {
       flex-direction: row;
@@ -199,6 +222,7 @@ const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33
     .guillemets {
       width: 72px;
       height: 56px;
+      fill: var(--photos);
     }
     .sous-titre {
       display: block;
@@ -210,6 +234,7 @@ const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33
       flex: 1;
       gap: 20px;
       min-width: 0;
+      padding-top: 0;
       padding-right: 0;
       padding-bottom: 0;
     }
@@ -221,8 +246,8 @@ const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33
       padding: 28px;
     }
     blockquote {
-      font-size: 15px;
-      line-height: 24px;
+      font-size: 16px;
+      line-height: 26px;
     }
   }
 </style>
