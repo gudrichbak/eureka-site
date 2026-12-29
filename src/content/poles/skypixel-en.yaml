@@ -32,6 +32,13 @@ realisations:
     - "Tourism"
     - "Ads and videos"
 
+tarifs:
+  # Bloc noir des formules (les prix sont dans src/content/formules/skypixel.yaml)
+  titre: "Our drone packages"
+  texte: "Indicative prices: every quote is tailored to your project, from a single flight to site monitoring."
+  # Texte de remplacement de la photo du bandeau « TARIFS »
+  image: "Aerial drone view"
+
 methode:
   titre: "Our method"
   etapes:

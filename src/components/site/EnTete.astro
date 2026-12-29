@@ -18,13 +18,23 @@ const autre = autreLangue(langue);
 const devis = PAGES.contact[langue] + '#message';
 // Pages au haut clair, d'après les maquettes
 const clair = ['accueil', 'photos', 'design', 'skypixel', 'store', 'contact', 'studio'].includes(page);
-// Contact (haut bordeaux) et Studio (haut sombre) : l'en-tête garde un fond blanc pour rester lisible (maquettes)
+// Contact (haut bordeaux) et Studio (haut sombre) : l'en-tête garde un fond blanc pour rester lisible (maquettes).
+// Sur ordinateur, toutes les pages ont l'en-tête blanc (voir le CSS plus bas).
 const fondBlanc = page === 'contact' || page === 'studio';
 ---
 
 <header class:list={{ clair, 'fond-blanc': fondBlanc }}>
   <a href={PAGES.accueil[langue]} class="logo" aria-label={t.accueil}>
-    <Image src={clair ? logoNoir : logoBlanc} alt="Eureka" width={260} loading="eager" />
+    {
+      clair ? (
+        <Image src={logoNoir} alt="Eureka" width={260} loading="eager" />
+      ) : (
+        <>
+          <Image class="mobile" src={logoBlanc} alt="Eureka" width={260} loading="eager" />
+          <Image class="ordi" src={logoNoir} alt="Eureka" width={260} loading="eager" />
+        </>
+      )
+    }
   </a>
 
   <nav class="poles" aria-label={t.menuPrincipal}>
@@ -208,9 +218,15 @@ const fondBlanc = page === 'contact' || page === 'studio';
 
   /* Ordinateur : menu des pôles au centre, langue et devis à droite */
   @media (min-width: 1024px) {
+    /* Maquettes : logo dans 150 px, langue et devis dans 280 px, menu centré entre les deux */
     header {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: 150px 1fr 280px;
+      background: var(--blanc);
+      color: var(--ink);
+    }
+    .poles {
+      justify-self: center;
     }
     .logo img {
       width: 130px;
@@ -226,11 +242,14 @@ const fondBlanc = page === 'contact' || page === 'studio';
       border-radius: 999px;
     }
     .poles a:hover {
-      background: var(--survol-sur-sombre);
+      background: var(--survol-sur-clair);
     }
-    /* Page en cours : pastille à la couleur du pôle, voile blanc pour À propos */
+    /* Page en cours : pastille à la couleur du pôle, voile gris pour les autres pages */
     .poles a[aria-current] {
-      background: var(--actif, var(--survol-sur-sombre));
+      background: var(--actif, var(--survol-sur-clair));
+    }
+    .poles a[aria-current][style] {
+      color: var(--blanc);
     }
     .actions {
       justify-self: end;
@@ -239,7 +258,7 @@ const fondBlanc = page === 'contact' || page === 'studio';
     .langues {
       display: flex;
       padding: 3px;
-      border: 1px solid var(--contour-doux-sur-sombre);
+      border: 1px solid var(--contour-sur-clair);
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -252,8 +271,8 @@ const fondBlanc = page === 'contact' || page === 'studio';
       border-radius: 999px;
     }
     .langues a[aria-current] {
-      background: var(--blanc);
-      color: var(--ink);
+      background: var(--ink);
+      color: var(--blanc);
     }
     .devis {
       display: inline-flex;
@@ -261,8 +280,8 @@ const fondBlanc = page === 'contact' || page === 'studio';
       height: 40px;
       padding: 0 18px;
       border-radius: var(--rayon-s);
-      background: var(--blanc);
-      color: var(--ink);
+      background: var(--ink);
+      color: var(--blanc);
       font-size: 14px;
       font-weight: 600;
       white-space: nowrap;
@@ -296,27 +315,5 @@ const fondBlanc = page === 'contact' || page === 'studio';
   .clair .bouton-langue,
   .clair summary {
     border-color: var(--ink);
-  }
-  @media (min-width: 1024px) {
-    .clair .poles a:hover {
-      background: var(--survol-sur-clair);
-    }
-    .clair .poles a[aria-current] {
-      background: var(--actif, var(--survol-sur-clair));
-    }
-    .clair .poles a[aria-current][style] {
-      color: var(--blanc);
-    }
-    .clair .langues {
-      border-color: var(--contour-sur-clair);
-    }
-    .clair .langues a[aria-current] {
-      background: var(--ink);
-      color: var(--blanc);
-    }
-    .clair .devis {
-      background: var(--noir);
-      color: var(--blanc);
-    }
   }
 </style>

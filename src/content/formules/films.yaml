@@ -3,6 +3,7 @@
 # Laisser vide pour afficher « Sur devis ».
 # « inclus » : une ligne par tiret, en français puis en anglais.
 pole: films
+# La formule « mise_en_avant: true » a son haut en couleur et l'étiquette « Le plus choisi ».
 formules:
   - nom_fr: "Reel / contenu court"
     nom_en: "Reel / short content"
@@ -18,6 +19,7 @@ formules:
   - nom_fr: "Publicité ou film d'entreprise"
     nom_en: "Commercial or corporate film"
     prix: 750000
+    mise_en_avant: true
     inclus_fr:
       - "Scénario et storyboard"
       - "Tournage d'une journée"

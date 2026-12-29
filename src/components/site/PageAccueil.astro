@@ -9,7 +9,8 @@ import Site from '../../layouts/Site.astro';
 import BlocDevis from './BlocDevis.astro';
 import Carrousel from './Carrousel.astro';
 import Confiance from './Confiance.astro';
-import Offres from './Offres.astro';
+import Icone from './Icone.astro';
+import OffresAccueil from './OffresAccueil.astro';
 import Temoignages from './Temoignages.astro';
 import Video from './Video.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
@@ -40,6 +41,11 @@ const t = TEXTES[langue];
 const a = t.accueilPage;
 type Pole = (typeof POLES)[number];
 const lien = (p: Pole, ancre = '') => PAGES[p][langue] + ancre;
+
+// Prix du lien « Découvrir notre studio photo » : la formule studio la moins chère
+const [formulesStudio] = await getCollection('formules', (f) => f.data.pole === 'studio');
+const prixMini = Math.min(...(formulesStudio?.data.formules ?? []).map((f) => f.prix ?? Infinity));
+const prixStudio = Number.isFinite(prixMini) ? new Intl.NumberFormat('fr-FR').format(prixMini).replace(/\s/g, '\u00a0') + '\u00a0FCFA' : '';
 
 // Petits carrés de la section Photos : [x, y, côté] en px de maquette, puis la teinte
 const carresOrdi = [
@@ -114,6 +120,14 @@ const projets = phares.map((r) => ({
           <a class="action blanc" href={lien('photos', '#realisations')}>{t.pages.photos.bouton1}</a>
           <a class="action verre" href={lien('photos', '#devis')}>{a.photos.bouton2}</a>
         </div>
+        <!-- Lien vers la page Studio (maquettes) -->
+        <a class="lien-studio" href={PAGES.studio[langue]}>
+          <span class="lien-studio-texte">
+            <strong>{a.photos.studioTitre}</strong>
+            <span>{a.photos.studioTexte} {prixStudio}{a.photos.parHeure}</span>
+          </span>
+          <span class="lien-studio-fleche" aria-hidden="true"><Icone nom="fleche-longue" /></span>
+        </a>
       </div>
     </div>
   </section>
@@ -218,7 +232,7 @@ const projets = phares.map((r) => ({
   />
 
   <!-- Offres & actualités : promotions et nouveautés (src/content/offres/offres.yaml) -->
-  <Offres langue={langue} page="accueil" id="a-la-une" titre={t.offres.titre} texte={t.offres.texte} />
+  <OffresAccueil langue={langue} />
 
   <!-- Avis de clients (src/content/temoignages/temoignages.yaml) -->
   <Temoignages langue={langue} />
@@ -466,6 +480,47 @@ const projets = phares.map((r) => ({
     gap: 10px;
     margin-top: 6px;
   }
+  .lien-studio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+    padding-top: 16px;
+    border-top: 1px solid var(--blanc-28);
+  }
+  .lien-studio-texte {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .lien-studio strong {
+    font-size: 15px;
+    line-height: 21px;
+    font-weight: 600;
+  }
+  .lien-studio-texte span {
+    color: var(--blanc-90);
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .lien-studio-fleche {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--contour-sur-sombre);
+    border-radius: 50%;
+  }
+  .lien-studio-fleche :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .lien-studio:hover .lien-studio-fleche {
+    background: var(--survol-sur-sombre);
+  }
 
   /* ---------- Design ---------- */
   .design {
@@ -692,6 +747,23 @@ const projets = phares.map((r) => ({
       flex-direction: row;
       gap: 12px;
       margin-top: 8px;
+    }
+    .lien-studio {
+      gap: 16px;
+      margin-top: 6px;
+      padding-top: 20px;
+    }
+    .lien-studio strong {
+      font-size: 16px;
+      line-height: 22px;
+    }
+    .lien-studio-texte span {
+      font-size: 13px;
+      line-height: 20px;
+    }
+    .lien-studio-fleche {
+      width: 44px;
+      height: 44px;
     }
 
     .d-voile {

@@ -8,7 +8,11 @@ import Site from '../../layouts/Site.astro';
 import OuverturePole from './OuverturePole.astro';
 import EnteteBloc from './EnteteBloc.astro';
 import BlocDevis from './BlocDevis.astro';
-import Icone from './Icone.astro';
+import Tarifs from './Tarifs.astro';
+import tarifsFilms from '../../assets/realisations/films-03.jpg';
+import tarifsPhotos from '../../assets/images/photos/portrait-studio.jpg';
+import tarifsDesign from '../../assets/images/accueil/design.jpg';
+import tarifsSkypixel from '../../assets/realisations/skypixel-04.jpg';
 import Carrousel from './Carrousel.astro';
 import Confiance from './Confiance.astro';
 import Video from './Video.astro';
@@ -33,7 +37,8 @@ const d = fiche.data;
 
 const [prix] = await getCollection('formules', (f) => f.data.pole === pole);
 const formules = prix?.data.formules ?? [];
-const montant = (n: number) => new Intl.NumberFormat(langue === 'fr' ? 'fr-FR' : 'en-US').format(n) + ' FCFA';
+// Photo du bandeau « TARIFS », reprise des maquettes
+const imagesTarifs = { films: tarifsFilms, photos: tarifsPhotos, design: tarifsDesign, skypixel: tarifsSkypixel };
 
 // Services : la photo de chaque service remplit son grand numéro (image de fond découpée par le texte)
 const services = await Promise.all(
@@ -132,39 +137,17 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       )
     }
 
-    <!-- Formules -->
-    <section class="bloc gris formules-bloc">
-      <EnteteBloc titre={t.formulesTitre} texte={t.formulesTexte} />
-      <div class="formules">
-        {
-          formules.map((f) => (
-            <div class="formule">
-              <strong class="nom">{langue === 'fr' ? f.nom_fr : f.nom_en}</strong>
-              <div class="prix">
-                {f.prix ? (
-                  <>
-                    <span class="a-partir">{t.aPartirDe}</span>
-                    <span class="montant">{montant(f.prix)}</span>
-                  </>
-                ) : (
-                  <span class="montant">{t.surDevis}</span>
-                )}
-              </div>
-              <ul>
-                {(langue === 'fr' ? f.inclus_fr : f.inclus_en).map((ligne) => (
-                  <li>
-                    <span class="coche">
-                      <Icone nom="coche" />
-                    </span>
-                    {ligne}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
-    </section>
+    <!-- Formules : bloc noir, bandeau photo « TARIFS » et 3 cartes (maquettes) -->
+    <Tarifs
+      langue={langue}
+      id="tarifs"
+      titre={d.tarifs.titre}
+      texte={d.tarifs.texte}
+      couleur={`var(--${pole}-texte)`}
+      image={imagesTarifs[pole]}
+      alt={d.tarifs.image}
+      formules={formules}
+    />
     <!-- Notre méthode -->
     <section class="bloc methode">
       <EnteteBloc titre={d.methode.titre} />
@@ -407,85 +390,11 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     line-height: 21px;
   }
 
-  /* Formules : défilent sur le côté sur téléphone */
-  .formules-bloc {
-    padding-right: 0;
-  }
-  .formules-bloc :global(.entete) {
-    padding-right: var(--marge);
-  }
-  .formules {
-    display: flex;
-    gap: 12px;
-    padding-right: var(--marge);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .formule {
-    display: flex;
-    flex: 0 0 min(290px, 82vw);
-    flex-direction: column;
-    gap: 14px;
-    padding: var(--espace-4);
-    border-top: 4px solid var(--couleur);
-    border-radius: var(--rayon-m);
-    background: var(--blanc);
-    scroll-snap-align: start;
-  }
-  .nom {
-    font-size: 18px;
-    font-weight: 600;
-  }
-  .prix {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--ligne);
-  }
-  .a-partir {
-    color: var(--etiquette);
-    font-size: 13px;
-  }
-  .montant {
-    font-size: 24px;
-    line-height: 32px;
-    font-weight: 700;
-  }
-  .formule ul {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espace-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 14px;
-    line-height: 21px;
-  }
-  .formule li {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--espace-2);
-  }
-  .coche {
-    flex-shrink: 0;
-    margin-top: 2px;
-    color: var(--couleur-texte);
-  }
-
   /* Tablette */
   @media (min-width: 768px) {
     .bloc {
       gap: var(--espace-5);
       padding: 72px 40px;
-    }
-    .formules-bloc {
-      padding-right: 40px;
-    }
-    .formules-bloc :global(.entete),
-    .formules {
-      padding-right: 0;
     }
     .etapes {
       display: grid;
@@ -508,12 +417,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       font-size: 15px;
       line-height: 24px;
     }
-    .formules {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--espace-4);
-      overflow: visible;
-    }
   }
 
   /* Ordinateur */
@@ -527,12 +430,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     }
     .etapes li div {
       gap: 10px;
-    }
-    .formules-bloc {
-      padding-right: 48px;
-    }
-    .formules {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     /* Sur grand écran, les services gardent la largeur de la maquette (1280 px) :
        le numéro reste près de son texte au lieu de partir au bout de l'écran */
@@ -595,25 +492,6 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     }
     .etapes {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .formule {
-      gap: var(--espace-3);
-      padding: var(--espace-5);
-    }
-    .nom {
-      font-size: 20px;
-    }
-    .a-partir {
-      font-size: 14px;
-    }
-    .montant {
-      font-size: 28px;
-      line-height: 36px;
-    }
-    .formule ul {
-      gap: 10px;
-      font-size: 15px;
-      line-height: 24px;
     }
   }
 </style>

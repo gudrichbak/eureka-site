@@ -18,7 +18,7 @@ const formules = defineCollection({
         /** Phrase sous le nom (page Studio) */
         texte_fr: z.string().optional(),
         texte_en: z.string().optional(),
-        /** true : la formule s'affiche sur fond sombre (page Studio) */
+        /** true : la formule a son haut en couleur et l'étiquette « Le plus choisi » */
         mise_en_avant: z.boolean().default(false),
         /** En FCFA, chiffres seulement. Vide = « Sur devis » */
         prix: z.number().int().positive().nullable(),
@@ -142,6 +142,8 @@ const poles = defineCollection({
       /** Les filtres : chaque réalisation choisit l'une de ces catégories */
       categories: z.array(z.string()).min(1),
     }),
+    /** Bloc noir des formules : titre, texte et texte de remplacement de la photo « TARIFS » */
+    tarifs: z.object({ titre: z.string(), texte: z.string(), image: z.string() }),
     methode: z.object({ titre: z.string(), etapes: elements }),
     devis: z.object({
       titre: z.string(),
@@ -187,6 +189,14 @@ const offres = defineCollection({
       cadrage_studio: z.string().optional(),
       lien: z.enum(['studio', 'films', 'photos', 'design', 'skypixel']),
       devis: z.boolean().default(false),
+      /** Accueil : bas de la carte */
+      etiquette_fr: z.string(),
+      etiquette_en: z.string(),
+      quand_fr: z.string(),
+      quand_en: z.string(),
+      prix: z.number().int().positive(),
+      prix_barre: z.number().int().positive().optional(),
+      des: z.boolean().default(false),
       badge_fr: z.string(),
       badge_en: z.string(),
       infos_fr: z.string(),
@@ -221,17 +231,33 @@ const studio = defineCollection({
   schema: z.object({
     langue: z.enum(['fr', 'en']),
     ouverture: z.object({
+      surtitre: z.string(),
       titre: z.string(),
+      /** Fin du titre, en couleur dorée */
+      titre_fin: z.string(),
       texte: z.string(),
+      prix_avant: z.string(),
+      prix_apres: z.string(),
+      prix_mobile: z.string(),
+      unite: z.string(),
       bouton_reserver: z.string(),
       bouton_galerie: z.string(),
     }),
     /** Bandeau sombre sous le haut de page : 4 atouts numérotés */
     atouts: z.array(element).length(4),
-    usages: z.object({ titre: z.string(), liste: z.array(element).length(4) }),
-    /** Texte de remplacement des 3 photos, dans l'ordre */
-    galerie: z.object({ titre: z.string(), images: z.array(z.string()).length(3) }),
-    tarifs: z.object({ titre: z.string(), texte: z.string() }),
+    /** « Le plateau photo & vidéo » : photo, texte et liste de ce qui est inclus */
+    plateau: z.object({
+      surtitre: z.string(),
+      titre: z.string(),
+      titre_fin: z.string(),
+      texte: z.string(),
+      image: z.string(),
+      inclus_titre: z.string(),
+      inclus: z.array(z.string()).min(1),
+    }),
+    /** Texte de remplacement des 3 photos, dans l'ordre, et bouton sous la galerie */
+    galerie: z.object({ titre: z.string(), images: z.array(z.string()).length(3), bouton: z.string() }),
+    tarifs: z.object({ titre: z.string(), texte: z.string(), image: z.string() }),
     offres: z.object({ titre: z.string(), texte: z.string() }),
     devis: z.object({
       titre: z.string(),

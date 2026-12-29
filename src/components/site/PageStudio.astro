@@ -1,16 +1,15 @@
 ---
 // Page Studio : location du plateau photo et vidéo, d'après les maquettes HF-Studio (desktop 1280 px, mobile 390 px).
-// Elle n'est pas dans le menu : on y arrive par les offres de l'accueil.
+// Elle n'est pas dans le menu : on y arrive par les offres de l'accueil et le lien du bloc Photos.
 // Textes : src/content/pages/studio-fr.yaml et studio-en.yaml. Prix : src/content/formules/studio.yaml.
-// Offres : src/content/offres/offres.yaml. Avis : src/content/temoignages/temoignages.yaml.
+// Offres : src/content/offres/offres.yaml.
 import { getCollection, getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import BlocDevis from './BlocDevis.astro';
-import Fleches from './Fleches.astro';
 import Icone from './Icone.astro';
 import Offres from './Offres.astro';
-import Temoignages from './Temoignages.astro';
+import Tarifs from './Tarifs.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import studioRetouche from '../../assets/images/studio/studio-retouche.jpg';
 import studioCyclo from '../../assets/images/studio/studio-cyclo-softbox.jpg';
@@ -26,38 +25,49 @@ if (!entree) throw new Error(`Textes de la page Studio introuvables : src/conten
 const d = entree.data;
 
 const [prix] = await getCollection('formules', (f) => f.data.pole === 'studio');
-const montant = (n: number) => new Intl.NumberFormat(langue === 'fr' ? 'fr-FR' : 'en-US').format(n) + ' FCFA';
-const formules = (prix?.data.formules ?? []).map((f) => ({
-  nom: langue === 'fr' ? f.nom_fr : f.nom_en,
-  texte: langue === 'fr' ? f.texte_fr : f.texte_en,
-  prix: f.prix === null ? t.surDevis : montant(f.prix),
-  inclus: langue === 'fr' ? f.inclus_fr : f.inclus_en,
-  sombre: f.mise_en_avant,
-}));
+const formules = prix?.data.formules ?? [];
+// Prix du haut de page : la formule la moins chère (1 heure)
+const prixMini = Math.min(...formules.map((f) => f.prix ?? Infinity));
+const prixHeure = Number.isFinite(prixMini)
+  ? new Intl.NumberFormat('fr-FR').format(prixMini).replace(/\s/g, '\u00a0') + '\u00a0FCFA'
+  : t.surDevis;
 
-// « Un espace, mille images » : une couleur de pôle et une icône par usage, dans l'ordre de la maquette
-const usages = d.usages.liste.map((u, i) => ({ ...u, couleur: ['films', 'photos', 'design', 'skypixel'][i], icone: i }));
-
-// Galerie : la première photo est un peu plus large sur ordinateur
+// Galerie : la photo du milieu est plus haute, les deux autres descendent (maquettes)
 const galerie = [
-  { image: studioRetouche, cadrage: '50% 45%', cadrageMobile: '50% 50%', large: true },
-  { image: studioCyclo, cadrage: '50% 50%', cadrageMobile: '50% 50%', large: false },
-  { image: studioPlateau, cadrage: '50% 50%', cadrageMobile: '50% 50%', large: false },
+  { image: studioRetouche, cadrage: '50% 45%', haute: false },
+  { image: studioCyclo, cadrage: '50% 50%', haute: true },
+  { image: studioPlateau, cadrage: '50% 50%', haute: false },
 ].map((g, i) => ({ ...g, alt: d.galerie.images[i] }));
 ---
 
 <Site langue={langue} page="studio">
-  <!-- Haut de page : photo du plateau sous un voile sombre, texte centré -->
+  <!-- Haut de page : photo du plateau sous un voile sombre, texte en bas à gauche, prix à droite -->
   <section class="heros">
     <Image class="remplit" style="--cadrage: 50% 40%" src={studioRetouche} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
     <span class="voile" aria-hidden="true"></span>
     <div class="heros-texte">
-      <h1>{d.ouverture.titre}</h1>
-      <p>{d.ouverture.texte}</p>
-      <div class="heros-boutons">
-        <a class="action blanc" href="#devis">{d.ouverture.bouton_reserver}</a>
-        <a class="action contour" href="#galerie">{d.ouverture.bouton_galerie}</a>
+      <span class="surtitre">{d.ouverture.surtitre}</span>
+      <h1>{d.ouverture.titre} <span class="or">{d.ouverture.titre_fin}</span></h1>
+      <p class="mobile">{d.ouverture.texte}</p>
+      <!-- Téléphone : prix entre deux filets -->
+      <div class="prix-mobile mobile">
+        <span>{d.ouverture.prix_mobile}</span>
+        <strong>{prixHeure}<span>{d.ouverture.unite}</span></strong>
       </div>
+      <div class="heros-boutons">
+        <a class="action blanc mobile" href="#devis">
+          {d.ouverture.bouton_reserver}
+          <Icone nom="fleche-longue" />
+        </a>
+        <a class="action contour mobile" href="#galerie">{d.ouverture.bouton_galerie}</a>
+        <a class="action contour large ordi" href="#devis">{d.ouverture.bouton_reserver}</a>
+      </div>
+    </div>
+    <!-- Ordinateur : prix en bas à droite -->
+    <div class="prix-ordi ordi">
+      <span>{d.ouverture.prix_avant}</span>
+      <strong>{prixHeure}<span>{d.ouverture.unite}</span></strong>
+      <span>{d.ouverture.prix_apres}</span>
     </div>
   </section>
 
@@ -76,105 +86,62 @@ const galerie = [
     </ol>
   </section>
 
-  <!-- Un espace, mille images -->
-  <section class="usages">
-    <h2>{d.usages.titre}</h2>
-    <ul>
-      {
-        usages.map((u) => (
-          <li style={`--usage: var(--${u.couleur})`}>
-            <span class="icone" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                {u.icone === 0 && (
-                  <>
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 21a8 8 0 0 1 16 0" />
-                  </>
-                )}
-                {u.icone === 1 && (
-                  <>
-                    <path d="M21 8l-9-5-9 5v8l9 5 9-5z" />
-                    <path d="M3 8l9 5 9-5M12 13v8" />
-                  </>
-                )}
-                {u.icone === 2 && (
-                  <>
-                    <rect x="2" y="6" width="14" height="12" rx="2" />
-                    <path d="M16 10l6-3v10l-6-3" />
-                  </>
-                )}
-                {u.icone === 3 && (
-                  <>
-                    <rect x="9" y="2" width="6" height="12" rx="3" />
-                    <path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" />
-                  </>
-                )}
+  <!-- Le plateau photo & vidéo : photo à gauche (ordinateur), texte et liste de ce qui est inclus -->
+  <section class="plateau">
+    <div class="plateau-photo">
+      <Image class="remplit" src={studioPlateau} alt={d.plateau.image} widths={[440, 880]} sizes="(min-width: 1024px) 440px, 100vw" />
+    </div>
+    <div class="plateau-texte">
+      <span class="surtitre">{d.plateau.surtitre}</span>
+      <h2>{d.plateau.titre} <span class="dore">{d.plateau.titre_fin}</span></h2>
+      <p>{d.plateau.texte}</p>
+      <span class="inclus-titre">{d.plateau.inclus_titre}</span>
+      <ul>
+        {
+          d.plateau.inclus.map((ligne) => (
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
-            </span>
-            <strong>{u.nom}</strong>
-            <span class="texte">{u.texte}</span>
-          </li>
-        ))
-      }
-    </ul>
+              {ligne}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 
-  <!-- Le studio en images -->
-  <section class="galerie" id="galerie" data-defilement>
-    <div class="galerie-haut">
-      <h2>{d.galerie.titre}</h2>
-      <Fleches precedent={t.galerieStudio.precedent} suivant={t.galerieStudio.suivant} petites />
-    </div>
-    <div class="piste" data-piste tabindex="0" role="region" aria-label={d.galerie.titre}>
+  <!-- Le studio en images : 3 photos en escalier, puis le bouton de réservation -->
+  <section class="galerie" id="galerie" aria-label={d.galerie.titre}>
+    <div class="photos" tabindex="0" role="region" aria-label={d.galerie.titre}>
       {
         galerie.map((g) => (
-          <div class:list={['photo', { large: g.large }]}>
-            <Image
-              class="remplit"
-              style={`--cadrage-ordi: ${g.cadrage}; --cadrage-mobile: ${g.cadrageMobile}`}
-              src={g.image}
-              alt={g.alt}
-              widths={[520, 900]}
-              sizes="(min-width: 1024px) 40vw, 260px"
-            />
+          <div class:list={['photo', { haute: g.haute }]}>
+            <Image class="remplit" style={`--cadrage: ${g.cadrage}`} src={g.image} alt={g.alt} widths={[480, 900]} sizes="(min-width: 1024px) 360px, 240px" />
           </div>
         ))
       }
     </div>
+    <a class="action noir" href="#devis">
+      {d.galerie.bouton}
+      <span class="mobile"><Icone nom="fleche-longue" /></span>
+    </a>
   </section>
 
-  <!-- Réservez le studio : les 3 formules de location -->
-  <section class="tarifs">
-    <div class="tarifs-haut">
-      <h2>{d.tarifs.titre}</h2>
-      <p>{d.tarifs.texte}</p>
-    </div>
-    <div class="formules">
-      {
-        formules.map((f) => (
-          <div class:list={['formule', { sombre: f.sombre }]}>
-            <strong>{f.nom}</strong>
-            {f.texte && <span class="texte">{f.texte}</span>}
-            <span class="prix">{f.prix}</span>
-            <ul>
-              {f.inclus.map((ligne) => (
-                <li>
-                  <span class="coche">
-                    <Icone nom="coche" />
-                  </span>
-                  {ligne}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-  </section>
+  <!-- Réservez le studio : bloc noir des formules, comme sur les pages des pôles -->
+  <Tarifs
+    langue={langue}
+    id="tarifs"
+    titre={d.tarifs.titre}
+    texte={d.tarifs.texte}
+    couleur="var(--films-texte)"
+    image={studioCyclo}
+    alt={d.tarifs.image}
+    formules={formules}
+    studio
+  />
 
   <Offres langue={langue} page="studio" id="offres" titre={d.offres.titre} texte={d.offres.texte} />
-
-  <Temoignages langue={langue} />
 
   <BlocDevis
     langue={langue}
@@ -190,78 +157,124 @@ const galerie = [
 </Site>
 
 <style>
-  h2 {
-    font-size: 28px;
-    line-height: 34px;
-    font-weight: 600;
-  }
   .action {
     display: inline-flex;
-    flex: 1;
     align-items: center;
     justify-content: center;
-    min-width: 0;
+    gap: 8px;
     height: 48px;
-    padding: 0 8px;
+    padding: 0 24px;
     border: 1.5px solid transparent;
     border-radius: var(--rayon-s);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
-    text-align: center;
+    white-space: nowrap;
   }
   .action:hover {
     opacity: 0.88;
   }
+  .action :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
   .blanc {
     background: var(--blanc);
-    color: var(--ink);
+    color: var(--noir);
   }
   .contour {
-    border-color: var(--contour-leger-sur-sombre);
+    border-color: var(--blanc-45);
     color: var(--blanc);
   }
+  .noir {
+    background: var(--noir);
+    color: var(--blanc);
+  }
+  .surtitre {
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
 
-  /* ---------- Haut de page ---------- */
+  /* ---------- Haut de page (téléphone) ---------- */
   .heros {
     position: relative;
-    display: flex;
-    align-items: center;
     height: 720px;
     overflow: hidden;
-    padding: 64px var(--marge) 0;
     background: var(--ink);
     color: var(--blanc);
   }
   .voile {
     position: absolute;
     inset: 0;
-    background: var(--voile-studio);
+    background: var(--voile-studio-mobile);
   }
   .heros-texte {
-    position: relative;
+    position: absolute;
+    right: var(--marge);
+    bottom: 48px;
+    left: var(--marge);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 18px;
-    width: 100%;
-    text-align: center;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .heros .surtitre {
+    color: var(--blanc-80);
   }
   h1 {
-    font-size: 36px;
-    line-height: 42px;
-    font-weight: 700;
+    font-size: 40px;
+    line-height: 44px;
+    font-weight: 600;
     letter-spacing: -0.03em;
   }
+  .or {
+    color: var(--or-studio);
+  }
   .heros-texte p {
-    color: var(--blanc-75);
+    color: var(--blanc-80);
     font-size: 15px;
-    line-height: 24px;
+    line-height: 23px;
+  }
+  .prix-mobile {
+    flex-direction: column;
+    gap: 2px;
+    align-self: stretch;
+    padding: 12px 0;
+    border-top: 1px solid var(--blanc-20);
+    border-bottom: 1px solid var(--blanc-20);
+  }
+  .prix-mobile:not(.ordi) {
+    display: flex;
+  }
+  .prix-mobile > span {
+    color: var(--blanc-70);
+    font-size: 12px;
+  }
+  .prix-mobile strong {
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .prix-mobile strong span,
+  .prix-ordi strong span {
+    color: var(--blanc-70);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: pre;
   }
   .heros-boutons {
     display: flex;
+    flex-direction: column;
     gap: 10px;
-    width: 100%;
-    margin-top: 6px;
+    align-self: stretch;
+  }
+  @media (max-width: 1023px) {
+    .heros-boutons .mobile {
+      display: inline-flex;
+    }
   }
 
   /* ---------- Atouts ---------- */
@@ -301,197 +314,174 @@ const galerie = [
     line-height: 21px;
   }
 
-  /* ---------- Un espace, mille images ---------- */
-  .usages {
+  /* ---------- Le plateau photo & vidéo (téléphone) ---------- */
+  .plateau {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 56px var(--marge);
+    /* 64 px en bas : 40 px plus la rangée vide de 24 px de la maquette */
+    padding: 56px var(--marge) 64px;
+    background: var(--blanc);
   }
-  .usages ul {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  /* Téléphone : surtitre et titre au-dessus de la photo */
+  .plateau-texte {
+    display: contents;
+  }
+  .plateau .surtitre {
+    order: 1;
+    color: var(--photos-texte);
+  }
+  .plateau h2 {
+    order: 2;
+    margin-top: 20px;
+    font-size: 30px;
+    line-height: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .dore {
+    color: var(--photos-texte);
+  }
+  .plateau-photo {
+    position: relative;
+    order: 3;
+    height: 420px;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--sombre);
+  }
+  .plateau p {
+    order: 4;
+    margin-top: 20px;
+    color: var(--etiquette);
+    font-size: 15px;
+    line-height: 25px;
+  }
+  .inclus-titre {
+    order: 5;
+    margin-top: 24px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .plateau ul {
+    order: 6;
+    display: flex;
+    flex-direction: column;
     gap: 10px;
-    margin: 0;
+    margin: 20px 0 0;
     padding: 0;
     list-style: none;
   }
-  .usages li {
+  .plateau li {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 18px;
-    border: 1px solid var(--ligne);
-    border-radius: 14px;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--texte-avis);
+    font-size: 14px;
+    line-height: 22px;
   }
-  /* Téléphone : une pastille de couleur ; ordinateur : un carré avec l'icône */
-  .icone {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--usage);
-  }
-  .icone svg {
-    display: none;
-  }
-  .usages strong {
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .usages .texte {
-    color: var(--etiquette);
-    font-size: 13px;
-    line-height: 19px;
+  .plateau li svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    fill: none;
+    stroke: var(--photos);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  /* ---------- Galerie ---------- */
+  /* ---------- Galerie (téléphone) : photos de 240 px qu'on fait glisser ---------- */
   .galerie {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    padding: 0 0 56px var(--marge);
-  }
-  .galerie-haut {
-    display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-right: var(--marge);
+    gap: 28px;
+    padding: 0 0 56px;
+    background: var(--blanc);
   }
-  .galerie h2 {
-    font-size: 24px;
-    line-height: 30px;
-  }
-  .piste {
+  .photos {
     display: flex;
-    gap: 10px;
-    padding-right: var(--marge);
+    align-self: stretch;
+    gap: 14px;
+    height: 340px;
+    padding: 0 var(--marge);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
   .photo {
     position: relative;
-    flex: 0 0 260px;
-    height: 340px;
+    flex: 0 0 240px;
+    align-self: flex-end;
+    height: 300px;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: 4px;
     background: var(--sombre);
     scroll-snap-align: start;
   }
-  .photo :global(.remplit) {
-    object-position: var(--cadrage-mobile);
-  }
-
-  /* ---------- Tarifs ---------- */
-  .tarifs {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 56px var(--marge);
-    background: var(--gris-clair);
-  }
-  .tarifs-haut {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .tarifs-haut p {
-    color: var(--etiquette);
-    font-size: 14px;
-    line-height: 22px;
-  }
-  .formules {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .formule {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 24px;
-    border: 1px solid var(--ligne);
-    border-radius: 18px;
-    background: var(--blanc);
-  }
-  .formule.sombre {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--blanc);
-  }
-  .formule strong {
-    font-size: 20px;
-    font-weight: 600;
-  }
-  .formule .texte {
-    color: var(--etiquette);
-    font-size: 14px;
-    line-height: 21px;
-  }
-  .formule.sombre .texte {
-    color: var(--blanc-70);
-  }
-  .prix {
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .formule ul {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .formule li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-  }
-  .coche {
-    display: flex;
-    color: var(--photos);
-  }
-  .coche :global(svg) {
-    stroke-width: 2.4;
+  .photo.haute {
+    align-self: flex-start;
+    height: 340px;
   }
 
   /* ---------- Ordinateur : maquette desktop ---------- */
   @media (min-width: 1024px) {
-    h2 {
-      font-size: 40px;
-      line-height: 48px;
-      letter-spacing: -0.02em;
-    }
-    .action {
-      flex: none;
-      padding: 0 24px;
-      font-size: 15px;
-      white-space: nowrap;
+    .surtitre {
+      font-size: 12px;
     }
     .heros {
-      justify-content: center;
-      padding: 0;
+      --bord: calc(96px + max(0px, (100% - 1280px) / 2));
+      height: 760px;
+    }
+    .voile {
+      background: var(--voile-studio-ordi);
     }
     .heros-texte {
-      gap: 20px;
-      width: 760px;
+      right: auto;
+      bottom: 120px;
+      left: var(--bord);
+      gap: 22px;
+      width: 640px;
     }
     h1 {
-      font-size: 60px;
-      line-height: 64px;
-    }
-    .heros-texte p {
-      max-width: 600px;
-      font-size: 17px;
-      line-height: 27px;
+      font-size: 64px;
+      line-height: 68px;
     }
     .heros-boutons {
-      justify-content: center;
+      flex-direction: row;
       gap: 12px;
-      margin-top: 8px;
+      align-self: flex-start;
+      margin-top: 6px;
+    }
+    .large {
+      width: 311px;
+    }
+    .prix-ordi {
+      position: absolute;
+      right: var(--bord);
+      bottom: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      text-align: right;
+    }
+    .prix-ordi > span {
+      color: var(--blanc-70);
+      font-size: 13px;
+    }
+    .prix-ordi strong {
+      font-size: 34px;
+      line-height: 38px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .prix-ordi strong span {
+      font-size: 15px;
     }
 
     .atouts {
@@ -516,108 +506,65 @@ const galerie = [
       font-size: 18px;
     }
 
-    .usages {
-      gap: 32px;
-      padding: 96px calc(48px + max(0px, (100% - 1280px) / 2)) 72px;
-    }
-    .usages ul {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .usages li {
-      padding: 28px;
-      border: 0;
-      border-radius: 16px;
-      background: var(--gris-clair);
-    }
-    .icone {
-      display: flex;
+    .plateau {
+      flex-direction: row;
       align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      margin-bottom: 14px;
-      border-radius: 12px;
-      color: var(--blanc);
+      gap: 88px;
+      padding: 120px calc(96px + max(0px, (100% - 1280px) / 2)) 80px;
     }
-    .icone svg {
-      display: block;
-      width: 22px;
-      height: 22px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .plateau-texte {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 22px;
     }
-    .usages strong {
-      font-size: 18px;
-      line-height: 26px;
+    .plateau-photo {
+      order: 0;
+      flex: 0 0 440px;
+      height: 560px;
+      margin-top: 0;
     }
-    .usages .texte {
-      font-size: 14px;
-      line-height: 21px;
+    .plateau h2,
+    .plateau p,
+    .plateau ul {
+      margin-top: 0;
+    }
+    .plateau h2 {
+      font-size: 44px;
+      line-height: 52px;
+    }
+    .plateau p {
+      max-width: 520px;
+      font-size: 16px;
+      line-height: 27px;
+    }
+    .inclus-titre {
+      margin-top: 6px;
+    }
+    .plateau ul {
+      gap: 12px;
+    }
+    .plateau li {
+      font-size: 15px;
+      line-height: 23px;
     }
 
     .galerie {
+      gap: 40px;
+      padding: 0 calc(96px + max(0px, (100% - 1280px) / 2)) 120px;
+    }
+    .photos {
       gap: 24px;
-      padding: 0 calc(48px + max(0px, (100% - 1280px) / 2)) 96px;
-    }
-    .galerie-haut {
-      padding-right: 0;
-    }
-    .galerie h2 {
-      font-size: 32px;
-      line-height: 40px;
-      letter-spacing: -0.01em;
-    }
-    .piste {
-      gap: 16px;
-      padding-right: 0;
+      height: 500px;
+      padding: 0;
+      overflow: visible;
     }
     .photo {
-      flex: 1 1 0;
-      height: 520px;
-      border-radius: 20px;
-    }
-    .photo.large {
-      flex-grow: 1.25;
-    }
-    .photo :global(.remplit) {
-      object-position: var(--cadrage-ordi);
-    }
-
-    .tarifs {
-      gap: 40px;
-      padding: 48px calc(48px + max(0px, (100% - 1280px) / 2));
-    }
-    .tarifs-haut {
-      align-items: center;
-      gap: 10px;
-      text-align: center;
-    }
-    .tarifs-haut p {
-      font-size: 15px;
-      line-height: 24px;
-    }
-    .formules {
-      flex-direction: row;
-      align-items: stretch;
-    }
-    .formule {
       flex: 1;
-      gap: 14px;
-      padding: 32px;
-      border-radius: 20px;
+      height: 440px;
     }
-    .formule strong {
-      font-size: 22px;
-    }
-    .prix {
-      font-size: 30px;
-    }
-    .formule ul {
-      gap: 10px;
+    .photo.haute {
+      height: 500px;
     }
   }
 </style>

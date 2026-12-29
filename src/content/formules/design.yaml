@@ -3,6 +3,7 @@
 # Laisser vide pour afficher « Sur devis ».
 # « inclus » : une ligne par tiret, en français puis en anglais.
 pole: design
+# La formule « mise_en_avant: true » a son haut en couleur et l'étiquette « Le plus choisi ».
 formules:
   - nom_fr: "Flyer ou affiche"
     nom_en: "Flyer or poster"
@@ -18,6 +19,7 @@ formules:
   - nom_fr: "Identité visuelle"
     nom_en: "Brand identity"
     prix: 250000
+    mise_en_avant: true
     inclus_fr:
       - "Logo et déclinaisons"
       - "Mini-charte graphique"

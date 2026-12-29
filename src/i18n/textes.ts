@@ -89,10 +89,10 @@ const fr = {
   tous: 'Tous',
   projet: 'Projet',
   bientotRealisations: 'Nos réalisations arrivent bientôt sur cette page.',
-  formulesTitre: 'Formules',
-  formulesTexte: 'Tarifs indicatifs : chaque devis est adapté à votre projet.',
   aPartirDe: 'À partir de',
   surDevis: 'Sur devis',
+  plusChoisi: 'Le plus choisi',
+  tarifsBandeau: 'TARIFS',
   devisTexte: 'Réponse sous 24 h. Vous pouvez aussi nous écrire directement sur WhatsApp.',
   formulaire: {
     nom: 'Nom',
@@ -120,24 +120,24 @@ const fr = {
   /** Bloc « Offres & actualités » (accueil) et « Promotions & offres de saison » (page Studio) */
   offres: {
     titre: 'Offres & actualités',
-    texte: 'Promotions du moment, offres de saison et nouveautés du studio.',
+    texte: 'Promotions du moment, offres de saison et nouveautés du studio, à réserver en ligne ou sur WhatsApp.',
+    /** Grand mot du bloc de l'accueil, suivi d'un point blanc */
+    grand: 'offres',
+    des: 'Dès',
+    prixBarre: 'Au lieu de',
+    point: 'Afficher l\'offre',
     toutes: 'Voir toutes les offres',
     precedent: 'Offre précédente',
     suivant: 'Offre suivante',
   },
   /** Bloc des avis de clients */
   temoignages: {
-    titre: 'Ils nous ont confié leurs projets,',
-    titreFin: 'ils en parlent.',
+    titre: 'ils en parlent.',
+    texte: 'Des mots sincères laissés par celles et ceux qui nous ont confié leurs plus beaux moments.',
     sousTitre: 'Ce que disent nos clients',
     via: 'Via',
     precedent: 'Avis précédent',
     suivant: 'Avis suivant',
-  },
-  /** Galerie de la page Studio */
-  galerieStudio: {
-    precedent: 'Photo précédente',
-    suivant: 'Photo suivante',
   },
   accueilPage: {
     poles: {
@@ -159,6 +159,10 @@ const fr = {
       texte: 'Portraits, événements, produits, corporate : de la préparation à la retouche.',
       texteCourt: 'Portraits, événements, produits, corporate : de la préparation à la retouche.',
       bouton2: 'Réserver un shooting',
+      /** Lien vers la page Studio, sous les boutons ; le prix vient de src/content/formules/studio.yaml */
+      studioTitre: 'Découvrir notre studio photo',
+      studioTexte: 'Fond cyclo, éclairage pro · dès',
+      parHeure: ' / h',
     },
     design: {
       titre: 'Des visuels qui font passer',
@@ -410,10 +414,10 @@ const en: typeof fr = {
   tous: 'All',
   projet: 'Project',
   bientotRealisations: 'Our work will be shown on this page soon.',
-  formulesTitre: 'Packages',
-  formulesTexte: 'Indicative prices: every quote is tailored to your project.',
   aPartirDe: 'From',
   surDevis: 'On quote',
+  plusChoisi: 'Most popular',
+  tarifsBandeau: 'PRICES',
   devisTexte: 'We reply within 24 hours. You can also message us directly on WhatsApp.',
   formulaire: {
     nom: 'Name',
@@ -439,22 +443,22 @@ const en: typeof fr = {
   },
   offres: {
     titre: 'Offers & news',
-    texte: 'Current promotions, seasonal offers and studio news.',
+    texte: 'Current promotions, seasonal offers and studio news, to book online or on WhatsApp.',
+    grand: 'offers',
+    des: 'From',
+    prixBarre: 'Instead of',
+    point: 'Show offer',
     toutes: 'See all offers',
     precedent: 'Previous offer',
     suivant: 'Next offer',
   },
   temoignages: {
-    titre: 'They trusted us with their projects,',
-    titreFin: 'here is what they say.',
+    titre: 'what they say.',
+    texte: 'Heartfelt words from the people who trusted us with their most precious moments.',
     sousTitre: 'What our clients say',
     via: 'On',
     precedent: 'Previous review',
     suivant: 'Next review',
-  },
-  galerieStudio: {
-    precedent: 'Previous photo',
-    suivant: 'Next photo',
   },
   accueilPage: {
     poles: {
@@ -476,6 +480,9 @@ const en: typeof fr = {
       texte: 'Portraits, events, products, corporate: from preparation to retouching.',
       texteCourt: 'Portraits, events, products, corporate: from preparation to retouching.',
       bouton2: 'Book a shoot',
+      studioTitre: 'Discover our photo studio',
+      studioTexte: 'Cyclorama, pro lighting · from',
+      parHeure: ' / h',
     },
     design: {
       titre: 'Visuals that get',
