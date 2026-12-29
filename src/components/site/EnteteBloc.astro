@@ -3,18 +3,29 @@
 interface Props {
   surtitre?: string;
   titre: string;
+  /** Téléphone : titre plus court, à la place de `titre` (facultatif) */
+  titreMobile?: string;
   texte?: string;
   /** Couleur du surtitre (variable CSS), par exemple var(--films-texte) */
   couleur?: string;
   /** Grand titre (40 px sur ordinateur), pour les blocs sombres */
   grand?: boolean;
 }
-const { surtitre, titre, texte, couleur = 'var(--ink)', grand = false } = Astro.props;
+const { surtitre, titre, titreMobile, texte, couleur = 'var(--ink)', grand = false } = Astro.props;
 ---
 
 <div class:list={['entete', { grand }]}>
   {surtitre && <span class="surtitre" style={`color: ${couleur}`}>{surtitre}</span>}
-  <h2>{titre}</h2>
+  {
+    titreMobile ? (
+      <h2>
+        <span class="ordi">{titre}</span>
+        <span class="mobile">{titreMobile}</span>
+      </h2>
+    ) : (
+      <h2>{titre}</h2>
+    )
+  }
   {texte && <p>{texte}</p>}
 </div>
 
