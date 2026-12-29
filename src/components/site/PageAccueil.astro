@@ -232,18 +232,20 @@ const projets = phares.map((r) => ({
   <!-- Offres & actualités : promotions et nouveautés (src/content/offres/offres.yaml) -->
   <OffresAccueil langue={langue} />
 
-  <!-- Avis de clients (src/content/temoignages/temoignages.yaml) -->
-  <Temoignages langue={langue} />
-
-  <!-- Fin de page : « Ils nous ont fait confiance » puis le devis sur téléphone ;
-       sur ordinateur, la maquette met le devis d'abord (voir .fin-de-page) -->
+  <!-- Fin de page, d'après les maquettes :
+       téléphone : « Ils nous ont fait confiance », avis de clients, puis devis ;
+       ordinateur : devis, avis de clients, puis « Ils nous ont fait confiance » (voir .fin-de-page) -->
   <div class="fin-de-page">
     <Confiance langue={langue} />
+
+    <!-- Avis de clients (src/content/temoignages/temoignages.yaml) -->
+    <Temoignages langue={langue} />
 
     <BlocDevis
       langue={langue}
       id="accueil"
       titre={a.devisTitre}
+      titreMobile={a.devisTitreMobile}
       texte={a.devisTexte}
       texteOrdi={a.devisTexteOrdi}
       garanties={a.devisGaranties}
@@ -255,12 +257,15 @@ const projets = phares.map((r) => ({
 </Site>
 
 <style>
-  /* Fin de page : sur ordinateur, « Ils nous ont fait confiance » passe après le devis (maquette) */
+  /* Fin de page : sur ordinateur, le devis passe en premier et « Ils nous ont fait confiance » en dernier (maquette) */
   .fin-de-page {
     display: flex;
     flex-direction: column;
   }
   @media (min-width: 1024px) {
+    .fin-de-page > :global(.devis) {
+      order: -1;
+    }
     .fin-de-page > :global(.confiance) {
       order: 1;
     }

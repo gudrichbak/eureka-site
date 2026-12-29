@@ -28,6 +28,8 @@ interface Props {
   envoyer?: string;
   /** Téléphone : le titre garde deux lignes de haut (pages pôles et Studio, maquettes) */
   titreHaut?: boolean;
+  /** Téléphone : titre plus court (facultatif) */
+  titreMobile?: string;
   /** Disposition sur ordinateur (voir plus haut). Par défaut : « centre » pour un pôle, sinon « cote ». */
   disposition?: 'centre' | 'carte' | 'cote';
   /** Ordinateur : texte plus long, à la place de `texte` */
@@ -38,6 +40,7 @@ interface Props {
 const {
   langue,
   titre,
+  titreMobile,
   texte,
   couleur,
   typeLabel,
@@ -64,7 +67,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
 <section class:list={['devis', disposition, { 'titre-haut': titreHaut }]} id="devis">
   <div class="encadre">
     <div class="gauche">
-      <EnteteBloc titre={titre} grand />
+      <EnteteBloc titre={titre} titreMobile={titreMobile} grand />
       {
         texteOrdi ? (
           <>
@@ -111,25 +114,22 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
             {types.map((type) => <option>{type}</option>)}
           </select>
         </div>
-        <!-- Lieu et date (Skypixel) : côte à côte, même sur téléphone (maquettes) -->
-        <div class:list={['options', { duo: lieu && date }]}>
-          {
-            lieu && (
-              <div>
-                <label for={`${id}-lieu`}>{f.lieu}</label>
-                <input id={`${id}-lieu`} name={f.lieu} type="text" />
-              </div>
-            )
-          }
-          {
-            date && (
-              <div>
-                <label for={`${id}-date`}>{f.date}</label>
-                <input id={`${id}-date`} name={f.date} type="date" />
-              </div>
-            )
-          }
-        </div>
+        {
+          lieu && (
+            <div>
+              <label for={`${id}-lieu`}>{f.lieu}</label>
+              <input id={`${id}-lieu`} name={f.lieu} type="text" />
+            </div>
+          )
+        }
+        {
+          date && (
+            <div>
+              <label for={`${id}-date`}>{f.date}</label>
+              <input id={`${id}-date`} name={f.date} type="date" />
+            </div>
+          )
+        }
       </div>
       <div>
         <label for={`${id}-msg`}>{f.message}</label>
@@ -218,15 +218,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     flex-direction: column;
     gap: var(--espace-3);
   }
-  /* Lieu et date : se rangent comme les autres champs ; côte à côte quand il y a les deux */
-  .options {
-    display: contents;
-  }
-  .options.duo {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
   label {
     display: block;
     margin-bottom: 6px;
@@ -311,10 +302,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
       grid-auto-columns: minmax(0, 1fr);
       grid-auto-flow: column;
       gap: 12px;
-    }
-    /* Skypixel : type, lieu et date sur une seule rangée de trois */
-    .centre .options.duo {
-      display: contents;
     }
     .centre .boutons {
       flex-direction: row;

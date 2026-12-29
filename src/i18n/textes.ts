@@ -205,6 +205,8 @@ const fr = {
     precedent: 'Projet précédent',
     suivant: 'Projet suivant',
     devisTitre: 'Un projet, un événement ?',
+    /** Téléphone : titre plus court (maquette) */
+    devisTitreMobile: 'Un projet ?',
     devisTexte: 'Réponse en moins de 24 h. Vous pouvez aussi nous écrire directement sur WhatsApp.',
     /** Ordinateur : texte plus long et deux garanties cochées (maquette) */
     devisTexteOrdi:
@@ -549,6 +551,7 @@ const en: typeof fr = {
     precedent: 'Previous project',
     suivant: 'Next project',
     devisTitre: 'A project, an event?',
+    devisTitreMobile: 'A project?',
     devisTexte: 'We reply within 24 hours. You can also message us directly on WhatsApp.',
     devisTexteOrdi:
       'Film, photos, design or drone: tell us about your project or event in a few words. We reply within 24 hours. You can also message us directly on WhatsApp.',

@@ -41,12 +41,14 @@ const galerie = [
 ---
 
 <Site langue={langue} page="studio">
-  <!-- Haut de page : photo du plateau sous un voile sombre, texte en bas à gauche, prix à droite -->
+  <!-- Haut de page : photo du plateau sous un voile sombre. Ordinateur : texte en bas à gauche, prix à droite ;
+       téléphone : titre et bouton centrés dans la hauteur -->
   <section class="heros">
     <Image class="remplit" style="--cadrage: 50% 40%" src={studioRetouche} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
     <span class="voile" aria-hidden="true"></span>
     <div class="heros-texte">
-      <span class="surtitre">{d.ouverture.surtitre}</span>
+      <!-- Téléphone : la maquette n'a plus de surtitre ni de prix dans le haut de page -->
+      <span class="surtitre ordi">{d.ouverture.surtitre}</span>
       <h1>
         {d.ouverture.titre}{' '}
         {
@@ -62,13 +64,6 @@ const galerie = [
       </h1>
       <div class="heros-boutons">
         <a class="action contour large" href="#devis">{d.ouverture.bouton_reserver}</a>
-      </div>
-      <!-- Téléphone : prix sous un filet (la maquette n'a plus « Lumières incluses ») -->
-      <div class="prix-mobile mobile">
-        <span class="prix-gauche">
-          <span>{d.ouverture.prix_avant}</span>
-          <strong>{prixHeure}<span>{d.ouverture.unite}</span></strong>
-        </span>
       </div>
     </div>
     <!-- Ordinateur : prix en bas à droite -->
@@ -204,7 +199,7 @@ const galerie = [
   /* ---------- Haut de page (téléphone) ---------- */
   .heros {
     position: relative;
-    height: 616px;
+    height: 579px;
     overflow: hidden;
     background: var(--ink);
     color: var(--blanc);
@@ -214,14 +209,17 @@ const galerie = [
     inset: 0;
     background: var(--voile-studio-mobile);
   }
+  /* Téléphone (maquette) : titre et bouton centrés dans la hauteur, sous l'en-tête */
   .heros-texte {
     position: absolute;
+    top: 64px;
     right: var(--marge);
-    bottom: 48px;
+    bottom: 0;
     left: var(--marge);
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    justify-content: center;
+    align-items: stretch;
     gap: 16px;
   }
   .heros .surtitre {
@@ -236,33 +234,6 @@ const galerie = [
   .or {
     color: var(--or-studio);
   }
-  .prix-mobile {
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px;
-    align-self: stretch;
-    padding-top: 14px;
-    border-top: 1px solid var(--blanc-20);
-  }
-  .prix-mobile:not(.ordi) {
-    display: flex;
-  }
-  .prix-gauche {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .prix-gauche > span {
-    color: var(--blanc-70);
-    font-size: 12px;
-  }
-  .prix-mobile strong {
-    font-size: 26px;
-    line-height: 30px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-  .prix-mobile strong span,
   .prix-ordi strong span {
     color: var(--blanc-70);
     font-size: 13px;
@@ -441,8 +412,11 @@ const galerie = [
       background: var(--voile-studio-ordi);
     }
     .heros-texte {
+      top: auto;
       right: auto;
       bottom: 120px;
+      justify-content: flex-start;
+      align-items: flex-start;
       left: var(--bord);
       gap: 22px;
       width: 640px;

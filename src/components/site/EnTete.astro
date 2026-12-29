@@ -5,7 +5,6 @@
 import { Image } from 'astro:assets';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { PAGES, POLES, type NomPage } from '../../i18n/pages';
-import { CONTACT } from '../../config';
 import logoBlanc from '../../assets/logos/eureka-blanc.png';
 import logoNoir from '../../assets/logos/eureka-noir.png';
 
@@ -124,7 +123,6 @@ const nomPage = page === 'mentions' ? t.menu : t.nav[page];
           </li>
         </ul>
         <a class="menu-devis" href={devis}>{t.devis}</a>
-        <p class="menu-contact">{CONTACT.telephones[0].affiche} · {CONTACT.email}</p>
       </nav>
     </details>
   </div>
@@ -142,15 +140,10 @@ const nomPage = page === 'mentions' ? t.menu : t.nav[page];
     padding: 0 12px 0 var(--marge);
     color: var(--blanc);
   }
+  /* Téléphone : logo de 74 px de large (maquettes) */
   .logo img {
-    width: 123px;
+    width: 73.89px;
     height: auto;
-  }
-  /* Très petits écrans (320 px) : logo un peu plus petit pour laisser la place au menu */
-  @media (max-width: 359px) {
-    .logo img {
-      width: 100px;
-    }
   }
   .poles,
   .devis {
@@ -255,13 +248,15 @@ const nomPage = page === 'mentions' ? t.menu : t.nav[page];
     justify-content: space-between;
     padding: 14px 0;
     border-bottom: 1px solid var(--sombre-ligne);
-    font-size: 26px;
+    font-size: 20px;
     line-height: 32px;
     font-weight: 400;
     letter-spacing: -0.01em;
   }
-  .menu a[aria-current] {
+  /* Page en cours : en gris et un peu plus grande (maquette) */
+  .menu li a[aria-current] {
     color: var(--gris-chapo);
+    font-size: 24px;
     font-weight: 600;
   }
   .pastille {
@@ -281,12 +276,6 @@ const nomPage = page === 'mentions' ? t.menu : t.nav[page];
     color: var(--noir);
     font-size: 15px;
     font-weight: 600;
-  }
-  .menu-contact {
-    margin: 20px 0 0;
-    font-size: 13px;
-    line-height: 20px;
-    color: var(--gris-chapo);
   }
 
   @media (min-width: 768px) {
