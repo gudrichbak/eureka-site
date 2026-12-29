@@ -5,15 +5,21 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-/** Un fichier par pôle dans src/content/formules/ : ses formules et leurs prix « à partir de ». */
+/** Un fichier par pôle dans src/content/formules/ : ses formules et leurs prix « à partir de ».
+ *  studio.yaml : les prix de location du studio (page Studio). */
 const formules = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/formules' }),
   schema: z.object({
-    pole: z.enum(['films', 'photos', 'design', 'skypixel']),
+    pole: z.enum(['films', 'photos', 'design', 'skypixel', 'studio']),
     formules: z.array(
       z.object({
         nom_fr: z.string(),
         nom_en: z.string(),
+        /** Phrase sous le nom (page Studio) */
+        texte_fr: z.string().optional(),
+        texte_en: z.string().optional(),
+        /** true : la formule s'affiche sur fond sombre (page Studio) */
+        mise_en_avant: z.boolean().default(false),
         /** En FCFA, chiffres seulement. Vide = « Sur devis » */
         prix: z.number().int().positive().nullable(),
         /** Ce qui est compris dans la formule : une ligne par tiret */
@@ -68,7 +74,8 @@ const pages = defineCollection({
 });
 
 /** Textes de la page À propos, un fichier par langue : src/content/pages/a-propos-fr.yaml et a-propos-en.yaml. */
-const bloc = { surtitre: z.string(), titre: z.string() };
+/** surtitre : facultatif, les maquettes n'en affichent plus pour Nos pôles et L'équipe */
+const bloc = { surtitre: z.string().optional(), titre: z.string() };
 const apropos = defineCollection({
   loader: glob({ pattern: 'a-propos-*.yaml', base: './src/content/pages' }),
   schema: z.object({
@@ -79,7 +86,6 @@ const apropos = defineCollection({
       titre: z.array(z.string()).min(1),
       texte: z.string(),
       /** Version plus courte du texte, affichée sur téléphone */
-      texte_court: z.string().optional(),
       bouton_contact: z.string(),
       bouton_poles: z.string(),
       visuel: z.string(),
@@ -163,4 +169,77 @@ const clients = defineCollection({
     }),
 });
 
-export const collections = { formules, realisations, pages, apropos, poles, clients };
+/** Couleurs des pastilles : celles des pôles */
+const couleur = z.enum(['films', 'photos', 'design', 'skypixel', 'store']);
+
+/** Offres et actualités : un seul fichier, src/content/offres/offres.yaml (accueil et page Studio). */
+const offres = defineCollection({
+  loader: file('src/content/offres/offres.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      ordre: z.number().int(),
+      accueil: z.boolean().default(false),
+      studio: z.boolean().default(false),
+      couleur,
+      image: image(),
+      cadrage: z.string().default('50% 50%'),
+      image_studio: image().optional(),
+      cadrage_studio: z.string().optional(),
+      lien: z.enum(['studio', 'films', 'photos', 'design', 'skypixel']),
+      devis: z.boolean().default(false),
+      badge_fr: z.string(),
+      badge_en: z.string(),
+      infos_fr: z.string(),
+      infos_en: z.string(),
+      titre_fr: z.string(),
+      titre_en: z.string(),
+      texte_fr: z.string(),
+      texte_en: z.string(),
+      bouton_fr: z.string(),
+      bouton_en: z.string(),
+    }),
+});
+
+/** Avis de clients : un seul fichier, src/content/temoignages/temoignages.yaml. */
+const temoignages = defineCollection({
+  loader: file('src/content/temoignages/temoignages.yaml'),
+  schema: z.object({
+    ordre: z.number().int(),
+    nom: z.string(),
+    initiales: z.string().max(3),
+    couleur,
+    reseau: z.string(),
+    texte_fr: z.string(),
+    texte_en: z.string(),
+  }),
+});
+
+/** Textes de la page Studio, un fichier par langue : src/content/pages/studio-fr.yaml et studio-en.yaml. */
+const element = z.object({ nom: z.string(), texte: z.string() });
+const studio = defineCollection({
+  loader: glob({ pattern: 'studio-*.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    langue: z.enum(['fr', 'en']),
+    ouverture: z.object({
+      titre: z.string(),
+      texte: z.string(),
+      bouton_reserver: z.string(),
+      bouton_galerie: z.string(),
+    }),
+    /** Bandeau sombre sous le haut de page : 4 atouts numérotés */
+    atouts: z.array(element).length(4),
+    usages: z.object({ titre: z.string(), liste: z.array(element).length(4) }),
+    /** Texte de remplacement des 3 photos, dans l'ordre */
+    galerie: z.object({ titre: z.string(), images: z.array(z.string()).length(3) }),
+    tarifs: z.object({ titre: z.string(), texte: z.string() }),
+    offres: z.object({ titre: z.string(), texte: z.string() }),
+    devis: z.object({
+      titre: z.string(),
+      type: z.string(),
+      types: z.array(z.string()).min(1),
+      envoyer: z.string(),
+    }),
+  }),
+});
+
+export const collections = { formules, realisations, pages, apropos, poles, clients, offres, temoignages, studio };

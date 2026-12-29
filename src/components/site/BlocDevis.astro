@@ -21,6 +21,10 @@ interface Props {
   date?: boolean;
   /** Préfixe unique des champs, pour les étiquettes */
   id: string;
+  /** Texte du bouton d'envoi, si différent de « Envoyer la demande » */
+  envoyer?: string;
+  /** Téléphone : le titre garde deux lignes de haut (pages pôles et Studio, maquettes) */
+  titreHaut?: boolean;
 }
 const {
   langue,
@@ -32,16 +36,19 @@ const {
   lieu = false,
   date = false,
   id,
+  envoyer,
+  titreHaut = Boolean(couleur),
 } = Astro.props;
 const t = TEXTES[langue];
 const f = t.formulaire;
 // Nom du formulaire dans l'e-mail reçu par Eureka (toujours en français)
-const page = id === 'accueil' ? 'Accueil' : TEXTES.fr.nav[id as keyof typeof TEXTES.fr.nav] ?? id;
+const page =
+  id === 'accueil' ? 'Accueil' : TEXTES.fr.nav[id as keyof typeof TEXTES.fr.nav] ?? id.charAt(0).toUpperCase() + id.slice(1);
 const formulaire = `${TEXTES.fr.formulaire.objet} - ${page}`;
 const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} - ${titre}`)}`;
 ---
 
-<section class:list={['devis', { pole: couleur }]} id="devis">
+<section class:list={['devis', { pole: couleur, 'titre-haut': titreHaut }]} id="devis">
   <div class="gauche">
     <EnteteBloc titre={titre} grand />
     <p class="texte">{texte}</p>
@@ -89,7 +96,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
       <textarea id={`${id}-msg`} name={f.message} rows="4"></textarea>
     </div>
     <button type="submit" class="action envoyer">
-      {f.envoyer}
+      {envoyer ?? f.envoyer}
       <Icone nom="fleche" />
     </button>
     <RetourFormulaire langue={langue} formulaire={formulaire} />
@@ -105,9 +112,9 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     background: var(--gris-clair);
     color: var(--ink);
   }
-  /* Pages pôles, téléphone : le titre garde deux lignes de haut, comme sur la maquette */
+  /* Pages pôles et Studio, téléphone : le titre garde deux lignes de haut, comme sur la maquette */
   @media (max-width: 1023px) {
-    .pole .gauche :global(h2) {
+    .titre-haut .gauche :global(h2) {
       min-height: 70px;
     }
   }

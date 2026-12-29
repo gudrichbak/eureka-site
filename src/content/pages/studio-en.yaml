@@ -1,0 +1,60 @@
+# Studio page texts, in English. French version: studio-fr.yaml.
+# Hire prices are in src/content/formules/studio.yaml; offers in src/content/offres/offres.yaml.
+langue: en
+
+ouverture:
+  titre: A set designed for your images.
+  texte: "Cyclorama, professional lighting and coloured moods: a fully equipped space for your photo shoots, your video shoots and your social media content."
+  bouton_reserver: Book the studio
+  bouton_galerie: See the studio
+
+atouts:
+  - nom: Cyclorama
+    texte: A seamless white backdrop for clean images, with no edges.
+  - nom: Pro lighting
+    texte: Softboxes, beauty dish and adjustable spotlights.
+  - nom: Coloured moods
+    texte: RGB lights for red, blue or neon looks.
+  - nom: On-site retouching
+    texte: A retouching station to approve the images with you.
+
+usages:
+  titre: One space, a thousand images
+  liste:
+    - nom: Portraits & fashion
+      texte: Portfolio, professional portrait, lookbook.
+    - nom: Products
+      texte: Packshots and e-commerce visuals.
+    - nom: Music videos & social
+      texte: Reels, TikTok, music videos.
+    - nom: Interviews
+      texte: Corporate videos and filmed podcasts.
+
+galerie:
+  titre: The studio in pictures
+  images:
+    - Set, lighting and retouching station
+    - Cyclorama and softbox
+    - The studio set during a shoot
+
+tarifs:
+  titre: Book the studio
+  texte: "Lighting included. Eureka photographer option: +20,000 FCFA / h. Tailored quotes for productions."
+
+offres:
+  titre: Promotions & seasonal offers
+  texte: Limited-time offers, to book directly online or on WhatsApp.
+
+devis:
+  titre: Book the studio
+  type: Type of session
+  types:
+    - Studio hire (1 hour)
+    - Studio hire (half day)
+    - Studio hire (full day)
+    - Studio shoot with a photographer
+    - On location
+    - Event
+    - Product
+    - Corporate
+  envoyer: Send the booking

@@ -44,13 +44,14 @@ const reseaux = RESEAUX;
         <span style="background: var(--skypixel)"></span>
         <span style="background: var(--store)"></span>
       </span>
-      <p>{haut.sousTitre}</p>
+      <p>
+        {haut.sousTitre.split('\n').map((ligne, i) => (i > 0 ? [<br class="ordi" />, ' ', ligne] : ligne))}
+      </p>
     </div>
   </section>
 
   <section class="bloc" id="coordonnees">
     <div class="titre-bloc">
-      <span class="surtitre ordi">{c.coordonneesSurtitre}</span>
       <h2>{c.coordonneesTitre}</h2>
     </div>
     <div class="colonnes">
@@ -216,13 +217,6 @@ const reseaux = RESEAUX;
     align-items: center;
     gap: 10px;
     text-align: center;
-  }
-  .surtitre {
-    color: var(--etiquette);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
   .titre-bloc h2 {
     font-size: 28px;

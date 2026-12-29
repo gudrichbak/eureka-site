@@ -1,0 +1,228 @@
+---
+// Avis de clients : « Ils nous ont confié leurs projets, ils en parlent. » (accueil et page Studio).
+// Les avis se modifient dans src/content/temoignages/temoignages.yaml.
+// Ordinateur : colonne de 220 px à gauche (guillemets, phrase, flèches), bulles de 300 px.
+// Téléphone : guillemets et flèches de 40 px sur une ligne, bulles de 280 px qu'on fait glisser.
+import { getCollection } from 'astro:content';
+import Fleches from './Fleches.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+
+interface Props {
+  langue: Langue;
+}
+const { langue } = Astro.props;
+const t = TEXTES[langue].temoignages;
+const avis = (await getCollection('temoignages')).sort((a, b) => a.data.ordre - b.data.ordre).map(({ data: a }) => a);
+const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33C42 14 51 3 69 0l3 7c-10 3-15 9-15 18h13v31z';
+---
+
+<section class="temoignages" id="temoignages" data-defilement>
+  <h2>
+    {t.titre}<br />
+    <strong>{t.titreFin}</strong>
+  </h2>
+  <div class="corps">
+    <div class="cote">
+      <svg class="guillemets" viewBox="0 0 72 56" aria-hidden="true"><path d={guillemets}></path></svg>
+      <p class="sous-titre">{t.sousTitre}</p>
+      <Fleches precedent={t.precedent} suivant={t.suivant} petites />
+    </div>
+    <div class="piste" data-piste tabindex="0" role="region" aria-label={t.sousTitre}>
+      {
+        avis.map((a) => (
+          <figure>
+            <div class="bulle">
+              <blockquote>{langue === 'fr' ? `«\u00a0${a.texte_fr}\u00a0»` : `“${a.texte_en}”`}</blockquote>
+              <span class="pointe" aria-hidden="true" />
+            </div>
+            <figcaption>
+              <span class="pastille" style={`--pastille: var(--${a.couleur}-texte)`} aria-hidden="true">
+                {a.initiales}
+              </span>
+              <span class="qui">
+                <strong>{a.nom}</strong>
+                <span>
+                  {t.via} {a.reseau}
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/defilement';
+</script>
+
+<style>
+  .temoignages {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow: hidden;
+    padding: 56px 0 56px var(--marge);
+    background: var(--gris-clair);
+  }
+  h2 {
+    padding-right: var(--marge);
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+  h2 strong {
+    font-weight: 700;
+  }
+  .corps {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  /* Téléphone : guillemets à gauche, commandes à droite, sur une ligne */
+  .cote {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-right: var(--marge);
+  }
+  .guillemets {
+    width: 56px;
+    height: 44px;
+    fill: var(--gris-guillemet);
+  }
+  .sous-titre {
+    display: none;
+  }
+  .piste {
+    display: flex;
+    gap: 14px;
+    padding-right: var(--marge);
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  figure {
+    display: flex;
+    flex: 0 0 280px;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .bulle {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 170px;
+    padding: 22px;
+    border-radius: 18px;
+    background: var(--blanc);
+  }
+  blockquote {
+    margin: 0;
+    color: var(--texte-avis);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .pointe {
+    position: absolute;
+    bottom: -10px;
+    left: 28px;
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    background: var(--blanc);
+    transform: rotate(45deg);
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 12px;
+  }
+  .pastille {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--pastille);
+    color: var(--blanc);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .qui {
+    display: flex;
+    flex-direction: column;
+  }
+  .qui strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .qui span {
+    color: var(--etiquette);
+    font-size: 12px;
+  }
+
+  @media (min-width: 1024px) {
+    .temoignages {
+      gap: 56px;
+      padding: 48px 0 96px calc(96px + max(0px, (100% - 1280px) / 2));
+    }
+    h2 {
+      padding-right: calc(96px + max(0px, (100% - 1280px) / 2));
+      font-size: 44px;
+      line-height: 52px;
+      letter-spacing: -0.02em;
+    }
+    .corps {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 56px;
+    }
+    .cote {
+      flex: 0 0 220px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 22px;
+      padding-top: 6px;
+      padding-right: 0;
+    }
+    .guillemets {
+      width: 72px;
+      height: 56px;
+    }
+    .sous-titre {
+      display: block;
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 500;
+    }
+    .piste {
+      flex: 1;
+      gap: 20px;
+      min-width: 0;
+      padding-right: 0;
+      padding-bottom: 0;
+    }
+    figure {
+      flex-basis: 300px;
+    }
+    .bulle {
+      min-height: 200px;
+      padding: 28px;
+    }
+    blockquote {
+      font-size: 15px;
+      line-height: 24px;
+    }
+  }
+</style>

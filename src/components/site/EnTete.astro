@@ -17,9 +17,9 @@ const t = TEXTES[langue];
 const autre = autreLangue(langue);
 const devis = PAGES.contact[langue] + '#message';
 // Pages au haut clair, d'après les maquettes
-const clair = ['accueil', 'photos', 'design', 'skypixel', 'store', 'contact'].includes(page);
-// Contact : le haut est bordeaux, l'en-tête garde donc un fond blanc pour rester lisible (maquette)
-const fondBlanc = page === 'contact';
+const clair = ['accueil', 'photos', 'design', 'skypixel', 'store', 'contact', 'studio'].includes(page);
+// Contact (haut bordeaux) et Studio (haut sombre) : l'en-tête garde un fond blanc pour rester lisible (maquettes)
+const fondBlanc = page === 'contact' || page === 'studio';
 ---
 
 <header class:list={{ clair, 'fond-blanc': fondBlanc }}>

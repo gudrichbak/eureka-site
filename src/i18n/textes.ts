@@ -69,13 +69,10 @@ const fr = {
   // Hauts de page clairs des pôles Photos, Design et Skypixel
   heros: {
     photos: {
-      surtitre: 'Studio & extérieur',
       presentation: 'Présentation',
       texte:
         'Studio, extérieur, événements, produits et portraits. Une équipe de photographes à Brazzaville, de la préparation à la retouche.',
-      boutonCourt: 'Réserver',
     },
-    design: { etiquette: 'Identités · Print · Digital' },
     skypixel: {
       titre: 'Votre projet',
       titreFin: 'vu du ciel',
@@ -120,6 +117,28 @@ const fr = {
     intro: 'Bonjour Eureka, je viens de remplir le formulaire du site :',
     piege: 'Ne pas remplir ce champ',
   },
+  /** Bloc « Offres & actualités » (accueil) et « Promotions & offres de saison » (page Studio) */
+  offres: {
+    titre: 'Offres & actualités',
+    texte: 'Promotions du moment, offres de saison et nouveautés du studio.',
+    toutes: 'Voir toutes les offres',
+    precedent: 'Offre précédente',
+    suivant: 'Offre suivante',
+  },
+  /** Bloc des avis de clients */
+  temoignages: {
+    titre: 'Ils nous ont confié leurs projets,',
+    titreFin: 'ils en parlent.',
+    sousTitre: 'Ce que disent nos clients',
+    via: 'Via',
+    precedent: 'Avis précédent',
+    suivant: 'Avis suivant',
+  },
+  /** Galerie de la page Studio */
+  galerieStudio: {
+    precedent: 'Photo précédente',
+    suivant: 'Photo suivante',
+  },
   accueilPage: {
     poles: {
       films: 'Films, courts-métrages, reels, publicités',
@@ -134,7 +153,7 @@ const fr = {
     signature: 'Eureka · Brazzaville',
     bientotCourt: 'Bientôt',
     herosTitre: 'Nous donnons vie à vos histoires, à vos événements, à vos marques.',
-    herosTexte: 'Films, photos, design, drone et matériel : cinq pôles, une seule équipe à Brazzaville.',
+    herosTexte: 'Films, photos, design, drone et matériel',
     photos: {
       titre: 'Studio & extérieur',
       texte: 'Portraits, événements, produits, corporate : de la préparation à la retouche.',
@@ -150,7 +169,7 @@ const fr = {
       tuiles: ['Apps & sites', 'Flyers & affiches', 'Livres & édition'],
     },
     store: {
-      titre: 'Boutique en ligne pour Matériel audiovisuel et photo',
+      titre: 'Boutique en ligne pour Matériel audiovisuel',
       texte: 'Caméras, objectifs, drones, éclairage, audio : tout pour créer, bientôt à Brazzaville.',
       boutonCourt: 'Être prévenu',
     },
@@ -184,7 +203,6 @@ const fr = {
     maintenantTexte: 'Écrivez-nous : nous pouvons étudier votre demande.',
   },
   contactPage: {
-    coordonneesSurtitre: 'Coordonnées',
     coordonneesTitre: 'Nous joindre directement',
     visite: 'Nous rendre visite',
     visiteTexte: 'Studio sur rendez-vous. Tournages partout au Congo.',
@@ -273,7 +291,8 @@ const fr = {
     contact: {
       surtitre: 'Contact',
       titre: 'Parlons-en',
-      sousTitre: 'Un projet, un événement, une marque à faire vivre ? Écrivez-nous, nous répondons sous 24 h.',
+      // Le « \n » marque le retour à la ligne de la maquette ordinateur
+      sousTitre: 'Un projet, un événement, une marque à faire vivre ?\nÉcrivez-nous, nous répondons sous 24 h.',
       bouton1: 'Écrire sur WhatsApp',
       bouton2: 'Envoyer un message',
       titrePage: 'Contact - Eureka',
@@ -296,6 +315,15 @@ const fr = {
       bouton2: '',
       titrePage: 'Mentions légales - Eureka',
       description: 'Mentions légales du site eureka-cg.com.',
+    },
+    studio: {
+      surtitre: '',
+      titre: 'Studio',
+      sousTitre: '',
+      bouton1: '',
+      bouton2: '',
+      titrePage: 'Studio photo et vidéo - Eureka',
+      description: 'Location du studio Eureka à Brazzaville : fond cyclo, éclairage professionnel et ambiances colorées, dès 15 000 FCFA de l\'heure.',
     },
   },
 };
@@ -362,13 +390,10 @@ const en: typeof fr = {
   // Light page tops for Photos, Design and Skypixel
   heros: {
     photos: {
-      surtitre: 'Studio & on location',
       presentation: 'About',
       texte:
         'Studio, on location, events, products and portraits. A team of photographers in Brazzaville, from preparation to retouching.',
-      boutonCourt: 'Book',
     },
-    design: { etiquette: 'Identities · Print · Digital' },
     skypixel: {
       titre: 'Your project',
       titreFin: 'seen from the sky',
@@ -412,6 +437,25 @@ const en: typeof fr = {
     intro: 'Hello Eureka, I just filled in the form on your website:',
     piege: 'Leave this field empty',
   },
+  offres: {
+    titre: 'Offers & news',
+    texte: 'Current promotions, seasonal offers and studio news.',
+    toutes: 'See all offers',
+    precedent: 'Previous offer',
+    suivant: 'Next offer',
+  },
+  temoignages: {
+    titre: 'They trusted us with their projects,',
+    titreFin: 'here is what they say.',
+    sousTitre: 'What our clients say',
+    via: 'On',
+    precedent: 'Previous review',
+    suivant: 'Next review',
+  },
+  galerieStudio: {
+    precedent: 'Previous photo',
+    suivant: 'Next photo',
+  },
   accueilPage: {
     poles: {
       films: 'Films, short films, reels, commercials',
@@ -426,7 +470,7 @@ const en: typeof fr = {
     signature: 'Eureka · Brazzaville',
     bientotCourt: 'Soon',
     herosTitre: 'We bring your stories, your events and your brands to life.',
-    herosTexte: 'Films, photos, design, drone and gear: five divisions, one team in Brazzaville.',
+    herosTexte: 'Films, photos, design, drone and gear',
     photos: {
       titre: 'Studio & on location',
       texte: 'Portraits, events, products, corporate: from preparation to retouching.',
@@ -442,7 +486,7 @@ const en: typeof fr = {
       tuiles: ['Apps & websites', 'Flyers & posters', 'Books & publishing'],
     },
     store: {
-      titre: 'Online shop for audiovisual and photo gear',
+      titre: 'Online shop for audiovisual gear',
       texte: 'Cameras, lenses, drones, lighting, audio: everything you need to create, soon in Brazzaville.',
       boutonCourt: 'Notify me',
     },
@@ -476,7 +520,6 @@ const en: typeof fr = {
     maintenantTexte: 'Message us: we can look into your request.',
   },
   contactPage: {
-    coordonneesSurtitre: 'Contact details',
     coordonneesTitre: 'Reach us directly',
     visite: 'Visit us',
     visiteTexte: 'Studio by appointment. Shoots anywhere in Congo.',
@@ -563,7 +606,7 @@ const en: typeof fr = {
     contact: {
       surtitre: 'Contact',
       titre: "Let's talk",
-      sousTitre: 'A project, an event, a brand to bring to life? Write to us, we reply within 24 hours.',
+      sousTitre: 'A project, an event, a brand to bring to life?\nWrite to us, we reply within 24 hours.',
       bouton1: 'Message us on WhatsApp',
       bouton2: 'Send a message',
       titrePage: 'Contact - Eureka',
@@ -586,6 +629,15 @@ const en: typeof fr = {
       bouton2: '',
       titrePage: 'Legal notice - Eureka',
       description: 'Legal notice for the eureka-cg.com website.',
+    },
+    studio: {
+      surtitre: '',
+      titre: 'Studio',
+      sousTitre: '',
+      bouton1: '',
+      bouton2: '',
+      titrePage: 'Photo and video studio - Eureka',
+      description: 'Hire the Eureka studio in Brazzaville: cyclorama, professional lighting and coloured moods, from 15,000 FCFA per hour.',
     },
   },
 };

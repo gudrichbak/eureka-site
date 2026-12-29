@@ -9,10 +9,12 @@ import Site from '../../layouts/Site.astro';
 import BlocDevis from './BlocDevis.astro';
 import Carrousel from './Carrousel.astro';
 import Confiance from './Confiance.astro';
+import Offres from './Offres.astro';
+import Temoignages from './Temoignages.astro';
 import Video from './Video.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import { PAGES, POLES } from '../../i18n/pages';
-import { CONTACT, VIDEOS } from '../../config';
+import { VIDEOS } from '../../config';
 import logoFilms from '../../assets/logos/films-blanc.png';
 import logoPhotos from '../../assets/logos/photos-blanc.png';
 import logoDesign from '../../assets/logos/design-couleur.png';
@@ -62,7 +64,6 @@ const projets = phares.map((r) => ({
   contenir: r.data.contenir,
 }));
 
-const [tel1] = CONTACT.telephones;
 ---
 
 <Site langue={langue} page="accueil">
@@ -162,10 +163,10 @@ const [tel1] = CONTACT.telephones;
         <span class="barre"><span></span></span>
         <span class="compte"><span>1</span><span class="actif">2</span><span>3</span><span>4</span></span>
       </div>
-      <p class="pos design-titre ordi" style="--x: 110; --y: 600; --w: 180; --mx: 20; --my: 530; --mw: 350">
+      <p class="pos design-titre" style="--x: 110; --y: 600; --w: 180; --mx: 20; --my: 536; --mw: 350">
         {a.design.titre} <span>{a.design.titreFin}</span>
       </p>
-      <p class="pos design-texte" style="--x: 440; --y: 604; --w: 300; --mx: 20; --my: 582; --mw: 350">{a.design.texte}</p>
+      <p class="pos design-texte" style="--x: 440; --y: 604; --w: 300; --mx: 20; --my: 590; --mw: 350">{a.design.texte}</p>
       <a class="pos action violet ordi" style="--x: 950; --y: 610; --w: 220" href={lien('design', '#realisations')}>{t.pages.design.bouton1}</a>
       <div class="pos duo mobile" style="--mx: 20; --mb: 36; --mw: 350">
         <a class="action violet" href={lien('design', '#realisations')}>{t.pages.design.bouton1}</a>
@@ -193,19 +194,14 @@ const [tel1] = CONTACT.telephones;
   <!-- Store : bandeau « Bientôt disponible » -->
   <section class="plan store">
     <div class="cadre" style="--haut: 424; --mhaut: 440">
-      <div class="pos store-haut" style="--x: 200; --y: 36; --r: 48; --mx: 20; --my: 32; --mr: 20">
-        <h2><Image class="store-logo" src={logoStore} alt="Eureka Store" width={268} /></h2>
-        <p class="store-contact ordi">
-          <a href={`tel:${tel1.lien}`}>{tel1.affiche}</a>
-          <span aria-hidden="true">/</span>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-        </p>
+      <div class="pos store-haut" style="--x: 0; --y: 28; --w: 1280; --mx: 20; --my: 32; --mw: 350">
+        <h2><Image class="store-logo" src={logoStore} alt="Eureka Store" width={498} /></h2>
       </div>
-      <p class="pos store-titre" style="--x: 0; --y: 140; --w: 1280; --mx: 20; --my: 124; --mw: 350">{a.store.titre}</p>
-      <p class="pos store-bientot" style="--x: 0; --y: 196; --w: 1280; --mx: 20; --my: 196; --mw: 350" aria-hidden="true">
+      <p class="pos store-titre" style="--x: 0; --y: 150; --w: 1280; --mx: 20; --my: 96; --mw: 350">{a.store.titre}</p>
+      <p class="pos store-bientot" style="--x: 0; --y: 204; --w: 1280; --mx: 20; --my: 196; --mw: 350" aria-hidden="true">
         {a.bientot.split(' ').map((mot) => <span>{mot}</span>)}
       </p>
-      <div class="pos store-boutons" style="--x: 360; --y: 328; --w: 560; --mx: 20; --mb: 36; --mw: 350">
+      <div class="pos store-boutons" style="--x: 0; --y: 324; --w: 1280; --mx: 20; --mb: 36; --mw: 350">
         <a class="action vert" href={lien('store', '#notif')}>{t.pages.store.bouton1}</a>
         <a class="action ligne" href={lien('store')}>{a.enSavoirPlus}</a>
       </div>
@@ -220,6 +216,12 @@ const [tel1] = CONTACT.telephones;
     precedent={a.precedent}
     suivant={a.suivant}
   />
+
+  <!-- Offres & actualités : promotions et nouveautés (src/content/offres/offres.yaml) -->
+  <Offres langue={langue} page="accueil" id="a-la-une" titre={t.offres.titre} texte={t.offres.texte} />
+
+  <!-- Avis de clients (src/content/temoignages/temoignages.yaml) -->
+  <Temoignages langue={langue} />
 
   <Confiance langue={langue} />
 
@@ -575,17 +577,6 @@ const [tel1] = CONTACT.telephones;
     width: calc(115 * var(--u));
     height: calc(48 * var(--u));
   }
-  .store-contact {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 12px;
-    line-height: 18px;
-    font-weight: 600;
-  }
-  .store-contact span {
-    color: var(--gris-sur-sombre);
-  }
   .store-titre {
     font-size: calc(22 * var(--u));
     line-height: calc(28 * var(--u));
@@ -732,16 +723,11 @@ const [tel1] = CONTACT.telephones;
     }
 
     .store-haut {
-      flex-direction: row;
       align-items: center;
-      justify-content: space-between;
     }
     .store-haut :global(.store-logo) {
-      width: calc(134 * var(--u));
-      height: calc(56 * var(--u));
-    }
-    .store-contact {
-      font-size: 13px;
+      width: calc(249 * var(--u));
+      height: calc(104 * var(--u));
     }
     .store-titre {
       font-size: calc(28 * var(--u));
@@ -756,7 +742,9 @@ const [tel1] = CONTACT.telephones;
       line-height: 1;
     }
     .store-boutons {
+      justify-content: center;
       gap: 12px;
+      margin-top: 8px;
     }
     .store-boutons .action {
       flex: none;

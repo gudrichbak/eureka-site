@@ -8,13 +8,12 @@ ouverture:
     - Eureka,
     - more than creation
   texte: "Films, photos, design, drone footage and gear: we bring your stories, your events and your brands to life."
-  texte_court: "Films, photos, design, drone and gear: we bring your stories, your events and your brands to life."
   bouton_contact: Let's work together
   bouton_poles: Discover our divisions
   visuel: The Eureka team on set
 
 histoire:
-  titre: A creative agency
+  titre: Creative studio
   paragraphes:
     - "Eureka was born from a simple belief: every story, every event and every brand deserves images that live up to its ambitions and to international standards."
     - The agency now brings together directors, photographers, designers and drone pilots who share the same commitment to quality.
@@ -47,7 +46,6 @@ guide:
       texte: Deadlines met and a single contact for the whole project.
 
 poles:
-  surtitre: Our divisions
   titre: Five crafts, one team
   texte: Each division has its own expertise. Together, they cover everything your project needs, from idea to release.
   decouvrir: Discover
@@ -70,7 +68,6 @@ methode:
       texte: Editing, retouching, formats suited to each channel, on time.
 
 equipe:
-  surtitre: The team
   titre: The faces behind Eureka
   texte: "Two co-founders, one ambition: putting Congolese creativity in the spotlight."
   membres:

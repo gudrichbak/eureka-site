@@ -1,0 +1,70 @@
+# Avis de clients : bloc « Ils nous ont confié leurs projets, ils en parlent » (accueil et page Studio).
+# - ordre : place dans le carrousel (1 = premier)
+# - initiales : les lettres dans la pastille ronde
+# - couleur : couleur de la pastille (films, photos, design, skypixel ou store)
+# - reseau : où l'avis a été laissé (Facebook, TikTok, Instagram, Google...)
+# - texte_fr : l'avis tel qu'écrit par le client ; texte_en : sa traduction
+- id: nolvin
+  ordre: 1
+  nom: Nolvin C. S.
+  initiales: NC
+  couleur: films
+  reseau: Facebook
+  texte_fr: Merci au meilleur photographe de sa génération.
+  texte_en: Thanks to the best photographer of his generation.
+- id: zizila
+  ordre: 2
+  nom: Zizila R.
+  initiales: ZR
+  couleur: photos
+  reseau: Facebook
+  texte_fr: Forcément, je ferai partie des mariés un de ces jours. Ton travail est tellement soigné.
+  texte_en: One of these days I'll definitely be one of the newlyweds. Your work is so polished.
+- id: moon
+  ordre: 3
+  nom: Moon V. C.
+  initiales: MV
+  couleur: design
+  reseau: Facebook
+  texte_fr: Bon boulot. Le rendu est juste magnifique.
+  texte_en: Great job. The result is just beautiful.
+- id: loic
+  ordre: 4
+  nom: Loïc M.
+  initiales: LM
+  couleur: skypixel
+  reseau: Facebook
+  texte_fr: J'aimerais prendre rendez-vous, ces photos sont trop magnifiques.
+  texte_en: I'd like to book an appointment, these photos are so beautiful.
+- id: vick
+  ordre: 5
+  nom: Vick É.
+  initiales: VÉ
+  couleur: store
+  reseau: Facebook
+  texte_fr: J'ai reconnu ta touche personnelle bien avant, et sans avoir vu ce post.
+  texte_en: I recognised your personal touch long before, without even seeing this post.
+- id: frarde
+  ordre: 6
+  nom: Frarde M.
+  initiales: FM
+  couleur: films
+  reseau: TikTok
+  texte_fr: Il y a trop d'aura sur ces images, j'adore.
+  texte_en: These images have so much aura, I love them.
+- id: juju
+  ordre: 7
+  nom: Juju
+  initiales: J
+  couleur: photos
+  reseau: TikTok
+  texte_fr: Le travail est incroyable, wow.
+  texte_en: The work is incredible, wow.
+- id: enel
+  ordre: 8
+  nom: Enel B.
+  initiales: EB
+  couleur: design
+  reseau: Facebook
+  texte_fr: Visuel et esthétique ouf.
+  texte_en: Amazing visuals and look.

@@ -17,8 +17,8 @@ interface Props {
 const { langue, page } = Astro.props;
 const t = TEXTES[langue];
 const textes = t.pages[page];
-// Bouton WhatsApp flottant : sur l'accueil et les pages pôles, comme sur les maquettes mobiles
-const avecWhatsApp = ['accueil', 'films', 'photos', 'design', 'skypixel'].includes(page);
+// Bouton WhatsApp flottant : sur l'accueil, les pages pôles et le Studio, comme sur les maquettes mobiles
+const avecWhatsApp = ['accueil', 'films', 'photos', 'design', 'skypixel', 'studio'].includes(page);
 ---
 
 <Base langue={langue} titre={textes.titrePage} description={textes.description} versions={PAGES[page]}>
