@@ -235,6 +235,8 @@ const studio = defineCollection({
       titre: z.string(),
       /** Fin du titre, en couleur dorée */
       titre_fin: z.string(),
+      /** Téléphone : fin du titre plus courte (facultatif) */
+      titre_fin_mobile: z.string().optional(),
       prix_avant: z.string(),
       prix_apres: z.string(),
       unite: z.string(),

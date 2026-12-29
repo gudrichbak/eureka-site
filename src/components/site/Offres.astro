@@ -82,11 +82,8 @@ const offres = (await getCollection('offres', (o) => o.data[page]))
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding: 48px 0 48px var(--marge);
+    padding: 20px 0 20px var(--marge);
     background: var(--blanc);
-  }
-  .studio {
-    padding-block: 56px;
   }
   .haut {
     padding-right: var(--marge);
@@ -206,10 +203,7 @@ const offres = (await getCollection('offres', (o) => o.data[page]))
   @media (min-width: 1024px) {
     .offres {
       gap: 36px;
-      padding: 80px calc(48px + max(0px, (100% - 1280px) / 2));
-    }
-    .studio {
-      padding-block: 96px;
+      padding: 48px calc(48px + max(0px, (100% - 1280px) / 2));
     }
     .haut {
       display: flex;

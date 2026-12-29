@@ -4,7 +4,8 @@
 // Téléphone et tablette : logo, langue, bouton Menu. Ordinateur (1024 px et plus) : menu des pôles au centre.
 import { Image } from 'astro:assets';
 import { TEXTES, type Langue } from '../../i18n/textes';
-import { PAGES, POLES, autreLangue, type NomPage } from '../../i18n/pages';
+import { PAGES, POLES, type NomPage } from '../../i18n/pages';
+import { CONTACT } from '../../config';
 import logoBlanc from '../../assets/logos/eureka-blanc.png';
 import logoNoir from '../../assets/logos/eureka-noir.png';
 
@@ -14,16 +15,31 @@ interface Props {
 }
 const { langue, page } = Astro.props;
 const t = TEXTES[langue];
-const autre = autreLangue(langue);
 const devis = PAGES.contact[langue] + '#message';
 // Pages au haut clair, d'après les maquettes
 const clair = ['accueil', 'photos', 'design', 'skypixel', 'store', 'contact', 'studio'].includes(page);
 // Contact (haut bordeaux) et Studio (haut sombre) : l'en-tête garde un fond blanc pour rester lisible (maquettes).
 // Sur ordinateur, toutes les pages ont l'en-tête blanc (voir le CSS plus bas).
-const fondBlanc = page === 'contact' || page === 'studio';
+// Nouvelles maquettes mobiles : fond blanc aussi sur l'accueil, Photos, Design et Store (Skypixel reste transparent).
+const fondBlanc = ['accueil', 'photos', 'design', 'store', 'contact', 'studio'].includes(page);
+// Téléphone : la langue choisie et le bouton du menu prennent la couleur de la page (maquettes)
+const COULEURS: Partial<Record<NomPage, string>> = {
+  films: 'var(--films)',
+  photos: 'var(--photos-texte)',
+  studio: 'var(--photos-texte)',
+  design: 'var(--design)',
+  skypixel: 'var(--skypixel-texte)',
+  store: 'var(--store)',
+  apropos: 'var(--blanc)',
+};
+const couleur = COULEURS[page] ?? 'var(--ink)';
+// Sur fond blanc (À propos), le texte posé sur la couleur devient noir
+const surCouleur = page === 'apropos' ? 'var(--ink)' : 'var(--blanc)';
+// Nom de la page dans le bouton du menu (les mentions légales gardent « Menu », trop long)
+const nomPage = page === 'mentions' ? t.menu : t.nav[page];
 ---
 
-<header class:list={{ clair, 'fond-blanc': fondBlanc }}>
+<header class:list={{ clair, 'fond-blanc': fondBlanc }} style={`--page: ${couleur}; --sur-page: ${surCouleur}`}>
   <a href={PAGES.accueil[langue]} class="logo" aria-label={t.accueil}>
     {
       clair ? (
@@ -65,22 +81,22 @@ const fondBlanc = page === 'contact' || page === 'studio';
       <a href={PAGES[page].fr} lang="fr" hreflang="fr" aria-current={langue === 'fr' ? 'true' : undefined}>FR</a>
       <a href={PAGES[page].en} lang="en" hreflang="en" aria-current={langue === 'en' ? 'true' : undefined}>EN</a>
     </div>
-    <a class="bouton-langue" href={PAGES[page][autre]} hreflang={autre} aria-label={t.changerLangue}>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9"></circle>
-        <path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"></path>
-      </svg>
-      {langue.toUpperCase()}
-    </a>
     <a class="devis" href={devis}>{t.devis}</a>
 
     <!-- Menu du téléphone : <details> s'ouvre et se ferme sans JavaScript -->
     <details class="menu">
-      <summary>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16"></path>
-        </svg>
-        {t.menu}
+      <summary aria-label={`${t.menuPageActuelle} ${nomPage}`}>
+        <span class="point" aria-hidden="true"></span>
+        <span class="nom-page">{nomPage}</span>
+        <span class="fermer">{t.fermerMenu}</span>
+        <span class="rond" aria-hidden="true">
+          <svg class="icone-ouvrir" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 8h16M4 16h16"></path>
+          </svg>
+          <svg class="icone-fermer" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </span>
       </summary>
       <nav aria-label={t.menuPrincipal}>
         <ul>
@@ -92,10 +108,14 @@ const fondBlanc = page === 'contact' || page === 'studio';
               <li>
                 <a href={PAGES[p][langue]} aria-current={p === page ? 'page' : undefined}>
                   {t.nav[p]}
+                  <span class="pastille" style={`background: var(--${p})`} aria-hidden="true"></span>
                 </a>
               </li>
             ))
           }
+          <li>
+            <a href={PAGES.studio[langue]} aria-current={page === 'studio' ? 'page' : undefined}>{t.leStudio}</a>
+          </li>
           <li>
             <a href={PAGES.apropos[langue]} aria-current={page === 'apropos' ? 'page' : undefined}>{t.nav.apropos}</a>
           </li>
@@ -104,6 +124,7 @@ const fondBlanc = page === 'contact' || page === 'studio';
           </li>
         </ul>
         <a class="menu-devis" href={devis}>{t.devis}</a>
+        <p class="menu-contact">{CONTACT.telephones[0].affiche} · {CONTACT.email}</p>
       </nav>
     </details>
   </div>
@@ -132,7 +153,6 @@ const fondBlanc = page === 'contact' || page === 'studio';
     }
   }
   .poles,
-  .langues,
   .devis {
     display: none;
   }
@@ -142,30 +162,79 @@ const fondBlanc = page === 'contact' || page === 'studio';
     gap: var(--espace-2);
   }
 
-  /* Boutons « verre » du téléphone : contour blanc sur le visuel */
-  .bouton-langue,
+  /* Téléphone (maquettes) : pastille FR / EN et bouton du menu, contour fin et coins ronds */
+  .langues,
   summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     height: 40px;
-    padding: 0 12px;
-    border: 1.5px solid var(--contour-sur-sombre);
-    border-radius: var(--rayon-s);
-    font-size: 13px;
+    border: 1px solid var(--contour-doux-sur-sombre);
+    border-radius: 999px;
+  }
+  .langues {
+    display: flex;
+    padding: 3px;
+    font-size: 12px;
     font-weight: 600;
   }
+  .langues a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 32px;
+    border-radius: 999px;
+  }
+  .langues a[aria-current] {
+    background: var(--page);
+    color: var(--sur-page);
+  }
   summary {
-    padding: 0 14px;
-    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+    padding: 0 var(--espace-1) 0 12px;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     list-style: none;
   }
   summary::-webkit-details-marker {
     display: none;
   }
+  .point {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--page);
+  }
+  .rond {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    background: var(--page);
+    color: var(--sur-page);
+  }
+  /* Menu ouvert : « Fermer » et une croix à la place du nom de la page */
+  .fermer,
+  .icone-fermer,
+  .menu[open] .point,
+  .menu[open] .nom-page,
+  .menu[open] .icone-ouvrir {
+    display: none;
+  }
+  .menu[open] .fermer,
+  .menu[open] .icone-fermer {
+    display: block;
+  }
+  /* 320 px : le nom de la page se cache pour que tout tienne sur une ligne */
+  @media (max-width: 359px) {
+    .point,
+    .nom-page {
+      display: none;
+    }
+  }
 
-  /* Menu ouvert : panneau sombre sous l'en-tête */
+  /* Menu ouvert : panneau sombre sur toute la hauteur de l'écran, sous l'en-tête */
   .menu nav {
     position: absolute;
     top: 64px;
@@ -173,35 +242,51 @@ const fondBlanc = page === 'contact' || page === 'studio';
     right: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--espace-4);
-    /* Sur un petit écran, le menu défile au lieu de dépasser le bas de l'écran */
-    max-height: calc(100dvh - 64px);
+    height: calc(100dvh - 64px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: var(--espace-3) var(--marge) var(--espace-5);
+    padding: var(--espace-2) var(--marge) 28px;
     background: var(--ink);
     color: var(--blanc);
   }
   .menu li a {
-    display: block;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--ligne-sur-sombre);
-    font-size: 20px;
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--sombre-ligne);
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
   .menu a[aria-current] {
-    color: var(--gris-sur-sombre);
+    color: var(--gris-chapo);
+    font-weight: 600;
+  }
+  .pastille {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
   }
   .menu-devis {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     height: 48px;
-    border-radius: var(--rayon-s);
+    margin-top: 28px;
+    border-radius: 999px;
     background: var(--blanc);
-    color: var(--ink);
+    color: var(--noir);
     font-size: 15px;
     font-weight: 600;
+  }
+  .menu-contact {
+    margin: 20px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--gris-chapo);
   }
 
   @media (min-width: 768px) {
@@ -211,8 +296,8 @@ const fondBlanc = page === 'contact' || page === 'studio';
     }
     .menu nav {
       top: 76px;
-      max-height: calc(100dvh - 76px);
-      padding: var(--espace-4) 40px var(--espace-6);
+      height: calc(100dvh - 76px);
+      padding: var(--espace-2) 40px 28px;
     }
   }
 
@@ -286,7 +371,6 @@ const fondBlanc = page === 'contact' || page === 'studio';
       font-weight: 600;
       white-space: nowrap;
     }
-    .bouton-langue,
     .menu {
       display: none;
     }
@@ -312,8 +396,14 @@ const fondBlanc = page === 'contact' || page === 'studio';
   .fond-blanc {
     background: var(--blanc);
   }
-  .clair .bouton-langue,
-  .clair summary {
-    border-color: var(--ink);
+  /* Version claire : contours gris clair, bouton du menu sur fond blanc */
+  @media (max-width: 1023px) {
+    .clair .langues,
+    .clair summary {
+      border-color: var(--ligne);
+    }
+    .clair summary {
+      background: var(--blanc);
+    }
   }
 </style>

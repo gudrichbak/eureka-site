@@ -8,6 +8,8 @@ ouverture:
   # Le titre, puis sa fin en couleur dorée
   titre: Un plateau pensé pour
   titre_fin: vos images.
+  # Téléphone : fin du titre plus courte (maquette)
+  titre_fin_mobile: vous.
   # Encadré du prix (le prix vient de la première formule de src/content/formules/studio.yaml)
   prix_avant: Location dès
   prix_apres: Lumières incluses

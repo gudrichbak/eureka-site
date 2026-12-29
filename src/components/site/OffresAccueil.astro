@@ -89,7 +89,7 @@ const offres = (await getCollection('offres', (o) => o.data.accueil))
   .offres {
     position: relative;
     overflow: hidden;
-    padding: 48px 0 56px;
+    padding: 20px 0;
     background: var(--blanc);
   }
   .jaune {
@@ -268,7 +268,7 @@ const offres = (await getCollection('offres', (o) => o.data.accueil))
   @media (min-width: 1024px) {
     .offres {
       --bord: calc(96px + max(0px, (100% - 1280px) / 2));
-      padding: 64px 0 88px;
+      padding: 48px 0;
     }
     .jaune {
       height: 400px;

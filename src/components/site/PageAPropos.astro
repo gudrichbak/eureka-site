@@ -17,10 +17,12 @@ import photoEquipe from '../../assets/images/apropos/equipe.jpg';
 import portraitEureka from '../../assets/images/apropos/eureka.jpg';
 import portraitGudRich from '../../assets/images/apropos/gud-rich.jpg';
 import logoFilms from '../../assets/logos/films-blanc.png';
-import logoPhotos from '../../assets/logos/photos-blanc.png';
-import logoDesign from '../../assets/logos/design-blanc.png';
-import logoSkypixel from '../../assets/logos/skypixel-blanc.png';
-import logoStore from '../../assets/logos/store-blanc.png';
+// Tuiles des pôles sur fond blanc : logos officiels en couleur.
+// Films n'existe qu'en blanc : il garde une petite plaque bordeaux (en attendant un logo Films en couleur).
+import logoPhotos from '../../assets/logos/photos-couleur.png';
+import logoDesign from '../../assets/logos/design-couleur.png';
+import logoSkypixel from '../../assets/logos/skypixel-couleur.png';
+import logoStore from '../../assets/logos/store-couleur.png';
 
 interface Props {
   langue: Langue;
@@ -59,7 +61,8 @@ const portraits = [
     <div class="voile"></div>
     <div class="ouverture-texte">
       <h1>{d.ouverture.titre.map((ligne, i) => (i > 0 ? [<br />, ligne] : ligne))}</h1>
-      <p>{d.ouverture.texte}</p>
+      <!-- Téléphone : la maquette n'a plus de phrase sous le titre -->
+      <p class="ordi">{d.ouverture.texte}</p>
       <div class="boutons">
         <a class="action blanc" href={PAGES.contact[langue]}>
           {d.ouverture.bouton_contact}
@@ -98,7 +101,7 @@ const portraits = [
         <h2 class="capitales">{d.histoire.titre}</h2>
       </div>
       <div class="paragraphes">{d.histoire.paragraphes.map((p) => <p>{p}</p>)}</div>
-      <a class="action encre" href="#poles">
+      <a class="action encre decouvrir-poles" href="#poles">
         {d.ouverture.bouton_poles}
         <svg class="mobile" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={fleche} /></svg>
       </a>
@@ -161,8 +164,10 @@ const portraits = [
     <div class="tuiles">
       {
         POLES.map((p) => (
-          <a class="tuile" href={PAGES[p][langue]} style={`--couleur: var(--${p})`}>
-            <Image class="tuile-logo" src={logos[p]} alt={`Eureka ${t.nav[p]}`} height={80} />
+          <a class="tuile" href={PAGES[p][langue]} style={`--couleur: var(--${p}); --couleur-texte: var(--${p}-texte)`}>
+            <span class:list={['tuile-logo-fond', { plaque: p === 'films' }]}>
+              <Image class="tuile-logo" src={logos[p]} alt={`Eureka ${t.nav[p]}`} height={80} />
+            </span>
             <div class="tuile-bas">
               <span class="tuile-texte">{d.poles[p]}</span>
               <span class="decouvrir">
@@ -176,7 +181,7 @@ const portraits = [
     </div>
   </section>
 
-  <section class="bloc gris">
+  <section class="bloc gris methode">
     <div class="entete">
       <h2>{d.methode.titre}</h2>
     </div>
@@ -249,7 +254,7 @@ const portraits = [
     display: flex;
     align-items: stretch;
     min-height: 600px;
-    padding: 150px var(--marge) 40px;
+    padding: 205px var(--marge) 40px;
     overflow: hidden;
     color: var(--blanc);
   }
@@ -337,11 +342,15 @@ const portraits = [
     display: flex;
     flex-direction: column;
     gap: var(--espace-5);
-    padding: 64px var(--marge);
+    padding: 20px var(--marge);
   }
   .sans-haut {
     gap: 28px;
-    padding-top: 0;
+  }
+  /* Pôles : titre et phrase calés à droite (maquettes) */
+  #poles .entete {
+    align-items: flex-end;
+    text-align: end;
   }
   .gris {
     background: var(--gris-clair);
@@ -383,20 +392,35 @@ const portraits = [
     display: grid;
     gap: 12px;
   }
+  /* Tuile : filet de couleur en haut, texte à la couleur du pôle, fond gris au survol (maquettes) */
   .tuile {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 180px;
-    padding: var(--espace-4);
-    border-radius: var(--rayon-m);
-    background: var(--couleur);
-    color: var(--blanc);
+    height: 180px;
+    padding: var(--espace-4) var(--espace-1) 20px;
+    border-top: 2px solid var(--couleur);
+    color: var(--couleur-texte);
+    transition: background 0.2s;
+  }
+  .tuile:hover {
+    background: var(--gris-clair);
+  }
+  .tuile-logo-fond {
+    align-self: flex-start;
   }
   .tuile :global(.tuile-logo) {
-    align-self: flex-start;
     width: auto;
     height: 40px;
+  }
+  .plaque {
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--films);
+  }
+  .plaque :global(.tuile-logo) {
+    height: 34px;
+    margin: 3px 0;
   }
   .tuile-bas {
     display: flex;
@@ -404,6 +428,7 @@ const portraits = [
     gap: 12px;
   }
   .tuile-texte {
+    color: var(--etiquette);
     font-size: 15px;
     line-height: 23px;
   }
@@ -449,7 +474,7 @@ const portraits = [
     display: flex;
     flex-direction: column;
     gap: var(--espace-3);
-    padding: 56px var(--marge);
+    padding: 20px var(--marge);
     background: var(--gris-clair);
     color: var(--ink);
   }
@@ -490,10 +515,7 @@ const portraits = [
       justify-content: center;
     }
     .bloc {
-      padding: 96px 40px;
-    }
-    .sans-haut {
-      padding-top: 0;
+      padding: 48px 40px;
     }
     h2 {
       font-size: 34px;
@@ -511,7 +533,7 @@ const portraits = [
       gap: 0 var(--espace-5);
     }
     .appel {
-      padding: 80px 40px;
+      padding: 48px 40px;
     }
   }
 
@@ -546,10 +568,11 @@ const portraits = [
     }
     .bloc {
       gap: var(--espace-6);
-      padding: 120px 48px;
+      padding: 48px 48px;
     }
-    .sans-haut {
-      padding-top: 48px;
+    #poles .chapo {
+      font-size: 17px;
+      line-height: 28px;
     }
     h2 {
       font-size: 40px;
@@ -567,7 +590,10 @@ const portraits = [
       gap: var(--espace-3);
     }
     .tuile {
-      min-height: 300px;
+      gap: 20px;
+      height: auto;
+      min-height: 240px;
+      padding: 28px var(--espace-1) var(--espace-2);
     }
     /* Ordinateur : la description passe au milieu de la tuile */
     .tuile-bas {
@@ -578,7 +604,7 @@ const portraits = [
       justify-content: space-between;
       align-items: center;
       gap: var(--espace-6);
-      padding: 96px 48px;
+      padding: 48px 48px;
     }
     .appel-texte {
       gap: 12px;
@@ -636,7 +662,7 @@ const portraits = [
     display: flex;
     flex-direction: column;
     gap: 28px;
-    padding: 64px var(--marge);
+    padding: 20px var(--marge);
   }
   .photos {
     position: relative;
@@ -753,13 +779,35 @@ const portraits = [
   .histoire-texte .action {
     align-self: flex-start;
   }
+  /* Téléphone (maquette) : titre centré, texte justifié, bouton centré */
+  @media (max-width: 1023px) {
+    .histoire-texte .entete {
+      text-align: center;
+    }
+    .paragraphes {
+      text-align: justify;
+      hyphens: auto;
+    }
+    .histoire-texte .action {
+      align-self: center;
+    }
+    /* Notre méthode : titre en capitales, centré */
+    .methode h2 {
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+  }
 
   /* Mission, vision, valeurs : un bandeau de couleur par rangée */
   .guide {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    padding: 56px var(--marge);
+    padding: 20px var(--marge);
   }
   @media (max-width: 1023px) {
     .bloc.gris {
@@ -852,7 +900,7 @@ const portraits = [
     align-items: center;
     gap: 56px;
     height: 714px;
-    padding: 48px var(--marge) 0;
+    padding: 20px var(--marge);
   }
   .equipe-bloc .capitales {
     font-size: 24px;
@@ -959,7 +1007,7 @@ const portraits = [
   @media (min-width: 768px) {
     .histoire,
     .guide {
-      padding: 72px 40px;
+      padding: 48px 40px;
     }
     .photos {
       height: 520px;
@@ -1048,13 +1096,14 @@ const portraits = [
 
     .guide {
       gap: 0;
-      padding: 32px 48px;
+      padding: 48px 48px;
     }
     .rangee {
       display: grid;
-      /* Deux moitiés égales : les panneaux se touchent au milieu et forment l'escalier de la maquette */
+      /* Deux moitiés égales : les panneaux se touchent au milieu et forment l'escalier de la maquette.
+         Hauteur : la maquette fixe la section à 727 px, marges de 48 px comprises */
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      min-height: 221px;
+      min-height: 210.33px;
     }
     /* Mission et valeurs : panneau à gauche, dessin à droite ; vision : l'inverse (maquette) */
     .rangee:not(.inverse) .panneau {
@@ -1074,7 +1123,7 @@ const portraits = [
     }
     .panneau {
       gap: 12px;
-      min-height: 221px;
+      min-height: 210.33px;
       padding: 0 56px;
       border-radius: 0;
     }
@@ -1100,7 +1149,7 @@ const portraits = [
       gap: 84px;
       height: auto;
       min-height: 692px;
-      padding: 80px 48px 0;
+      padding: 48px 48px;
     }
     .equipe-bloc .capitales {
       font-size: 40px;

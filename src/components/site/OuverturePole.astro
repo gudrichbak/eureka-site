@@ -53,7 +53,6 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
           <Image class="remplit" style="--cadrage: 50% 30%" src={portrait} alt="" width={1040} loading="eager" />
         </div>
         <div class="pos contenu" style="--x: 600; --y: 118; --w: 560; --mx: 20; --my: 388; --mw: 350">
-          <span class="surtitre mobile">{h.photos.presentation}</span>
           <h1>{haut.titre}</h1>
           <p class="mobile">{h.photos.texte}</p>
         </div>
@@ -102,7 +101,8 @@ const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
         <span class="pos filigrane-design ordi" style="--x: 730; --y: 560" aria-hidden="true">DE<br />SIGN</span>
         <div class="pos contenu" style="--x: 760; --y: 116; --w: 440; --mx: 20; --my: 384; --mw: 350">
           <h1>{haut.titre}</h1>
-          <p>{haut.sousTitre}</p>
+          <!-- Téléphone : la maquette n'a plus de sous-titre -->
+          <p class="ordi">{haut.sousTitre}</p>
           <div class="boutons-design ordi">
             <a class="action ligne petit" href="#realisations">{haut.bouton1}</a>
             <a class="action plein petit" href="#devis">{haut.bouton2}</a>
