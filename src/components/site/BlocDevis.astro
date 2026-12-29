@@ -1,7 +1,10 @@
 ---
-// Bloc « Parlez-nous de votre projet » : WhatsApp à gauche, formulaire de devis à droite.
-// Fond gris clair partout. Les maquettes n'affichent plus de surtitre « Contact ».
-// Sert sur l'accueil et sur les pages pôles (id="devis").
+// Bloc « Parlez-nous de votre projet » : texte et WhatsApp, puis le formulaire de devis.
+// Téléphone : tout l'un sous l'autre, sur fond gris clair.
+// Ordinateur, trois dispositions (maquettes) :
+//  - « centre » (pages pôles) : titre centré, formulaire de 720 px, boutons Envoyer et WhatsApp côte à côte ;
+//  - « carte » (accueil) : encadré gris aux coins ronds sur fond blanc, texte et garanties à gauche ;
+//  - « cote » (Studio) : texte à gauche, formulaire à droite.
 // Envoi : e-mail à Eureka par /api/formulaire, puis bouton WhatsApp prérempli (voir RetourFormulaire).
 import EnteteBloc from './EnteteBloc.astro';
 import Icone from './Icone.astro';
@@ -25,6 +28,12 @@ interface Props {
   envoyer?: string;
   /** Téléphone : le titre garde deux lignes de haut (pages pôles et Studio, maquettes) */
   titreHaut?: boolean;
+  /** Disposition sur ordinateur (voir plus haut). Par défaut : « centre » pour un pôle, sinon « cote ». */
+  disposition?: 'centre' | 'carte' | 'cote';
+  /** Ordinateur : texte plus long, à la place de `texte` */
+  texteOrdi?: string;
+  /** Ordinateur, disposition « carte » : petites garanties cochées sous le bouton WhatsApp */
+  garanties?: string[];
 }
 const {
   langue,
@@ -38,6 +47,9 @@ const {
   id,
   envoyer,
   titreHaut = Boolean(couleur),
+  disposition = couleur ? 'centre' : 'cote',
+  texteOrdi,
+  garanties = [],
 } = Astro.props;
 const t = TEXTES[langue];
 const f = t.formulaire;
@@ -45,72 +57,113 @@ const f = t.formulaire;
 const page =
   id === 'accueil' ? 'Accueil' : TEXTES.fr.nav[id as keyof typeof TEXTES.fr.nav] ?? id.charAt(0).toUpperCase() + id.slice(1);
 const formulaire = `${TEXTES.fr.formulaire.objet} - ${page}`;
+const whatsapp = `https://wa.me/${CONTACT.whatsapp}`;
 const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} - ${titre}`)}`;
 ---
 
-<section class:list={['devis', { pole: couleur, 'titre-haut': titreHaut }]} id="devis">
-  <div class="gauche">
-    <EnteteBloc titre={titre} grand />
-    <p class="texte">{texte}</p>
-    <a class="action whatsapp" href={`https://wa.me/${CONTACT.whatsapp}`}>
-      <Icone nom="message" />
-      {t.pages.contact.bouton1}
-    </a>
-  </div>
+<section class:list={['devis', disposition, { 'titre-haut': titreHaut }]} id="devis">
+  <div class="encadre">
+    <div class="gauche">
+      <EnteteBloc titre={titre} grand />
+      {
+        texteOrdi ? (
+          <>
+            <p class="texte mobile">{texte}</p>
+            <p class="texte ordi">{texteOrdi}</p>
+          </>
+        ) : (
+          <p class="texte">{texte}</p>
+        )
+      }
+      <a class="action whatsapp" href={whatsapp}>
+        <Icone nom="message" />
+        {t.pages.contact.bouton1}
+      </a>
+      {
+        garanties.length > 0 && (
+          <ul class="garanties ordi">
+            {garanties.map((g) => (
+              <li>
+                <Icone nom="coche" />
+                {g}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
 
-  <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
-    <div>
-      <label for={`${id}-nom`}>{f.nom}</label>
-      <input id={`${id}-nom`} name={f.nom} type="text" autocomplete="name" required />
-    </div>
-    <div>
-      <label for={`${id}-tel`}>{f.telephone}</label>
-      <input id={`${id}-tel`} name={f.telephone} type="tel" autocomplete="tel" required />
-    </div>
-    <div>
-      <label for={`${id}-type`}>{typeLabel}</label>
-      <select id={`${id}-type`} name={typeLabel}>
-        {types.map((type) => <option>{type}</option>)}
-      </select>
-    </div>
-    {
-      (lieu || date) && (
-        <div class:list={['ligne-champs', { deux: lieu && date }]}>
-          {lieu && (
-            <div>
-              <label for={`${id}-lieu`}>{f.lieu}</label>
-              <input id={`${id}-lieu`} name={f.lieu} type="text" />
-            </div>
-          )}
-          {date && (
-            <div>
-              <label for={`${id}-date`}>{f.date}</label>
-              <input id={`${id}-date`} name={f.date} type="date" />
-            </div>
-          )}
+    <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
+      <div class="rangee">
+        <div>
+          <label for={`${id}-nom`}>{f.nom}</label>
+          <input id={`${id}-nom`} name={f.nom} type="text" autocomplete="name" required />
         </div>
-      )
-    }
-    <div>
-      <label for={`${id}-msg`}>{f.message}</label>
-      <textarea id={`${id}-msg`} name={f.message} rows="4"></textarea>
-    </div>
-    <button type="submit" class="action envoyer">
-      {envoyer ?? f.envoyer}
-      <Icone nom="fleche" />
-    </button>
-    <RetourFormulaire langue={langue} formulaire={formulaire} />
-  </form>
+        <div>
+          <label for={`${id}-tel`}>{f.telephone}</label>
+          <input id={`${id}-tel`} name={f.telephone} type="tel" autocomplete="tel" required />
+        </div>
+      </div>
+      <div class="rangee">
+        <div>
+          <label for={`${id}-type`}>{typeLabel}</label>
+          <select id={`${id}-type`} name={typeLabel}>
+            {types.map((type) => <option>{type}</option>)}
+          </select>
+        </div>
+        <!-- Lieu et date (Skypixel) : côte à côte, même sur téléphone (maquettes) -->
+        <div class:list={['options', { duo: lieu && date }]}>
+          {
+            lieu && (
+              <div>
+                <label for={`${id}-lieu`}>{f.lieu}</label>
+                <input id={`${id}-lieu`} name={f.lieu} type="text" />
+              </div>
+            )
+          }
+          {
+            date && (
+              <div>
+                <label for={`${id}-date`}>{f.date}</label>
+                <input id={`${id}-date`} name={f.date} type="date" />
+              </div>
+            )
+          }
+        </div>
+      </div>
+      <div>
+        <label for={`${id}-msg`}>{f.message}</label>
+        <textarea id={`${id}-msg`} name={f.message} rows="4"></textarea>
+      </div>
+      <div class="boutons">
+        <button type="submit" class="action envoyer">
+          {envoyer ?? f.envoyer}
+          <Icone nom="fleche" />
+        </button>
+        {
+          disposition === 'centre' && (
+            <a class="action contour ordi" href={whatsapp}>
+              <Icone nom="message" />
+              {t.pages.contact.bouton1}
+            </a>
+          )
+        }
+      </div>
+      <RetourFormulaire langue={langue} formulaire={formulaire} />
+    </form>
+  </div>
 </section>
 
 <style>
   .devis {
+    padding: 20px var(--marge);
+    background: var(--gris-clair);
+    color: var(--ink);
+  }
+  .encadre {
     display: flex;
     flex-direction: column;
     gap: var(--espace-4);
-    padding: 56px var(--marge);
-    background: var(--gris-clair);
-    color: var(--ink);
   }
   /* Pages pôles et Studio, téléphone : le titre garde deux lignes de haut, comme sur la maquette */
   @media (max-width: 1023px) {
@@ -135,7 +188,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     gap: var(--espace-2);
     height: 48px;
     padding: 0 var(--espace-4);
-    border: 0;
+    border: 1.5px solid transparent;
     border-radius: var(--rayon-s);
     background: var(--noir);
     color: var(--blanc);
@@ -148,10 +201,31 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
   .action:hover {
     opacity: 0.88;
   }
+  /* Bouton à contour noir (WhatsApp, ordinateur) */
+  .contour {
+    border-color: var(--ink);
+    background: transparent;
+    color: var(--ink);
+  }
   form {
     display: flex;
     flex-direction: column;
     gap: var(--espace-3);
+  }
+  .rangee,
+  .boutons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+  }
+  /* Lieu et date : se rangent comme les autres champs ; côte à côte quand il y a les deux */
+  .options {
+    display: contents;
+  }
+  .options.duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
   label {
     display: block;
@@ -177,41 +251,116 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     padding: 12px 14px;
     resize: vertical;
   }
-  /* Lieu et date (Skypixel) : chacun sur sa ligne sur téléphone et tablette, comme les autres pôles */
-  .ligne-champs {
-    display: flex;
+  .garanties {
     flex-direction: column;
-    gap: var(--espace-3);
+    gap: 12px;
+    margin-top: var(--espace-2);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .garanties li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .garanties :global(svg) {
+    flex-shrink: 0;
+    color: var(--store);
   }
 
   @media (min-width: 768px) {
     .devis {
-      padding: 72px 40px;
+      padding: 48px 40px;
     }
     .whatsapp,
-    .envoyer {
+    .boutons {
       align-self: flex-start;
     }
   }
   @media (min-width: 1024px) {
-    /* Ordinateur : lieu et date côte à côte, comme sur la maquette */
-    .ligne-champs.deux {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
     .devis {
-      flex-direction: row;
-      gap: 96px;
-      padding: 96px 48px;
-    }
-    .gauche,
-    form {
-      flex: 1;
+      padding: 48px 48px;
     }
     .texte {
       font-size: 16px;
       line-height: 26px;
+    }
+    .garanties {
+      display: flex;
+    }
+
+    /* Pages pôles : titre centré, formulaire de 720 px, champs deux par deux (trois pour Skypixel) */
+    .centre .encadre {
+      align-items: center;
+      gap: 40px;
+    }
+    .centre .gauche {
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .centre .whatsapp {
+      display: none;
+    }
+    .centre form {
+      width: 720px;
+      max-width: 100%;
+    }
+    .centre .rangee {
+      display: grid;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      gap: 12px;
+    }
+    /* Skypixel : type, lieu et date sur une seule rangée de trois */
+    .centre .options.duo {
+      display: contents;
+    }
+    .centre .boutons {
+      flex-direction: row;
+      align-self: center;
+      gap: 12px;
+      margin-top: var(--espace-3);
+    }
+
+    /* Accueil : encadré gris aux coins ronds sur fond blanc */
+    .carte {
+      padding: 48px calc(96px + max(0px, (100% - 1280px) / 2));
+      background: var(--blanc);
+    }
+    .carte .encadre {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 72px;
+      padding: 56px;
+      border-radius: 24px;
+      background: var(--gris-clair);
+    }
+    .carte .gauche {
+      flex: 0 0 380px;
+    }
+    .carte .gauche :global(h2) {
+      line-height: 48px;
+      letter-spacing: -0.02em;
+    }
+    .carte .whatsapp {
+      border-color: var(--ink);
+      background: transparent;
+      color: var(--ink);
+    }
+    .carte form {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Studio : texte à gauche, formulaire à droite */
+    .cote .encadre {
+      flex-direction: row;
+      gap: 96px;
+    }
+    .cote .gauche,
+    .cote form {
+      flex: 1;
     }
   }
 </style>

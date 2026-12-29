@@ -10,7 +10,7 @@ import EnteteBloc from './EnteteBloc.astro';
 import BlocDevis from './BlocDevis.astro';
 import Tarifs from './Tarifs.astro';
 import tarifsFilms from '../../assets/realisations/films-03.jpg';
-import tarifsPhotos from '../../assets/images/photos/portrait-studio.jpg';
+import tarifsPhotos from '../../assets/realisations/photos-mariee-gele.jpg';
 import tarifsDesign from '../../assets/images/accueil/design.jpg';
 import tarifsSkypixel from '../../assets/realisations/skypixel-04.jpg';
 import Carrousel from './Carrousel.astro';
@@ -96,8 +96,8 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
 
   <div class="pole" style={style}>
     <!-- Nos services : une rangée par service, numéro et texte en alternance sur ordinateur -->
-    <!-- Films, téléphone : titre centré en capitales et grands numéros (maquette du 29/12) -->
-    <section class:list={['bloc services-bloc', { 'titre-centre': pole === 'films' }]} style={`--titre-pole: var(--${pole}-texte)`}>
+    <!-- Téléphone : titre centré en capitales, couleur du pôle ; Films a en plus de grands numéros (maquettes) -->
+    <section class:list={['bloc services-bloc', { 'grands-chiffres': pole === 'films' }]} style={`--titre-pole: var(--${pole}-texte)`}>
       <EnteteBloc titre={d.services.titre} />
       <ol class:list={['services', { grands: pole === 'design' || pole === 'skypixel' }]}>
         {
@@ -147,6 +147,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       couleur={`var(--${pole}-texte)`}
       image={imagesTarifs[pole]}
       alt={d.tarifs.image}
+      cadrage={pole === 'photos' ? '50% 30%' : undefined}
       formules={formules}
     />
     <!-- Notre méthode -->
@@ -271,7 +272,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     display: flex;
     flex-direction: column;
     gap: var(--espace-4);
-    padding: 56px var(--marge);
+    padding: 20px var(--marge);
   }
   .gris {
     background: var(--gris-clair);
@@ -352,27 +353,27 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     line-height: 1.7;
   }
 
-  /* Films, téléphone (maquette) : titre centré en capitales, numéros de 72 px, noms en 24 px */
+  /* Téléphone (maquettes) : titre centré en capitales ; Films : numéros de 72 px, noms en 24 px */
   @media (max-width: 1023px) {
-    .titre-centre :global(.entete) {
+    .services-bloc :global(.entete) {
       align-items: center;
       gap: 8px;
       text-align: center;
     }
-    .titre-centre :global(.entete h2) {
+    .services-bloc :global(.entete h2) {
       color: var(--titre-pole);
       font-size: 26px;
       line-height: 32px;
       letter-spacing: 0.02em;
       text-transform: uppercase;
     }
-    .titre-centre .chiffre {
+    .grands-chiffres .chiffre {
       align-self: flex-start;
       width: auto;
       -webkit-text-stroke-width: 0.45px;
       font-size: 72px;
     }
-    .titre-centre .service h3 {
+    .grands-chiffres .service h3 {
       font-size: 24px;
     }
   }
@@ -408,6 +409,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
   }
   .etapes strong {
     font-size: 16px;
+    line-height: 25px;
     font-weight: 600;
   }
   .etapes li span:not(.numero) {
@@ -420,7 +422,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
   @media (min-width: 768px) {
     .bloc {
       gap: var(--espace-5);
-      padding: 72px 40px;
+      padding: 48px 40px;
     }
     .etapes {
       display: grid;
@@ -438,6 +440,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     }
     .etapes strong {
       font-size: 18px;
+      line-height: normal;
     }
     .etapes li span:not(.numero) {
       font-size: 15px;
@@ -449,7 +452,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
   @media (min-width: 1024px) {
     .bloc {
       gap: 40px;
-      padding: 96px 48px;
+      padding: 48px 48px;
     }
     .methode {
       gap: 48px;

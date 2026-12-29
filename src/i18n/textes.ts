@@ -25,6 +25,10 @@ const fr = {
   menuPrincipal: 'Menu principal',
   planDuSite: 'Plan du site',
   menu: 'Menu',
+  /** Menu du téléphone : nom du Studio dans la liste, bouton qui ouvre et ferme le menu */
+  leStudio: 'Le Studio',
+  menuPageActuelle: 'Menu, page actuelle :',
+  fermerMenu: 'Fermer',
   devis: 'Demander un devis',
   changerLangue: 'Langue : français. Passer en anglais',
   slogan: 'More than creation',
@@ -56,6 +60,7 @@ const fr = {
     apropos: 'À propos',
     contact: 'Contact',
     mentions: 'Mentions légales',
+    studio: 'Studio',
   },
 
   // Bande des logos clients (accueil et pages des pôles)
@@ -172,11 +177,10 @@ const fr = {
     signature: 'Eureka · Brazzaville',
     bientotCourt: 'Bientôt',
     herosTitre: 'Nous donnons vie à vos histoires, à vos événements, à vos marques.',
-    herosTexte: 'Films, photos, design, drone et matériel',
+    herosTexte: 'Films, photos, design, drone et matériel.',
     photos: {
       titre: 'Studio & extérieur',
       texte: 'Portraits, événements, produits, corporate : de la préparation à la retouche.',
-      texteCourt: 'Portraits, événements, produits, corporate : de la préparation à la retouche.',
       bouton2: 'Réserver un shooting',
       /** Lien vers la page Studio, sous les boutons ; le prix vient de src/content/formules/studio.yaml */
       studioTitre: 'Découvrir notre studio photo',
@@ -202,6 +206,10 @@ const fr = {
     suivant: 'Projet suivant',
     devisTitre: 'Un projet, un événement ?',
     devisTexte: 'Réponse en moins de 24 h. Vous pouvez aussi nous écrire directement sur WhatsApp.',
+    /** Ordinateur : texte plus long et deux garanties cochées (maquette) */
+    devisTexteOrdi:
+      'Film, photos, design ou drone : parlez-nous de votre projet ou de votre événement en quelques mots. Réponse en moins de 24 h. Vous pouvez aussi nous écrire directement sur WhatsApp.',
+    devisGaranties: ['Réponse en moins de 24 h', 'Films, photos, design et drone : une seule équipe'],
     type: 'Type de projet',
     types: ['Film / pub', 'Photo', 'Design', 'Drone', 'Événement'],
   },
@@ -371,6 +379,9 @@ const en: typeof fr = {
   menuPrincipal: 'Main menu',
   planDuSite: 'Site map',
   menu: 'Menu',
+  leStudio: 'The Studio',
+  menuPageActuelle: 'Menu, current page:',
+  fermerMenu: 'Close',
   devis: 'Request a quote',
   changerLangue: 'Language: English. Switch to French',
   slogan: 'More than creation',
@@ -400,6 +411,7 @@ const en: typeof fr = {
     apropos: 'About',
     contact: 'Contact',
     mentions: 'Legal notice',
+    studio: 'Studio',
   },
 
   // Client logo strip (home and division pages)
@@ -510,11 +522,10 @@ const en: typeof fr = {
     signature: 'Eureka · Brazzaville',
     bientotCourt: 'Soon',
     herosTitre: 'We bring your stories, your events and your brands to life.',
-    herosTexte: 'Films, photos, design, drone and gear',
+    herosTexte: 'Films, photos, design, drone and gear.',
     photos: {
       titre: 'Studio & on location',
       texte: 'Portraits, events, products, corporate: from preparation to retouching.',
-      texteCourt: 'Portraits, events, products, corporate: from preparation to retouching.',
       bouton2: 'Book a shoot',
       studioTitre: 'Discover our photo studio',
       studioTexte: 'Cyclorama, pro lighting · from',
@@ -539,6 +550,9 @@ const en: typeof fr = {
     suivant: 'Next project',
     devisTitre: 'A project, an event?',
     devisTexte: 'We reply within 24 hours. You can also message us directly on WhatsApp.',
+    devisTexteOrdi:
+      'Film, photos, design or drone: tell us about your project or event in a few words. We reply within 24 hours. You can also message us directly on WhatsApp.',
+    devisGaranties: ['Reply within 24 hours', 'Films, photos, design and drone: one team'],
     type: 'Project type',
     types: ['Film / commercial', 'Photo', 'Design', 'Drone', 'Event'],
   },

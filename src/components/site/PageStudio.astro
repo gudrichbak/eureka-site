@@ -47,17 +47,28 @@ const galerie = [
     <span class="voile" aria-hidden="true"></span>
     <div class="heros-texte">
       <span class="surtitre">{d.ouverture.surtitre}</span>
-      <h1>{d.ouverture.titre} <span class="or">{d.ouverture.titre_fin}</span></h1>
+      <h1>
+        {d.ouverture.titre}{' '}
+        {
+          d.ouverture.titre_fin_mobile ? (
+            <span class="or">
+              <span class="ordi">{d.ouverture.titre_fin}</span>
+              <span class="mobile">{d.ouverture.titre_fin_mobile}</span>
+            </span>
+          ) : (
+            <span class="or">{d.ouverture.titre_fin}</span>
+          )
+        }
+      </h1>
       <div class="heros-boutons">
         <a class="action contour large" href="#devis">{d.ouverture.bouton_reserver}</a>
       </div>
-      <!-- Téléphone : prix sous un filet, « Lumières incluses » à droite -->
+      <!-- Téléphone : prix sous un filet (la maquette n'a plus « Lumières incluses ») -->
       <div class="prix-mobile mobile">
         <span class="prix-gauche">
           <span>{d.ouverture.prix_avant}</span>
           <strong>{prixHeure}<span>{d.ouverture.unite}</span></strong>
         </span>
-        <span class="prix-droite">{d.ouverture.prix_apres}</span>
       </div>
     </div>
     <!-- Ordinateur : prix en bas à droite -->
@@ -193,7 +204,7 @@ const galerie = [
   /* ---------- Haut de page (téléphone) ---------- */
   .heros {
     position: relative;
-    height: 720px;
+    height: 616px;
     overflow: hidden;
     background: var(--ink);
     color: var(--blanc);
@@ -241,13 +252,9 @@ const galerie = [
     flex-direction: column;
     gap: 2px;
   }
-  .prix-gauche > span,
-  .prix-droite {
+  .prix-gauche > span {
     color: var(--blanc-70);
     font-size: 12px;
-  }
-  .prix-droite {
-    padding-bottom: 4px;
   }
   .prix-mobile strong {
     font-size: 26px;
@@ -272,7 +279,7 @@ const galerie = [
 
   /* ---------- Atouts ---------- */
   .atouts {
-    padding: 0 var(--marge) 48px;
+    padding: 20px var(--marge);
     background: var(--ink);
     color: var(--blanc);
   }
@@ -312,7 +319,7 @@ const galerie = [
     display: flex;
     flex-direction: column;
     /* 64 px en bas : 40 px plus la rangée vide de 24 px de la maquette */
-    padding: 56px var(--marge) 64px;
+    padding: 20px var(--marge) 44px;
     background: var(--blanc);
   }
   /* Téléphone : surtitre et titre au-dessus de la photo */
@@ -393,7 +400,7 @@ const galerie = [
     flex-direction: column;
     align-items: center;
     gap: 28px;
-    padding: 0 0 56px;
+    padding: 20px 0;
     background: var(--blanc);
   }
   .photos {
@@ -478,7 +485,7 @@ const galerie = [
     }
 
     .atouts {
-      padding: 0 calc(48px + max(0px, (100% - 1280px) / 2)) 64px;
+      padding: 48px calc(48px + max(0px, (100% - 1280px) / 2));
     }
     .atouts ol {
       flex-direction: row;
@@ -503,7 +510,7 @@ const galerie = [
       flex-direction: row;
       align-items: center;
       gap: 88px;
-      padding: 120px calc(96px + max(0px, (100% - 1280px) / 2)) 80px;
+      padding: 48px calc(96px + max(0px, (100% - 1280px) / 2));
     }
     .plateau-texte {
       display: flex;
@@ -544,7 +551,7 @@ const galerie = [
 
     .galerie {
       gap: 40px;
-      padding: 0 calc(96px + max(0px, (100% - 1280px) / 2)) 120px;
+      padding: 48px calc(96px + max(0px, (100% - 1280px) / 2));
     }
     .photos {
       gap: 24px;
