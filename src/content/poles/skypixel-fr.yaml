@@ -52,7 +52,7 @@ methode:
       texte: "Sélection, montage, fichiers prêts à diffuser."
 
 devis:
-  titre: "Réserver un vol"
+  titre: "Votre vol"
   type: "Type de vol"
   types:
     - "Événement"

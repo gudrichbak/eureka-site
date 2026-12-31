@@ -1,20 +1,19 @@
 # Studio page texts, in English. French version: studio-fr.yaml.
-# Hire prices are in src/content/formules/studio.yaml; offers in src/content/offres/offres.yaml.
+# Session prices are in src/content/formules/studio.yaml; offers in src/content/offres/offres.yaml.
 langue: en
 
 ouverture:
-  # Small capital line above the title
-  surtitre: The Eureka studio · Brazzaville
+  # Small capital line above the title (desktop)
+  surtitre: Your studio sessions in Brazzaville
   # The title, then its golden ending
-  titre: A set designed for
+  titre: Studio sessions designed for
   titre_fin: your images.
   # Phone: shorter title ending (mockup)
   titre_fin_mobile: you.
-  # Price box (the price comes from the first package in src/content/formules/studio.yaml)
-  prix_avant: Hire from
-  prix_apres: Lighting included
-  unite: " / h"
-  bouton_reserver: Book the studio
+  # Price box (desktop; the price comes from the first package in src/content/formules/studio.yaml)
+  prix_avant: Photo sessions from
+  prix_apres: 2 to 3 outfits · 15 retouched photos
+  bouton_reserver: Book your studio session
 
 atouts:
   - nom: Cyclorama
@@ -22,36 +21,35 @@ atouts:
   - nom: Pro lighting
     texte: Softboxes, beauty dish and adjustable spotlights.
   - nom: Coloured moods
-    texte: RGB lights for red, blue or neon looks.
-  - nom: On-site retouching
-    texte: A retouching station to approve the images with you.
+    texte: Coloured lights for red, blue or neon looks.
+  - nom: Quality retouching
+    texte: Carefully retouched images, ready to publish.
 
 plateau:
   surtitre: One space, a thousand images
   titre: The photo
   titre_fin: "& video set"
-  texte: "A studio equipped for portraits, fashion, product packshots and social media content. You arrive, the lighting is ready: all that's left is to create."
-  image: The Eureka studio set in red light
+  texte: "Portraits, fashion, products or social media content: we run your photo sessions in the studio. We also help you create your shows and podcasts."
+  image: Portrait in a white suit on an orange backdrop, studio session
   inclus_titre: What's included
   inclus:
-    - Seamless white cyclorama, with no edges
-    - Softboxes, beauty dish and adjustable spotlights
-    - RGB lights for red, blue or neon moods
-    - Retouching station to approve the images on site
-    - Eureka photographer option on request
+    - 15 retouched photos per session
+    - 2 to 3 outfits
+    - White cyclorama or coloured moods
+    - Quality retouching
+    - Shows and podcasts on request
 
 galerie:
   titre: The studio in pictures
+  # 4 photos: the 2nd is only shown on desktop, the 4th only on phones
   images:
     - Set, lighting and retouching station
+    - Portrait taken during a studio session
     - Cyclorama and softbox
-    - The studio set during a shoot
-  bouton: Book a slot
+    - The studio in red light, during a shoot
+  bouton: Book your session
 
 tarifs:
-  # The line break (\n) only applies on desktop
-  titre: "Book the studio,\nby the hour or by the day"
-  texte: "Lighting included in every package. Eureka photographer option: +20,000 FCFA / h. Tailored quotes for productions and campaigns."
   image: Cyclorama and softbox in the studio
 
 offres:
@@ -59,15 +57,13 @@ offres:
   texte: Limited-time offers, to book directly online or on WhatsApp.
 
 devis:
-  titre: Book the studio
+  titre: Your session
   type: Type of session
   types:
-    - Studio hire (1 hour)
-    - Studio hire (half day)
-    - Studio hire (full day)
-    - Studio shoot with a photographer
-    - On location
-    - Event
-    - Product
-    - Corporate
+    - Studio photo session (35,000 FCFA)
+    - Valentine's Day, couple session (20,000 FCFA)
+    - Social media content pack (70,000 FCFA)
+    - Small budget, 1 backdrop and 1 outfit (15,000 FCFA)
+    - Podcast or show (75,000 FCFA)
+    - Other request
   envoyer: Send the booking

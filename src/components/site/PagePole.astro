@@ -76,7 +76,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
   {
     pole === 'films' ? (
       <section class="plan films-haut">
-        <Video ordi={VIDEOS.pageFilms.ordi} mobile={VIDEOS.pageFilms.mobile} image={posterFilmsPage} imageMobile={posterFilmsMobile} />
+        <Video ordi={VIDEOS.pageFilms.ordi} mobile={VIDEOS.pageFilms.mobile} image={posterFilmsPage} imageMobile={posterFilmsMobile} prioritaire />
         <div class="voile" />
         <div class="cadre" style="--haut: 720; --mhaut: 720">
           <div class="pos films-texte" style="--x: 0; --y: 304; --w: 1280; --mx: 24; --my: 266; --mw: 342">
@@ -378,44 +378,53 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     }
   }
 
-  /* Méthode */
+  /* Méthode (maquettes du 30/12) : fond gris, grands numéros gris, sans filet de couleur */
   .methode {
-    gap: 28px;
+    gap: 24px;
+    background: var(--gris-clair);
+  }
+  .methode :global(.entete h2) {
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: center;
+    text-transform: uppercase;
   }
   .etapes {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     margin: 0;
     padding: 0;
     list-style: none;
   }
   .etapes li {
     display: flex;
-    gap: var(--espace-3);
-    padding-top: var(--espace-3);
-    border-top: 2px solid var(--couleur-texte);
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 0;
   }
   .etapes li div {
     display: flex;
     flex-direction: column;
-    gap: var(--espace-1);
+    gap: 10px;
   }
   .numero {
-    color: var(--couleur-texte);
-    font-size: 28px;
-    line-height: 34px;
+    color: var(--gris-chapo);
+    font-size: 36px;
+    line-height: 1;
     font-weight: 700;
+    letter-spacing: -0.02em;
   }
   .etapes strong {
-    font-size: 16px;
-    line-height: 25px;
+    font-size: 20px;
+    line-height: normal;
     font-weight: 600;
   }
   .etapes li span:not(.numero) {
     color: var(--etiquette);
-    font-size: 14px;
-    line-height: 21px;
+    font-size: 15px;
+    line-height: 24px;
   }
 
   /* Tablette */
@@ -425,26 +434,11 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
       padding: 48px 40px;
     }
     .etapes {
-      display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--espace-5);
     }
     .etapes li {
-      flex-direction: column;
-      gap: 10px;
-      padding-top: 20px;
-    }
-    .numero {
-      font-size: 44px;
-      line-height: 52px;
-    }
-    .etapes strong {
-      font-size: 18px;
-      line-height: normal;
-    }
-    .etapes li span:not(.numero) {
-      font-size: 15px;
-      line-height: 24px;
+      padding: 0;
     }
   }
 
@@ -457,8 +451,19 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     .methode {
       gap: 48px;
     }
-    .etapes li div {
-      gap: 10px;
+    .methode :global(.entete h2) {
+      font-size: 40px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-align: start;
+      text-transform: none;
+    }
+    .numero {
+      color: var(--etiquette);
+      font-size: 72px;
+      line-height: 72px;
+      font-weight: 600;
     }
     /* Sur grand écran, les services gardent la largeur de la maquette (1280 px) :
        le numéro reste près de son texte au lieu de partir au bout de l'écran */

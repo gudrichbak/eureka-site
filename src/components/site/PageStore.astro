@@ -25,7 +25,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     <div class="cadre" style="--haut: 720; --mhaut: 720">
       <span class="pos aplat" style="--x: 0; --y: 76; --w: 517; --b: 0; --mx: 0; --my: 64; --mw: 390; --mh: 330" aria-hidden="true"></span>
       <div class="pos produit" style="--x: -57; --y: 185; --w: 720; --h: 535; --mx: 10; --my: 106; --mw: 370; --mh: 288">
-        <Image class="contient" src={produit} alt="" width={1160} loading="eager" />
+        <Image class="contient" src={produit} alt="" widths={[480, 800, 1160]} sizes="(min-width: 1280px) 720px, (min-width: 1024px) 57vw, 95vw" loading="eager" />
       </div>
       <div class="pos haut-texte" style="--x: 663; --y: 263; --w: 500; --mx: 20; --my: 408; --mw: 350">
         <h1>{haut.titre}</h1>
@@ -71,17 +71,17 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
       <div>
         <label for="s-nom">{s.prenom}</label>
-        <input id="s-nom" name={s.prenom} type="text" autocomplete="given-name" required />
+        <input maxlength="120" id="s-nom" name={s.prenom} type="text" autocomplete="given-name" required />
       </div>
       <div>
         <label for="s-contact">{s.contact}</label>
-        <input id="s-contact" name={s.contact} type="text" required />
+        <input maxlength="254" id="s-contact" name={s.contact} type="text" required />
       </div>
       <fieldset>
         <legend>{s.interets}</legend>
         <div class="choix">
           {
-            s.rayons.map((r, i) => (
+            [...s.rayons, s.autres].map((r, i) => (
               <label class="puce">
                 <input type="checkbox" name={s.interets} value={r} id={`s-rayon-${i}`} />
                 <span>{r}</span>
@@ -180,8 +180,10 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
       font-size: 18px;
       line-height: 27px;
     }
+    /* Entre 1024 et 1060 px, les deux boutons ne tiennent pas sur une ligne : le second passe dessous */
     .haut-boutons {
       flex-direction: row;
+      flex-wrap: wrap;
       gap: 12px;
       margin-top: 14px;
     }
@@ -213,6 +215,12 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     display: flex;
     flex-direction: column;
     gap: var(--espace-3);
+  }
+  /* Titre en capitales, centré dans sa colonne (maquettes du 30/12) */
+  .notif-texte :global(h2) {
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-align: center;
   }
   .notif-texte p {
     font-size: 15px;
@@ -362,7 +370,13 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     form {
       flex: 1;
     }
-    .notif-texte p {
+    /* Titre en capitales, centré dans sa colonne (maquettes du 30/12) */
+  .notif-texte :global(h2) {
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .notif-texte p {
       font-size: 16px;
       line-height: 26px;
     }

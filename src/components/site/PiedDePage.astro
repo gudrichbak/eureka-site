@@ -160,6 +160,13 @@ const t = TEXTES[langue];
   .langues a[aria-current] {
     color: var(--blanc);
   }
+  /* Sous 1024 px, le bouton WhatsApp flottant (56 px, en bas à droite) couvrait la fin de cette ligne
+     (FR · EN sur tablette) : on lui laisse sa place */
+  @media (max-width: 1023px) {
+    .bas {
+      padding-right: calc(56px + var(--espace-3));
+    }
+  }
 
   /* Téléphone : comme la maquette, ni « Accueil », ni intertitre des réseaux, ni FR · EN en bas
      (la langue se change dans l'en-tête) */

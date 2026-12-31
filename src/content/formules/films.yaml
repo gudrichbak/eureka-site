@@ -18,7 +18,7 @@ formules:
       - "Editing, music and subtitles"
   - nom_fr: "Publicité ou film d'entreprise"
     nom_en: "Commercial or corporate film"
-    prix: 750000
+    prix: 500000
     mise_en_avant: true
     inclus_fr:
       - "Scénario et storyboard"
@@ -30,7 +30,7 @@ formules:
       - "Editing, color grading, subtitles"
   - nom_fr: "Événement"
     nom_en: "Event"
-    prix: 350000
+    prix: 250000
     inclus_fr:
       - "Captation multi-caméras"
       - "Film résumé et teaser"

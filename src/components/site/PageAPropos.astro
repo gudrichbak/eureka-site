@@ -1,7 +1,6 @@
 ---
 // Page À propos, d'après la maquette HF-APropos.
 // Les textes viennent de src/content/pages/a-propos-fr.yaml et a-propos-en.yaml.
-import Confiance from './Confiance.astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -16,9 +15,8 @@ import portraitCube from '../../assets/images/apropos/portrait-cube.jpg';
 import photoEquipe from '../../assets/images/apropos/equipe.jpg';
 import portraitEureka from '../../assets/images/apropos/eureka.jpg';
 import portraitGudRich from '../../assets/images/apropos/gud-rich.jpg';
-import logoFilms from '../../assets/logos/films-blanc.png';
 // Tuiles des pôles sur fond blanc : logos officiels en couleur.
-// Films n'existe qu'en blanc : il garde une petite plaque bordeaux (en attendant un logo Films en couleur).
+import logoFilms from '../../assets/logos/films-couleur.png';
 import logoPhotos from '../../assets/logos/photos-couleur.png';
 import logoDesign from '../../assets/logos/design-couleur.png';
 import logoSkypixel from '../../assets/logos/skypixel-couleur.png';
@@ -57,7 +55,7 @@ const portraits = [
 
 <Site langue={langue} page="apropos">
   <section class="ouverture">
-    <Image class="fond" src={photoTournage} alt="" width={1600} loading="eager" />
+    <Image class="fond" src={photoTournage} alt="" widths={[480, 800, 1280, 1600]} sizes="100vw" loading="eager" />
     <div class="voile"></div>
     <div class="ouverture-texte">
       <h1>{d.ouverture.titre.map((ligne, i) => (i > 0 ? [<br />, ligne] : ligne))}</h1>
@@ -74,9 +72,9 @@ const portraits = [
 
   <section class="histoire">
     <div class="photos">
-      <Image class="photo plateau ordi" style="--cadrage: 50% 20%" src={portraitSourire} alt="" width={560} />
+      <Image class="photo plateau ordi" style="--cadrage: 50% 20%" src={portraitSourire} alt="" widths={[280, 560]} sizes="248px" />
       <Image class="photo plateau mobile" style="--cadrage: 50% 35%" src={portraitCube} alt="" width={400} />
-      <Image class="photo equipe" src={photoEquipe} alt="" width={600} />
+      <Image class="photo equipe" src={photoEquipe} alt="" widths={[300, 600]} sizes="(min-width: 1024px) 268px, 170px" />
       <div class="flottant poles-carte">
         <div class="ligne-haut">
           <strong>{d.histoire.carte_poles.titre}</strong>
@@ -156,29 +154,29 @@ const portraits = [
     }
   </section>
 
-  <section class="bloc sans-haut" id="poles">
+  <section class="bloc sans-haut gris" id="poles">
     <div class="entete">
       <h2>{d.poles.titre}</h2>
       <p class="chapo">{d.poles.texte}</p>
     </div>
-    <div class="tuiles">
+    <!-- Encadré blanc : un pôle par ligne sur téléphone (avec son numéro), cinq colonnes sur ordinateur -->
+    <ul class="tuiles">
       {
-        POLES.map((p) => (
-          <a class="tuile" href={PAGES[p][langue]} style={`--couleur: var(--${p}); --couleur-texte: var(--${p}-texte)`}>
-            <span class:list={['tuile-logo-fond', { plaque: p === 'films' }]}>
-              <Image class="tuile-logo" src={logos[p]} alt={`Eureka ${t.nav[p]}`} height={80} />
-            </span>
-            <div class="tuile-bas">
+        POLES.map((p, i) => (
+          <li class="tuile" style={`--couleur-texte: var(--${p}-texte)`}>
+            <span class="tuile-numero mobile" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="tuile-corps">
+              <Image class="tuile-logo" src={logos[p]} alt={`Eureka ${t.nav[p]}`} height={120} />
               <span class="tuile-texte">{d.poles[p]}</span>
-              <span class="decouvrir">
+              <a class="decouvrir" href={PAGES[p][langue]} aria-label={`${d.poles.decouvrir} Eureka ${t.nav[p]}`}>
                 {d.poles.decouvrir}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={fleche} /></svg>
-              </span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
             </div>
-          </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </section>
 
   <section class="bloc gris methode">
@@ -229,8 +227,6 @@ const portraits = [
       }
     </div>
   </section>
-
-  <Confiance langue={langue} />
 
   <section class="appel">
     <div class="appel-texte">
@@ -344,14 +340,6 @@ const portraits = [
     gap: var(--espace-5);
     padding: 20px var(--marge);
   }
-  .sans-haut {
-    gap: 28px;
-  }
-  /* Pôles : titre et phrase calés à droite (maquettes) */
-  #poles .entete {
-    align-items: flex-end;
-    text-align: end;
-  }
   .gris {
     background: var(--gris-clair);
   }
@@ -387,59 +375,69 @@ const portraits = [
     line-height: 24px;
   }
 
-  /* Tuiles des pôles */
-  .tuiles {
-    display: grid;
-    gap: 12px;
+  /* Pôles (maquettes du 30/12) : encadré blanc aux coins ronds, un pôle par ligne */
+  .sans-haut {
+    gap: var(--espace-4);
   }
-  /* Tuile : filet de couleur en haut, texte à la couleur du pôle, fond gris au survol (maquettes) */
+  .tuiles {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: var(--espace-1) 0;
+    border-radius: 12px;
+    background: var(--blanc);
+    list-style: none;
+  }
   .tuile {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 180px;
-    padding: var(--espace-4) var(--espace-1) 20px;
-    border-top: 2px solid var(--couleur);
-    color: var(--couleur-texte);
-    transition: background 0.2s;
+    gap: 18px;
+    padding: var(--espace-4) 20px;
   }
-  .tuile:hover {
-    background: var(--gris-clair);
+  .tuile + .tuile {
+    border-top: 1px solid var(--ligne);
   }
-  .tuile-logo-fond {
-    align-self: flex-start;
+  .tuile-numero {
+    flex: 0 0 52px;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    text-align: center;
   }
-  .tuile :global(.tuile-logo) {
-    width: auto;
-    height: 40px;
-  }
-  .plaque {
-    padding: 0 6px;
-    border-radius: 6px;
-    background: var(--films);
-  }
-  .plaque :global(.tuile-logo) {
-    height: 34px;
-    margin: 3px 0;
-  }
-  .tuile-bas {
+  .tuile-corps {
     display: flex;
+    flex: 1;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
+    min-width: 0;
+  }
+  /* align-self : sans lui, la colonne étire le logo sur toute sa largeur (logo déformé) */
+  .tuile :global(.tuile-logo) {
+    align-self: flex-start;
+    width: auto;
+    max-width: 100%;
+    height: 50px;
+    object-fit: contain;
   }
   .tuile-texte {
     color: var(--etiquette);
-    font-size: 15px;
-    line-height: 23px;
+    font-size: 14px;
+    line-height: 22px;
   }
   .decouvrir {
     display: inline-flex;
+    align-self: flex-start;
     align-items: center;
-    gap: var(--espace-1);
-    font-size: 14px;
+    gap: 6px;
+    height: 38px;
+    padding: 0 var(--espace-3);
+    border: 1.5px solid var(--couleur-texte);
+    border-radius: 4px;
+    color: var(--couleur-texte);
+    font-size: 13px;
     font-weight: 600;
   }
-  .tuile:hover .decouvrir svg {
+  .decouvrir:hover svg {
     transform: translateX(3px);
   }
 
@@ -454,15 +452,16 @@ const portraits = [
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 20px 0;
-    border-top: 1px solid var(--ligne);
+    padding: 12px 0;
   }
-  /* « .etapes » en plus : sinon la règle « .etapes span » (texte de 15 px) l'emporte */
+  /* « .etapes » en plus : sinon la règle « .etapes span » (texte de 15 px) l'emporte.
+     Grands numéros gris, sans filet (maquettes du 30/12) */
   .etapes .numero {
-    font-size: 13px;
-    line-height: 1.5;
-    font-weight: 600;
-    color: var(--etiquette);
+    font-size: 36px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--gris-chapo);
   }
   .etapes strong {
     font-size: 20px;
@@ -525,7 +524,6 @@ const portraits = [
       font-size: 17px;
       line-height: 28px;
     }
-    .tuiles,
     .etapes {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -582,22 +580,28 @@ const portraits = [
       gap: var(--espace-5);
     }
     .etapes li {
-      padding: var(--espace-4) 0 0;
-      border-top: 2px solid var(--ink);
+      padding: 0;
     }
     .tuiles {
+      display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: var(--espace-3);
+      margin-top: 48px;
+      padding: 56px 12px;
     }
     .tuile {
-      gap: 20px;
-      height: auto;
-      min-height: 240px;
-      padding: 28px var(--espace-1) var(--espace-2);
+      padding: 0 28px;
     }
-    /* Ordinateur : la description passe au milieu de la tuile */
-    .tuile-bas {
-      display: contents;
+    .tuile + .tuile {
+      border-top: 0;
+    }
+    .tuile-corps {
+      gap: 18px;
+    }
+    .tuile :global(.tuile-logo) {
+      height: 60px;
+    }
+    .tuile-texte {
+      min-height: 88px;
     }
     .appel {
       flex-direction: row;
@@ -619,9 +623,10 @@ const portraits = [
     }
     /* Numéros des étapes en grand (maquette ordinateur) */
     .etapes .numero {
-      font-size: 44px;
-      line-height: 48px;
-      letter-spacing: -0.02em;
+      font-size: 72px;
+      line-height: 72px;
+      font-weight: 600;
+      color: var(--etiquette);
     }
     .appel p {
       font-size: 18px;

@@ -52,7 +52,7 @@ methode:
       texte: "Color grading, sound, subtitles, every format."
 
 devis:
-  titre: "Tell us about your film"
+  titre: "Your film"
   type: "Project type"
   types:
     - "Commercial"

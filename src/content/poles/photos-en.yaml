@@ -52,7 +52,7 @@ methode:
       texte: "Retouched photos in a private gallery."
 
 devis:
-  titre: "Book a session"
+  titre: "Your session"
   type: "Session type"
   types:
     - "Studio"

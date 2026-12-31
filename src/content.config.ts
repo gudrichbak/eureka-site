@@ -20,6 +20,9 @@ const formules = defineCollection({
         texte_en: z.string().optional(),
         /** true : la formule a son haut en couleur et l'étiquette « Le plus choisi » */
         mise_en_avant: z.boolean().default(false),
+        /** Étiquette de la formule mise en avant, à la place de « Le plus choisi » (facultatif) */
+        etiquette_fr: z.string().optional(),
+        etiquette_en: z.string().optional(),
         /** En FCFA, chiffres seulement. Vide = « Sur devis » */
         prix: z.number().int().positive().nullable(),
         /** Ce qui est compris dans la formule : une ligne par tiret */
@@ -165,7 +168,7 @@ const clients = defineCollection({
       /** Place dans la bande : 1 = premier */
       ordre: z.number().int(),
       logo: image(),
-      fond: z.enum(['blanc', 'noir', 'beige', 'bleu']).default('blanc'),
+      fond: z.enum(['blanc', 'noir', 'beige', 'bleu', 'azur']).default('blanc'),
       plein: z.boolean().default(false),
       recadrer: z.boolean().default(false),
     }),
@@ -173,6 +176,8 @@ const clients = defineCollection({
 
 /** Couleurs des pastilles : celles des pôles */
 const couleur = z.enum(['films', 'photos', 'design', 'skypixel', 'store']);
+/** Couleur du bandeau d'une offre : celle d'un pôle, le jaune des offres ou le noir */
+const teinte = z.enum(['films', 'photos', 'design', 'skypixel', 'store', 'jaune', 'noir']);
 
 /** Offres et actualités : un seul fichier, src/content/offres/offres.yaml (accueil et page Studio). */
 const offres = defineCollection({
@@ -180,31 +185,32 @@ const offres = defineCollection({
   schema: ({ image }) =>
     z.object({
       ordre: z.number().int(),
+      /** Place sur la page Studio, si elle diffère de l'accueil (facultatif) */
+      ordre_studio: z.number().int().optional(),
       accueil: z.boolean().default(false),
       studio: z.boolean().default(false),
-      couleur,
+      teinte,
+      teinte_studio: teinte.optional(),
       image: image(),
       cadrage: z.string().default('50% 50%'),
       image_studio: image().optional(),
       cadrage_studio: z.string().optional(),
       lien: z.enum(['studio', 'films', 'photos', 'design', 'skypixel']),
       devis: z.boolean().default(false),
-      /** Accueil : bas de la carte */
-      etiquette_fr: z.string(),
-      etiquette_en: z.string(),
-      quand_fr: z.string(),
-      quand_en: z.string(),
-      prix: z.number().int().positive(),
-      prix_barre: z.number().int().positive().optional(),
-      des: z.boolean().default(false),
       badge_fr: z.string(),
       badge_en: z.string(),
-      infos_fr: z.string(),
-      infos_en: z.string(),
       titre_fr: z.string(),
       titre_en: z.string(),
-      texte_fr: z.string(),
-      texte_en: z.string(),
+      quand_fr: z.string(),
+      quand_en: z.string(),
+      quand_studio_fr: z.string().optional(),
+      quand_studio_en: z.string().optional(),
+      /** Petit calendrier devant la date */
+      calendrier: z.boolean().default(true),
+      prix: z.number().int().positive(),
+      prix_barre: z.number().int().positive().optional(),
+      details_fr: z.string(),
+      details_en: z.string(),
       bouton_fr: z.string(),
       bouton_en: z.string(),
     }),
@@ -239,7 +245,8 @@ const studio = defineCollection({
       titre_fin_mobile: z.string().optional(),
       prix_avant: z.string(),
       prix_apres: z.string(),
-      unite: z.string(),
+      /** Après le prix, ex. « / h » (facultatif) */
+      unite: z.string().optional(),
       bouton_reserver: z.string(),
     }),
     /** Bandeau sombre sous le haut de page : 4 atouts numérotés */
@@ -254,9 +261,10 @@ const studio = defineCollection({
       inclus_titre: z.string(),
       inclus: z.array(z.string()).min(1),
     }),
-    /** Texte de remplacement des 3 photos, dans l'ordre, et bouton sous la galerie */
-    galerie: z.object({ titre: z.string(), images: z.array(z.string()).length(3), bouton: z.string() }),
-    tarifs: z.object({ titre: z.string(), texte: z.string(), image: z.string() }),
+    /** Texte de remplacement des 4 photos, dans l'ordre (la 2e sur ordinateur, la 4e sur téléphone), et bouton sous la galerie */
+    galerie: z.object({ titre: z.string(), images: z.array(z.string()).length(4), bouton: z.string() }),
+    /** Bloc des tarifs : titre et texte facultatifs (la maquette commence par le bandeau photo) */
+    tarifs: z.object({ titre: z.string().optional(), texte: z.string().optional(), image: z.string() }),
     offres: z.object({ titre: z.string(), texte: z.string() }),
     devis: z.object({
       titre: z.string(),

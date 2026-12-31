@@ -1,0 +1,259 @@
+---
+// Une carte d'offre (maquettes HF-Accueil et HF-Studio) : photo, bandeau de couleur, titre, date, prix et détails.
+// Accueil : cartes collées, une sur deux en noir, le titre mène à l'offre.
+// Page Studio : cartes à bord arrondi, avec un bouton de réservation.
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import type { Offre } from '../../lib/offres';
+
+interface Props {
+  offre: Offre;
+  variante: 'accueil' | 'studio';
+  /** Carte noire (accueil) */
+  sombre?: boolean;
+  /** Texte lu par les lecteurs d'écran devant l'ancien prix */
+  prixBarre: string;
+}
+const { offre: o, variante, sombre = false, prixBarre } = Astro.props;
+const accueil = variante === 'accueil';
+---
+
+<article class:list={['carte', variante, { sombre }]} style={o.couleurs}>
+  <div class="visuel">
+    <Image
+      class="remplit"
+      style={`--cadrage: ${o.cadrage}`}
+      src={o.image}
+      alt=""
+      widths={[580, 760]}
+      sizes={accueil ? '(min-width: 1024px) 272px, 290px' : '(min-width: 1024px) 376px, 290px'}
+    />
+  </div>
+  <span class="bande">{o.badge}</span>
+  <div class="corps">
+    <h3>{accueil ? <a href={o.lien}>{o.titre}</a> : o.titre}</h3>
+    <span class="quand">
+      {o.calendrier && <Icone nom="calendrier" taille={16} />}
+      {o.quand}
+    </span>
+    <span class="prix">
+      <span class="montant">{o.prix}</span>
+      <span class="devise">FCFA</span>
+      {
+        o.barre && (
+          <s>
+            <span class="lecteur">{prixBarre} </span>
+            {o.barre}
+          </s>
+        )
+      }
+    </span>
+    <p class="details">{o.details}</p>
+    {!accueil && <a class="action" href={o.lien}>{o.bouton}</a>}
+  </div>
+</article>
+
+<style>
+  /* ---------- Téléphone ---------- */
+  .carte {
+    position: relative;
+    display: flex;
+    flex: 0 0 290px;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--blanc);
+    color: var(--ink);
+    scroll-snap-align: start;
+  }
+  .sombre {
+    background: var(--ink);
+    color: var(--blanc);
+  }
+  .studio {
+    overflow: hidden;
+    border: 1px solid var(--ligne);
+    border-radius: 18px;
+  }
+  .visuel {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    background: var(--sombre);
+  }
+  .studio .visuel {
+    height: 170px;
+  }
+  .bande {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    background: var(--bande);
+    color: var(--bande-texte);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .corps {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 20px 22px;
+  }
+  .studio .corps {
+    padding: 18px;
+  }
+  h3 {
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+  .studio h3 {
+    font-size: 18px;
+  }
+  /* Accueil : toute la carte mène à l'offre */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  h3 a:focus-visible {
+    outline: none;
+  }
+  .carte:has(h3 a:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .quand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--date-clair);
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 600;
+  }
+  .sombre .quand {
+    color: var(--date-sombre);
+  }
+  .quand :global(svg) {
+    flex-shrink: 0;
+  }
+  .prix {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .studio .prix {
+    gap: 8px;
+  }
+  .montant {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .studio .montant {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .devise {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .studio .devise {
+    font-size: 13px;
+  }
+  s {
+    color: var(--etiquette);
+    font-size: 13px;
+  }
+  .studio s {
+    font-size: 14px;
+  }
+  .details {
+    color: var(--etiquette);
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .sombre s,
+  .sombre .details {
+    color: var(--gris-sur-sombre);
+  }
+  .lecteur {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 44px;
+    margin-top: auto;
+    padding: 0 24px;
+    border-radius: var(--rayon-s);
+    background: var(--ink);
+    color: var(--blanc);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .action:hover {
+    opacity: 0.88;
+  }
+
+  /* ---------- Ordinateur ---------- */
+  @media (min-width: 1024px) {
+    .accueil {
+      flex: 1 1 0;
+    }
+    .studio {
+      flex-basis: 376px;
+    }
+    .visuel {
+      height: 230px;
+    }
+    .studio .visuel {
+      height: 188px;
+    }
+    .bande {
+      height: 36px;
+    }
+    .corps {
+      padding: 24px 28px 26px;
+    }
+    .studio .corps {
+      padding: 22px;
+    }
+    h3 {
+      font-size: 18px;
+    }
+    .studio h3 {
+      font-size: 20px;
+      line-height: 26px;
+    }
+    .montant {
+      font-size: 32px;
+      line-height: 38px;
+    }
+    .studio .montant {
+      font-size: 36px;
+      line-height: 40px;
+    }
+    .action {
+      align-self: flex-start;
+      width: 220px;
+      height: 48px;
+      font-size: 15px;
+    }
+  }
+</style>

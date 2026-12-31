@@ -144,13 +144,11 @@ const fr = {
   /** Bloc « Offres & actualités » (accueil) et « Promotions & offres de saison » (page Studio) */
   offres: {
     titre: 'Offres & actualités',
-    texte: 'Promotions du moment, offres de saison et nouveautés du studio, à réserver en ligne ou sur WhatsApp.',
+    texte: 'Promotions du moment, offres de saison et nouveautés, à réserver en ligne ou sur WhatsApp.',
     /** Grand mot du bloc de l'accueil, suivi d'un point blanc */
     grand: 'offres',
-    des: 'Dès',
     prixBarre: 'Au lieu de',
     point: 'Afficher l\'offre',
-    toutes: 'Voir toutes les offres',
     precedent: 'Offre précédente',
     suivant: 'Offre suivante',
   },
@@ -183,9 +181,8 @@ const fr = {
       texte: 'Portraits, événements, produits, corporate : de la préparation à la retouche.',
       bouton2: 'Réserver un shooting',
       /** Lien vers la page Studio, sous les boutons ; le prix vient de src/content/formules/studio.yaml */
-      studioTitre: 'Découvrir notre studio photo',
-      studioTexte: 'Fond cyclo, éclairage pro · dès',
-      parHeure: ' / h',
+      studioTitre: 'Réservez votre séance studio',
+      studioTexte: 'Fond cyclo, éclairage pro · à partir de',
     },
     design: {
       titre: 'Des visuels qui font passer',
@@ -204,9 +201,7 @@ const fr = {
     projets: 'Quelques projets',
     precedent: 'Projet précédent',
     suivant: 'Projet suivant',
-    devisTitre: 'Un projet, un événement ?',
-    /** Téléphone : titre plus court (maquette) */
-    devisTitreMobile: 'Un projet ?',
+    devisTitre: 'Un projet ?',
     devisTexte: 'Réponse en moins de 24 h. Vous pouvez aussi nous écrire directement sur WhatsApp.',
     /** Ordinateur : texte plus long et deux garanties cochées (maquette) */
     devisTexteOrdi:
@@ -224,8 +219,10 @@ const fr = {
     rayonsTitre: 'Ce que vous trouverez',
     rayonsTexte: "Aperçu des rayons prévus à l'ouverture.",
     rayons: ['Caméras et appareils photo', 'Objectifs', 'Drones', 'Éclairage', 'Audio et micros', 'Accessoires'],
+    // Choix en plus dans le formulaire « Restez informé » (pas un rayon)
+    autres: 'Autres',
     bientot: 'Bientôt',
-    notifTitre: "Soyez prévenu de l'ouverture",
+    notifTitre: 'Restez informé',
     notifTexte: "Recevez un message le jour de l'ouverture du Store.",
     prenom: 'Prénom',
     contact: 'WhatsApp ou e-mail',
@@ -253,7 +250,7 @@ const fr = {
     carte: 'Carte · localisation du studio',
     horaires: 'Horaires',
     rendezVous: 'Tournages et séances sur rendez-vous, y compris le week-end.',
-    messageTitre: 'Envoyez-nous un message',
+    messageTitre: 'Écrivez-nous',
     messageTexte: 'Dites-nous ce que vous préparez : nous revenons vers vous avec une proposition et un devis.',
     atouts: ['Réponse sous 24 h', 'Un seul interlocuteur pour tous les pôles'],
     pole: 'Pôle concerné',
@@ -493,12 +490,10 @@ const en: typeof fr = {
   },
   offres: {
     titre: 'Offers & news',
-    texte: 'Current promotions, seasonal offers and studio news, to book online or on WhatsApp.',
+    texte: 'Current promotions, seasonal offers and news, to book online or on WhatsApp.',
     grand: 'offers',
-    des: 'From',
     prixBarre: 'Instead of',
     point: 'Show offer',
-    toutes: 'See all offers',
     precedent: 'Previous offer',
     suivant: 'Next offer',
   },
@@ -529,9 +524,8 @@ const en: typeof fr = {
       titre: 'Studio & on location',
       texte: 'Portraits, events, products, corporate: from preparation to retouching.',
       bouton2: 'Book a shoot',
-      studioTitre: 'Discover our photo studio',
+      studioTitre: 'Book your studio session',
       studioTexte: 'Cyclorama, pro lighting · from',
-      parHeure: ' / h',
     },
     design: {
       titre: 'Visuals that get',
@@ -550,8 +544,7 @@ const en: typeof fr = {
     projets: 'Selected projects',
     precedent: 'Previous project',
     suivant: 'Next project',
-    devisTitre: 'A project, an event?',
-    devisTitreMobile: 'A project?',
+    devisTitre: 'A project?',
     devisTexte: 'We reply within 24 hours. You can also message us directly on WhatsApp.',
     devisTexteOrdi:
       'Film, photos, design or drone: tell us about your project or event in a few words. We reply within 24 hours. You can also message us directly on WhatsApp.',
@@ -568,8 +561,9 @@ const en: typeof fr = {
     rayonsTitre: "What you'll find",
     rayonsTexte: 'A preview of the departments planned for opening day.',
     rayons: ['Cameras', 'Lenses', 'Drones', 'Lighting', 'Audio and microphones', 'Accessories'],
+    autres: 'Other',
     bientot: 'Soon',
-    notifTitre: 'Get notified when we open',
+    notifTitre: 'Stay informed',
     notifTexte: 'Receive a message on the day the Store opens.',
     prenom: 'First name',
     contact: 'WhatsApp or email',
@@ -597,7 +591,7 @@ const en: typeof fr = {
     carte: 'Map · studio location',
     horaires: 'Opening hours',
     rendezVous: 'Shoots and sessions by appointment, weekends included.',
-    messageTitre: 'Send us a message',
+    messageTitre: 'Write to us',
     messageTexte: 'Tell us what you are planning: we will get back to you with a proposal and a quote.',
     atouts: ['Reply within 24 hours', 'A single contact for every division'],
     pole: 'Division',
