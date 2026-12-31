@@ -784,17 +784,11 @@ const portraits = [
   .histoire-texte .action {
     align-self: flex-start;
   }
-  /* Téléphone (maquette) : titre centré, texte justifié, bouton centré */
+  /* Téléphone (maquettes du 31/12) : titre et bouton à gauche, texte justifié */
   @media (max-width: 1023px) {
-    .histoire-texte .entete {
-      text-align: center;
-    }
     .paragraphes {
       text-align: justify;
       hyphens: auto;
-    }
-    .histoire-texte .action {
-      align-self: center;
     }
     /* Notre méthode : titre en capitales, centré */
     .methode h2 {
@@ -1221,6 +1215,12 @@ const portraits = [
     .methode h2 {
       text-transform: uppercase;
       letter-spacing: 0.02em;
+    }
+  }
+  /* « Maison de création » : 32 px à partir de la tablette (maquette ordinateur du 31/12) */
+  @media (min-width: 768px) {
+    .histoire-texte .capitales {
+      font-size: 32px;
     }
   }
 </style>
