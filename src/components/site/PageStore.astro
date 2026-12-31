@@ -69,6 +69,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
       <p>{s.notifTexte}</p>
     </div>
     <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
+      <div class="champs">
       <div>
         <label for="s-nom">{s.prenom}</label>
         <input maxlength="120" id="s-nom" name={s.prenom} type="text" autocomplete="given-name" required />
@@ -76,6 +77,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
       <div>
         <label for="s-contact">{s.contact}</label>
         <input maxlength="254" id="s-contact" name={s.contact} type="text" required />
+      </div>
       </div>
       <fieldset>
         <legend>{s.interets}</legend>
@@ -206,7 +208,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
   .notif {
     display: flex;
     flex-direction: column;
-    gap: var(--espace-4);
+    gap: 20px;
     padding: 20px var(--marge);
     background: var(--store);
     color: var(--blanc);
@@ -224,10 +226,11 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
   }
   .notif-texte p {
     font-size: 15px;
-    line-height: 24px;
+    line-height: 22px;
     opacity: 0.92;
   }
-  form {
+  form,
+  .champs {
     display: flex;
     flex-direction: column;
     gap: var(--espace-3);
@@ -324,10 +327,11 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     padding: 20px var(--marge);
     background: var(--gris-clair);
   }
+  /* Téléphone (maquette) : 12 px entre titre et texte, bouton 4 px plus bas */
   .maintenant div {
     display: flex;
     flex-direction: column;
-    gap: var(--espace-2);
+    gap: 12px;
   }
   .maintenant h2 {
     font-size: 24px;
@@ -340,7 +344,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     line-height: 22px;
   }
   .maintenant .action {
-    margin-top: var(--espace-2);
+    margin-top: var(--espace-1);
   }
 
   @media (min-width: 768px) {
@@ -361,27 +365,38 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
       background: var(--whatsapp);
       color: var(--blanc);
     }
+    /* Maquette du 31/12 : une seule colonne centrée, formulaire de 720 px,
+       prénom et contact côte à côte, bouton centré */
     .notif {
-      flex-direction: row;
-      gap: 96px;
+      align-items: center;
+      gap: 40px;
       padding: 48px 48px;
     }
-    .notif-texte,
-    form {
-      flex: 1;
+    .notif-texte {
+      align-items: center;
+      gap: 12px;
+      text-align: center;
     }
-    /* Titre en capitales, centré dans sa colonne (maquettes du 30/12) */
-  .notif-texte :global(h2) {
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    text-align: center;
-  }
-  .notif-texte p {
+    .notif-texte p {
       font-size: 16px;
       line-height: 26px;
     }
     .notif :global(h2) {
-      font-size: 44px;
+      font-size: 40px;
+      line-height: 1.25;
+    }
+    form {
+      width: 720px;
+      max-width: 100%;
+    }
+    .champs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .notif .action {
+      align-self: center;
+      margin-top: var(--espace-3);
     }
     .maintenant {
       flex-direction: row;
@@ -399,6 +414,9 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     .maintenant .action {
       align-self: center;
       margin-top: 0;
+    }
+    .maintenant div {
+      gap: var(--espace-2);
     }
   }
 
