@@ -8,8 +8,8 @@ categorie_fr: "Studio"
 categorie_en: "Studio"
 image: ../../assets/realisations/photos-couple-noir-studio.jpg
 cadrage: "50% 30%"
-phare: true
-ordre_accueil: 2
+# Retirée de l'accueil (maquettes du 31/12), reste sur la page Photos
+phare: false
 ordre: 3
 brouillon: false
 ---
