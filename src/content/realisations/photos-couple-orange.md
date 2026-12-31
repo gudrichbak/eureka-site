@@ -9,7 +9,7 @@ categorie_en: "Studio"
 image: ../../assets/realisations/photos-couple-orange.jpg
 cadrage: "50% 35%"
 phare: true
-ordre_accueil: 1
-ordre: 1
+ordre_accueil: 5
+ordre: 5
 brouillon: false
 ---

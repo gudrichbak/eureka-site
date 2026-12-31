@@ -9,7 +9,7 @@ categorie_en: "Studio"
 image: ../../assets/realisations/photos-couple-vert.jpg
 cadrage: "50% 50%"
 phare: true
-ordre_accueil: 2
-ordre: 2
+ordre_accueil: 1
+ordre: 1
 brouillon: false
 ---

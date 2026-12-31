@@ -9,7 +9,7 @@ categorie_en: "Print"
 image: ../../assets/realisations/design-save-the-date.jpg
 cadrage: "50% 30%"
 phare: true
-ordre_accueil: 13
+ordre_accueil: 26
 page_pole: false
 ordre: 20
 brouillon: false

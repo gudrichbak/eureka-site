@@ -9,7 +9,7 @@ categorie_en: "On location"
 image: ../../assets/realisations/photos-remise-diplome.jpg
 cadrage: "50% 30%"
 phare: true
-ordre_accueil: 4
-ordre: 4
+ordre_accueil: 19
+ordre: 19
 brouillon: false
 ---

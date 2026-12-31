@@ -9,7 +9,7 @@ categorie_en: "Events"
 image: ../../assets/realisations/photos-eventail-jaune.jpg
 cadrage: "50% 25%"
 phare: true
-ordre_accueil: 7
-ordre: 7
+ordre_accueil: 22
+ordre: 22
 brouillon: false
 ---

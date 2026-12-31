@@ -1,5 +1,5 @@
 ---
-// Carrousel « Promotions & offres de saison » de la page Studio (cartes CarteOffre).
+// Carrousel « Nos offres » de la page Studio (cartes CarteOffre).
 // Les offres se modifient dans src/content/offres/offres.yaml.
 // Ordinateur : cartes de 376 px, flèches en haut à droite. Téléphone : cartes de 290 px, on glisse au doigt.
 import CarteOffre from './CarteOffre.astro';
@@ -119,5 +119,11 @@ const offres = await offresDe('studio', langue);
     .piste > :global(:last-child) {
       margin-right: auto;
     }
+  }
+
+  /* Maquettes du 31/12 : titres de section en capitales */
+  h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 </style>

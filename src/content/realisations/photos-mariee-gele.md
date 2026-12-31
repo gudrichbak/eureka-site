@@ -9,7 +9,7 @@ categorie_en: "Events"
 image: ../../assets/realisations/photos-mariee-gele.jpg
 cadrage: "50% 35%"
 phare: true
-ordre_accueil: 3
-ordre: 3
+ordre_accueil: 6
+ordre: 6
 brouillon: false
 ---

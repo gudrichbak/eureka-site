@@ -9,7 +9,7 @@ categorie_en: "Print"
 image: ../../assets/realisations/design-vuka-affiche.jpg
 cadrage: "50% 30%"
 phare: true
-ordre_accueil: 19
+ordre_accueil: 32
 page_pole: false
 ordre: 22
 brouillon: false

@@ -9,7 +9,7 @@ categorie_en: "Studio"
 image: ../../assets/realisations/photos-diplome-toge.jpg
 cadrage: "50% 28%"
 phare: true
-ordre_accueil: 10
-ordre: 10
+ordre_accueil: 23
+ordre: 23
 brouillon: false
 ---

@@ -9,7 +9,7 @@ categorie_en: "Studio"
 image: ../../assets/realisations/photos-beaute-noir-blanc.jpg
 cadrage: "50% 35%"
 phare: true
-ordre_accueil: 5
-ordre: 5
+ordre_accueil: 20
+ordre: 20
 brouillon: false
 ---

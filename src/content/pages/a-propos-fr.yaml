@@ -46,7 +46,7 @@ guide:
       texte: Des délais tenus et un seul interlocuteur pour tout le projet.
 
 poles:
-  titre: Cinq métiers, une seule équipe
+  titre: Cinq métiers
   texte: Chaque pôle a son expertise. Ensemble, ils couvrent tout ce dont votre projet a besoin, de l'idée à la diffusion.
   decouvrir: Découvrir
   films: Films institutionnels, publicités, clips, captation d'événements.
@@ -68,7 +68,7 @@ methode:
       texte: Montage, retouches, formats adaptés à chaque canal, dans les délais.
 
 equipe:
-  titre: Les visages derrière Eureka
+  titre: Notre équipe
   texte: "Deux cofondateurs, une même ambition : faire rayonner la création congolaise."
   membres:
     - nom: Eureka Moumbouolo
