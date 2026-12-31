@@ -37,7 +37,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
             <Icone nom="cloche" />
             {haut.bouton1}
           </a>
-          <a class="action ligne" href="#maintenant">{haut.bouton2}</a>
         </div>
       </div>
       <div class="pos haut-boutons mobile" style="--mx: 20; --mb: 36; --mw: 350">
@@ -45,7 +44,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
           <Icone nom="cloche" />
           {haut.bouton1}
         </a>
-        <a class="action ligne" href="#maintenant">{haut.bouton2}</a>
       </div>
       <span class="pos coin ordi" style="--r: 0; --b: 0; --w: 120; --h: 110" aria-hidden="true"></span>
     </div>
@@ -155,10 +153,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     font-size: 14px;
     text-transform: uppercase;
   }
-  .haut-boutons .ligne {
-    border: 1.5px solid var(--ink);
-    color: var(--ink);
-  }
   .coin {
     border-top-left-radius: 60px;
     background: var(--store-fond);
@@ -182,7 +176,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
       font-size: 18px;
       line-height: 27px;
     }
-    /* Entre 1024 et 1060 px, les deux boutons ne tiennent pas sur une ligne : le second passe dessous */
     .haut-boutons {
       flex-direction: row;
       flex-wrap: wrap;
