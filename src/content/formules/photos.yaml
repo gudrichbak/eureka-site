@@ -9,11 +9,11 @@ formules:
     nom_en: "Small budget"
     prix: 15000
     inclus_fr:
-      - "5 photos retouchées"
+      - "7 photos retouchées"
       - "1 fond"
       - "1 tenue"
     inclus_en:
-      - "5 retouched photos"
+      - "7 retouched photos"
       - "1 backdrop"
       - "1 outfit"
   - nom_fr: "Séance studio"
@@ -21,11 +21,11 @@ formules:
     prix: 35000
     inclus_fr:
       - "2 à 3 tenues possibles"
-      - "15 photos retouchées"
+      - "20 photos retouchées"
       - "Galerie en ligne privée"
     inclus_en:
       - "2 to 3 outfits"
-      - "15 retouched photos"
+      - "20 retouched photos"
       - "Private online gallery"
   - nom_fr: "Séance extérieure"
     nom_en: "On-location session"
