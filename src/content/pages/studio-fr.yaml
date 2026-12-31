@@ -42,12 +42,11 @@ plateau:
 
 galerie:
   titre: Le studio en images
-  # 4 photos : la 2e n'est montrée que sur ordinateur, la 4e que sur téléphone
+  # 3 photos, dans l'ordre : plateau, portrait (plus haut), fond cyclo
   images:
     - Plateau, éclairages et poste de retouche
     - Portrait réalisé en séance studio
     - Fond cyclo et softbox
-    - Studio en ambiance rouge, séance en cours
   bouton: Réserver votre séance
 
 tarifs:

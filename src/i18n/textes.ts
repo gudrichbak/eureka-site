@@ -61,7 +61,6 @@ const fr = {
     designAdorons: 'Visuel du concert « Adorons ensemble », création Eureka Design',
     drone: 'Drone utilisé par Eureka Skypixel pour les prises de vue aériennes',
     portraitSourire: 'Portrait studio d\'une jeune femme souriante en blanc, par Eureka à Brazzaville',
-    portraitCube: 'Portrait studio d\'une jeune femme assise sur un cube, par Eureka à Brazzaville',
     portraitChaise: 'Portrait studio d\'un homme en blanc assis sur une chaise, par Eureka à Brazzaville',
   },
 
@@ -427,7 +426,6 @@ const en: typeof fr = {
     designAdorons: 'Artwork for the "Adorons ensemble" concert, designed by Eureka Design',
     drone: 'Drone used by Eureka Skypixel for aerial footage',
     portraitSourire: 'Studio portrait of a smiling young woman in white, by Eureka in Brazzaville',
-    portraitCube: 'Studio portrait of a young woman sitting on a cube, by Eureka in Brazzaville',
     portraitChaise: 'Studio portrait of a man in white sitting on a chair, by Eureka in Brazzaville',
   },
 

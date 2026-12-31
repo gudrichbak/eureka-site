@@ -262,7 +262,7 @@ const studio = defineCollection({
       inclus: z.array(z.string()).min(1),
     }),
     /** Texte de remplacement des 4 photos, dans l'ordre (la 2e sur ordinateur, la 4e sur téléphone), et bouton sous la galerie */
-    galerie: z.object({ titre: z.string(), images: z.array(z.string()).length(4), bouton: z.string() }),
+    galerie: z.object({ titre: z.string(), images: z.array(z.string()).length(3), bouton: z.string() }),
     /** Bloc des tarifs : titre et texte facultatifs (la maquette commence par le bandeau photo) */
     tarifs: z.object({ titre: z.string().optional(), texte: z.string().optional(), image: z.string() }),
     offres: z.object({ titre: z.string(), texte: z.string() }),

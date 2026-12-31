@@ -41,12 +41,11 @@ plateau:
 
 galerie:
   titre: The studio in pictures
-  # 4 photos: the 2nd is only shown on desktop, the 4th only on phones
+  # 3 photos, in order: set, portrait (taller), cyclorama
   images:
     - Set, lighting and retouching station
     - Portrait taken during a studio session
     - Cyclorama and softbox
-    - The studio in red light, during a shoot
   bouton: Book your session
 
 tarifs:
