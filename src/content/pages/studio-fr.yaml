@@ -12,7 +12,7 @@ ouverture:
   titre_fin_mobile: vous.
   # Encadré du prix (ordinateur ; le prix vient de la première formule de src/content/formules/studio.yaml)
   prix_avant: Séances photo à partir de
-  prix_apres: 2 à 3 tenues · 15 photos retouchées
+  prix_apres: 2 à 3 tenues · 20 photos retouchées
   bouton_reserver: Réserver votre séance studio
 
 atouts:
@@ -34,7 +34,7 @@ plateau:
   image: Portrait en tailleur blanc sur fond orange, séance studio
   inclus_titre: Ce qui est inclus
   inclus:
-    - 15 photos retouchées par séance
+    - 20 photos retouchées par séance
     - 2 à 3 tenues possibles
     - Fond cyclo blanc ou ambiances colorées
     - Retouche de qualité

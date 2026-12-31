@@ -12,7 +12,7 @@ ouverture:
   titre_fin_mobile: you.
   # Price box (desktop; the price comes from the first package in src/content/formules/studio.yaml)
   prix_avant: Photo sessions from
-  prix_apres: 2 to 3 outfits · 15 retouched photos
+  prix_apres: 2 to 3 outfits · 20 retouched photos
   bouton_reserver: Book your studio session
 
 atouts:
@@ -33,7 +33,7 @@ plateau:
   image: Portrait in a white suit on an orange backdrop, studio session
   inclus_titre: What's included
   inclus:
-    - 15 retouched photos per session
+    - 20 retouched photos per session
     - 2 to 3 outfits
     - White cyclorama or coloured moods
     - Quality retouching
