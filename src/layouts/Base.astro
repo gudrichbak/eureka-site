@@ -5,6 +5,8 @@ import '@fontsource/poppins/latin-300.css';
 import '@fontsource/poppins/latin-600.css';
 import '../styles/global.css';
 import type { Langue } from '../i18n/textes';
+import { CONTACT, RESEAUX } from '../config';
+import logo from '../assets/logos/eureka-noir.png';
 
 interface Props {
   langue: Langue;
@@ -23,6 +25,27 @@ const partage = url('/partage.png');
 // Construction sur l'ordinateur (pas de nom de branche) : rien ne change.
 const branche = process.env.WORKERS_CI_BRANCH;
 const apercu = Boolean(branche) && branche !== 'main';
+
+// Carte d'identité pour Google (données structurées schema.org), sur la page d'accueil seulement.
+// Tout vient de src/config.ts : changer un numéro ou un réseau là-bas met aussi cette carte à jour.
+// Les horaires n'y sont pas tant qu'ils restent « à confirmer » dans config.ts.
+const accueil = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
+const carteGoogle = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Eureka',
+  url: url(langue === 'fr' ? '/' : '/en/'),
+  logo: url(logo.src),
+  image: partage,
+  description,
+  email: CONTACT.email,
+  telephone: CONTACT.telephones.map((t) => t.lien),
+  address: { '@type': 'PostalAddress', addressLocality: 'Brazzaville', addressCountry: 'CG' },
+  areaServed: { '@type': 'Country', name: 'Congo' },
+  sameAs: RESEAUX.map((r) => r.url).filter(Boolean),
+};
+// « < » échappé : le texte ne peut pas fermer la balise par accident
+const carteGoogleJson = JSON.stringify(carteGoogle).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -53,6 +76,8 @@ const apercu = Boolean(branche) && branche !== 'main';
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
           <meta name="twitter:card" content="summary_large_image" />
+          {/* Données lues par Google, pas du JavaScript : la règle de sécurité (script-src) ne les bloque pas */}
+          {accueil && <script type="application/ld+json" is:inline set:html={carteGoogleJson} />}
         </>
       ) : (
         <meta name="robots" content="noindex" />

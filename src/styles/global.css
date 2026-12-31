@@ -160,6 +160,14 @@ a {
   outline: 3px solid var(--skypixel);
   outline-offset: 3px;
 }
+/* Champs de saisie des formulaires : pas de contour bleu (demande du porteur du projet).
+   Le bord du champ fonce à la place, pour que l'on voie toujours où l'on écrit. */
+input:not([type='checkbox']):not([type='radio']):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+}
 
 /* 3. Boutons */
 .bouton {

@@ -67,6 +67,9 @@ const nomPage = page === 'mentions' ? t.menu : t.nav[page];
         </a>
       ))
     }
+    <a href={PAGES.studio[langue]} aria-current={page === 'studio' ? 'page' : undefined}>
+      {t.nav.studio}
+    </a>
     <a href={PAGES.apropos[langue]} aria-current={page === 'apropos' ? 'page' : undefined}>
       {t.nav.apropos}
     </a>
@@ -113,7 +116,7 @@ const nomPage = page === 'mentions' ? t.menu : t.nav[page];
             ))
           }
           <li>
-            <a href={PAGES.studio[langue]} aria-current={page === 'studio' ? 'page' : undefined}>{t.leStudio}</a>
+            <a href={PAGES.studio[langue]} aria-current={page === 'studio' ? 'page' : undefined}>{t.nav.studio}</a>
           </li>
           <li>
             <a href={PAGES.apropos[langue]} aria-current={page === 'apropos' ? 'page' : undefined}>{t.nav.apropos}</a>
@@ -365,13 +368,20 @@ const nomPage = page === 'mentions' ? t.menu : t.nav[page];
     }
   }
 
-  /* Petit ordinateur : menu un peu plus serré pour que tout tienne sur une ligne */
+  /* Petit ordinateur : menu plus serré pour que tout tienne sur une ligne,
+     colonnes du logo et des boutons à leur taille exacte (avec Studio, 9 liens) */
   @media (min-width: 1024px) and (max-width: 1279px) {
     header {
+      grid-template-columns: auto 1fr auto;
+      column-gap: var(--espace-2);
       padding: 0 24px;
     }
+    .poles {
+      gap: 0;
+    }
     .poles a {
-      padding: 9px 8px;
+      padding: 9px 5px;
+      white-space: nowrap;
     }
     .actions {
       gap: var(--espace-2);
