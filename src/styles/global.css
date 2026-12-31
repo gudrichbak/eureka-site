@@ -91,6 +91,10 @@
   --blanc-28: rgb(255 255 255 / 0.28);
   /* Bloc « offres. » de l'accueil */
   --jaune-offres: #ffd701;
+  /* Visionneuse plein écran des réalisations */
+  --voile-visionneuse: rgb(12 11 14 / 0.94);
+  --fond-fleche-visionneuse: rgb(20 19 23 / 0.5);
+  --blanc-35: rgb(255 255 255 / 0.35);
   --ligne-offre-sombre: #3a383f;
   /* Page Studio */
   --or-studio: #d9b26a;

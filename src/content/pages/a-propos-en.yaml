@@ -46,7 +46,7 @@ guide:
       texte: Deadlines met and a single contact for the whole project.
 
 poles:
-  titre: Five crafts, one team
+  titre: Five crafts
   texte: Each division has its own expertise. Together, they cover everything your project needs, from idea to release.
   decouvrir: Discover
   films: Corporate films, commercials, music videos, event coverage.
@@ -68,7 +68,7 @@ methode:
       texte: Editing, retouching, formats suited to each channel, on time.
 
 equipe:
-  titre: The faces behind Eureka
+  titre: Our team
   texte: "Two co-founders, one ambition: putting Congolese creativity in the spotlight."
   membres:
     - nom: Eureka Moumbouolo

@@ -28,7 +28,8 @@ export interface Offre {
   calendrier: boolean;
   prix: string;
   barre?: string;
-  details: string;
+  /** Éléments de la ligne grise (séparés par « · » dans offres.yaml) */
+  details: string[];
   bouton: string;
   lien: string;
 }
@@ -51,12 +52,12 @@ export async function offresDe(page: 'accueil' | 'studio', langue: Langue): Prom
         cadrage: (studio && o.cadrage_studio) || o.cadrage,
         couleurs: `--bande: ${bande}; --bande-texte: ${bandeTexte}; --date-clair: ${dateClair}; --date-sombre: ${dateSombre}`,
         badge: fr ? o.badge_fr : o.badge_en,
-        titre: fr ? o.titre_fr : o.titre_en,
+        titre: (studio && (fr ? o.titre_studio_fr : o.titre_studio_en)) || (fr ? o.titre_fr : o.titre_en),
         quand: (studio && (fr ? o.quand_studio_fr : o.quand_studio_en)) || (fr ? o.quand_fr : o.quand_en),
         calendrier: o.calendrier,
         prix: montant(o.prix),
         barre: o.prix_barre ? montant(o.prix_barre) : undefined,
-        details: fr ? o.details_fr : o.details_en,
+        details: (fr ? o.details_fr : o.details_en).split(' · '),
         bouton: fr ? o.bouton_fr : o.bouton_en,
         lien,
       };

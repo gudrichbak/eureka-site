@@ -9,7 +9,7 @@ categorie_en: "Studio"
 image: ../../assets/realisations/photos-portrait-lunettes.jpg
 cadrage: "50% 20%"
 phare: true
-ordre_accueil: 12
-ordre: 12
+ordre_accueil: 25
+ordre: 25
 brouillon: false
 ---

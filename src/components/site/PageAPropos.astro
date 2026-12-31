@@ -1205,4 +1205,22 @@ const portraits = [
       line-height: 24px;
     }
   }
+
+  /* Maquettes du 31/12 : titres de section en capitales */
+  #poles h2,
+  .appel h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  /* « Notre méthode » en capitales et centré aussi sur ordinateur */
+  @media (min-width: 1024px) {
+    .methode .entete {
+      align-items: center;
+      text-align: center;
+    }
+    .methode h2 {
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+  }
 </style>

@@ -201,6 +201,9 @@ const offres = defineCollection({
       badge_en: z.string(),
       titre_fr: z.string(),
       titre_en: z.string(),
+      /** Autre titre sur la page Studio (facultatif) */
+      titre_studio_fr: z.string().optional(),
+      titre_studio_en: z.string().optional(),
       quand_fr: z.string(),
       quand_en: z.string(),
       quand_studio_fr: z.string().optional(),

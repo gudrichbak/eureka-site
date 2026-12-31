@@ -9,7 +9,7 @@ categorie_en: "Events"
 image: ../../assets/realisations/photos-ceremonie-dot.jpg
 cadrage: "50% 40%"
 phare: true
-ordre_accueil: 8
-ordre: 8
+ordre_accueil: 7
+ordre: 7
 brouillon: false
 ---

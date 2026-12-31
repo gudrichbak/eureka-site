@@ -9,7 +9,7 @@ categorie_en: "Studio"
 image: ../../assets/realisations/photos-portrait-chaise.jpg
 cadrage: "50% 100%"
 phare: true
-ordre_accueil: 11
-ordre: 11
+ordre_accueil: 24
+ordre: 24
 brouillon: false
 ---

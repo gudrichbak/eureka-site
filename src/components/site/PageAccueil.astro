@@ -65,7 +65,6 @@ const phares = (await getCollection('realisations', (r) => r.data.phare && !r.da
 );
 const projets = phares.map((r) => ({
   titre: langue === 'fr' ? r.data.titre_fr : r.data.titre_en,
-  lien: PAGES[r.data.pole][langue] + '#realisations',
   image: r.data.image,
   cadrage: r.data.cadrage,
   contenir: r.data.contenir,
@@ -231,6 +230,9 @@ const projets = phares.map((r) => ({
     projets={projets}
     precedent={a.precedent}
     suivant={a.suivant}
+    visionneuse={a.visionneuse}
+    logo
+    vitesse={[60, 117]}
   />
 
   <!-- Offres & actualités : promotions et nouveautés (src/content/offres/offres.yaml) -->

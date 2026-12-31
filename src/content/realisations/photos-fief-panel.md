@@ -9,7 +9,7 @@ categorie_en: "Corporate"
 image: ../../assets/realisations/photos-fief-panel.jpg
 cadrage: "50% 50%"
 phare: true
-ordre_accueil: 6
-ordre: 6
+ordre_accueil: 21
+ordre: 21
 brouillon: false
 ---

@@ -55,9 +55,8 @@ const realisations = (
 );
 const projets = realisations.map((r) => ({
   titre: langue === 'fr' ? r.data.titre_fr : r.data.titre_en,
-  categorie: langue === 'fr' ? r.data.categorie_fr : r.data.categorie_en,
   image: r.data.image,
-  lien: r.data.video,
+  video: r.data.video,
   cadrage: r.data.cadrage,
   contenir: r.data.contenir,
 }));
@@ -128,8 +127,8 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
           projets={projets}
           precedent={t.accueilPage.precedent}
           suivant={t.accueilPage.suivant}
+          visionneuse={t.accueilPage.visionneuse}
           couleur={`var(--${pole})`}
-          couleurTexte={`var(--${pole}-texte)`}
           cadrage={cadrages[pole]}
           lecture={pole === 'films'}
           portrait={pole === 'design'}
@@ -451,13 +450,16 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     .methode {
       gap: 48px;
     }
+    /* Maquettes du 31/12 : « Notre méthode » en capitales et centré aussi sur ordinateur */
+    .methode :global(.entete) {
+      align-items: center;
+      text-align: center;
+    }
     .methode :global(.entete h2) {
       font-size: 40px;
       line-height: 1.2;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      text-align: start;
-      text-transform: none;
+      letter-spacing: 0.02em;
     }
     .numero {
       color: var(--etiquette);

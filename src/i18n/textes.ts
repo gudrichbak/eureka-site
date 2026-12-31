@@ -216,6 +216,8 @@ const fr = {
     projets: 'Quelques projets',
     precedent: 'Projet précédent',
     suivant: 'Projet suivant',
+    /** Visionneuse plein écran des carrousels de réalisations */
+    visionneuse: { titre: 'Visionneuse', agrandir: 'Agrandir', fermer: 'Fermer', precedent: 'Précédent', suivant: 'Suivant' },
     devisTitre: 'Un projet ?',
     devisTexte: 'Réponse en moins de 24 h. Vous pouvez aussi nous écrire directement sur WhatsApp.',
     /** Ordinateur : texte plus long et deux garanties cochées (maquette) */
@@ -244,11 +246,11 @@ const fr = {
     interets: 'Rayons qui vous intéressent',
     prevenir: 'Me prévenir',
     objet: "Prévenez-moi de l'ouverture du Store",
-    maintenantTitre: 'Besoin de matériel dès maintenant ?',
+    maintenantTitre: 'Besoin de matériel ?',
     maintenantTexte: 'Écrivez-nous : nous pouvons étudier votre demande.',
   },
   contactPage: {
-    coordonneesTitre: 'Nous joindre directement',
+    coordonneesTitre: 'Nous joindre',
     visite: 'Nous rendre visite',
     visiteTexte: 'Studio sur rendez-vous. Tournages partout au Congo.',
     appelerTitre: 'Nous appeler',
@@ -573,6 +575,7 @@ const en: typeof fr = {
     projets: 'Selected projects',
     precedent: 'Previous project',
     suivant: 'Next project',
+    visionneuse: { titre: 'Viewer', agrandir: 'Enlarge', fermer: 'Close', precedent: 'Previous', suivant: 'Next' },
     devisTitre: 'A project?',
     devisTexte: 'We reply within 24 hours. You can also message us directly on WhatsApp.',
     devisTexteOrdi:
@@ -599,11 +602,11 @@ const en: typeof fr = {
     interets: 'Departments you are interested in',
     prevenir: 'Notify me',
     objet: 'Let me know when the Store opens',
-    maintenantTitre: 'Need gear right now?',
+    maintenantTitre: 'Need gear?',
     maintenantTexte: 'Message us: we can look into your request.',
   },
   contactPage: {
-    coordonneesTitre: 'Reach us directly',
+    coordonneesTitre: 'Reach us',
     visite: 'Visit us',
     visiteTexte: 'Studio by appointment. Shoots anywhere in Congo.',
     appelerTitre: 'Call us',

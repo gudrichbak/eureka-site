@@ -6,10 +6,10 @@
 # - image : rangée dans src/assets/ ; cadrage : partie de l'image gardée, horizontal puis vertical
 # - image_studio / cadrage_studio : autre image ou autre cadrage sur la page Studio (facultatif)
 # - lien : page de l'offre (studio, films, photos, design ou skypixel) ; devis : true pour aller au formulaire
-# - badge : texte du bandeau ; titre ; quand : la ligne en couleur sous le titre (dates ou durée)
+# - badge : texte du bandeau ; titre (titre_studio : autre titre sur la page Studio, facultatif) ; quand : la ligne en couleur sous le titre (dates ou durée)
 #   quand_studio : autre ligne sur la page Studio (facultatif) ; calendrier: false pour enlever le petit calendrier
 # - prix en FCFA (chiffres seulement), prix_barre : ancien prix (facultatif)
-# - details : la ligne grise sous le prix ; bouton : texte du bouton (page Studio)
+# - details : la ligne grise sous le prix, éléments séparés par « · » (sur ordinateur, l'accueil les met l'un sous l'autre) ; bouton : texte du bouton (page Studio)
 - id: petit-budget
   ordre: 1
   ordre_studio: 3
@@ -45,8 +45,8 @@
   devis: true
   badge_fr: Promo DRONE
   badge_en: DRONE offer
-  titre_fr: Votre événement vu du ciel
-  titre_en: Your event seen from the sky
+  titre_fr: Vu du ciel
+  titre_en: Seen from the sky
   quand_fr: Jusqu'au 31 mars 2027
   quand_en: Until 31 March 2027
   prix: 20000
@@ -60,15 +60,17 @@
   accueil: true
   studio: true
   teinte: films
-  image: ../../assets/images/studio/couple-vert-studio.jpg
-  cadrage: 50% 35%
+  image: ../../assets/images/studio/couple-noir-studio-recadre.jpg
+  cadrage: 50% 40%
   image_studio: ../../assets/realisations/photos-couple-vert.jpg
   cadrage_studio: 50% 35%
   lien: studio
   badge_fr: Offre saisonnière
   badge_en: Seasonal offer
-  titre_fr: Saint-Valentin en couple
-  titre_en: Valentine's Day for two
+  titre_fr: Saint-Valentin
+  titre_en: Valentine's Day
+  titre_studio_fr: Saint-Valentin en couple
+  titre_studio_en: Valentine's Day for two
   quand_fr: 1er - 14 février 2027
   quand_en: 1 - 14 February 2027
   prix: 20000
@@ -90,8 +92,10 @@
   lien: studio
   badge_fr: Promo limitée
   badge_en: Limited offer
-  titre_fr: Pack contenus réseaux
-  titre_en: Social media content pack
+  titre_fr: Pack réseaux
+  titre_en: Social media pack
+  titre_studio_fr: Pack contenus réseaux
+  titre_studio_en: Social media content pack
   quand_fr: Jusqu'au 31 mars 2027
   quand_en: Until 31 March 2027
   prix: 70000

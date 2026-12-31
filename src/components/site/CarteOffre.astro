@@ -48,7 +48,16 @@ const accueil = variante === 'accueil';
         )
       }
     </span>
-    <p class="details">{o.details}</p>
+    <p class="details">
+      {
+        o.details.map((d, i) => (
+          <span>
+            {i > 0 && <span class="point"> · </span>}
+            {d}
+          </span>
+        ))
+      }
+    </p>
     {!accueil && <a class="action" href={o.lien}>{o.bouton}</a>}
   </div>
 </article>
@@ -179,6 +188,18 @@ const accueil = variante === 'accueil';
     color: var(--etiquette);
     font-size: 14px;
     line-height: 21px;
+  }
+  /* Maquettes du 31/12 : sur ordinateur, l'accueil met chaque élément sur sa ligne, avec une majuscule */
+  @media (min-width: 1024px) {
+    .accueil .details > span {
+      display: block;
+    }
+    .accueil .details > span::first-letter {
+      text-transform: uppercase;
+    }
+    .accueil .point {
+      display: none;
+    }
   }
   .sombre s,
   .sombre .details {

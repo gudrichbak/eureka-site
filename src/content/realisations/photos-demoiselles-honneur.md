@@ -9,7 +9,7 @@ categorie_en: "Events"
 image: ../../assets/realisations/photos-demoiselles-honneur.jpg
 cadrage: "50% 35%"
 phare: true
-ordre_accueil: 9
-ordre: 9
+ordre_accueil: 8
+ordre: 8
 brouillon: false
 ---
