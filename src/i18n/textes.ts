@@ -26,7 +26,6 @@ const fr = {
   planDuSite: 'Plan du site',
   menu: 'Menu',
   /** Menu du téléphone : nom du Studio dans la liste, bouton qui ouvre et ferme le menu */
-  leStudio: 'Le Studio',
   menuPageActuelle: 'Menu, page actuelle :',
   fermerMenu: 'Fermer',
   devis: 'Demander un devis',
@@ -378,7 +377,6 @@ const en: typeof fr = {
   menuPrincipal: 'Main menu',
   planDuSite: 'Site map',
   menu: 'Menu',
-  leStudio: 'The Studio',
   menuPageActuelle: 'Menu, current page:',
   fermerMenu: 'Close',
   devis: 'Request a quote',
