@@ -97,9 +97,9 @@ const projets = phares.map((r) => ({
   <!-- Photos : trois photos verticales, carrés dorés et carte -->
   <section class="plan photos">
     <div class="colonnes">
-      <Image class="colonne" src={photos1} alt="" widths={[300, 640, 1000]} sizes="34vw" />
-      <Image class="colonne" src={photos2} alt="" widths={[300, 640, 1000]} sizes="34vw" />
-      <Image class="colonne" src={photos3} alt="" widths={[300, 640, 1000]} sizes="34vw" />
+      <Image class="colonne" src={photos1} alt={t.photosAlt.portraitBlazer} widths={[300, 640, 1000]} sizes="34vw" />
+      <Image class="colonne" src={photos2} alt={t.photosAlt.portraitCravate} widths={[300, 640, 1000]} sizes="34vw" />
+      <Image class="colonne" src={photos3} alt={t.photosAlt.portraitTradition} widths={[300, 640, 1000]} sizes="34vw" />
     </div>
     <div class="carres ordi" aria-hidden="true">
       {carresOrdi.map(([x, y, c, teinte]) => <span class:list={['carre', teinte]} style={`--cx: ${x}; --cy: ${y}; --c: ${c}`} />)}
@@ -156,20 +156,20 @@ const projets = phares.map((r) => ({
       <a class="pos action ligne petit ordi" style="--r: 110; --y: 50" href={lien('design', '#devis')}>{t.pages.design.bouton2}</a>
 
       <a class="pos d-tuile ntik" style="--x: 110; --y: 214; --w: 220; --h: 336; --mx: 20; --my: 374; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[0]}>
-        <Image class="ntik-affiche" style="--cadrage: 50% 100%" src={designNtik} alt="" width={440} />
+        <Image class="ntik-affiche" style="--cadrage: 50% 100%" src={designNtik} alt={t.photosAlt.designNtik} width={440} />
       </a>
       <a class="pos d-tuile phare" style="--x: 330; --y: 150; --w: 400; --h: 400; --mx: 20; --my: 96; --mw: 350; --mh: 268" href={lien('design', '#realisations')}>
-        <Image class="remplit" style="--cadrage: 50% 30%" src={designPhare} alt="" widths={[400, 800]} sizes="(min-width: 1024px) 400px, 90vw" />
+        <Image class="remplit" style="--cadrage: 50% 30%" src={designPhare} alt={t.photosAlt.designProfil} widths={[400, 800]} sizes="(min-width: 1024px) 400px, 90vw" />
         <span class="d-voile">
           <strong>{a.design.phare}</strong>
           <span>{a.design.phareTexte}</span>
         </span>
       </a>
       <a class="pos d-tuile" style="--x: 730; --y: 214; --w: 220; --h: 220; --mx: 140; --my: 374; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[1]}>
-        <Image class="remplit" style="--cadrage: 50% 30%" src={designFlyers} alt="" width={440} />
+        <Image class="remplit" style="--cadrage: 50% 30%" src={designFlyers} alt={t.photosAlt.designFlyer} width={440} />
       </a>
       <a class="pos d-tuile" style="--x: 950; --y: 214; --w: 220; --h: 220; --mx: 260; --my: 374; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[2]}>
-        <Image class="remplit" style="--cadrage: 50% 40%" src={designAdorons} alt="" width={440} />
+        <Image class="remplit" style="--cadrage: 50% 40%" src={designAdorons} alt={t.photosAlt.designAdorons} width={440} />
       </a>
 
       <div class="pos progression" style="--x: 730; --y: 470; --w: 440; --mx: 20; --my: 496; --mw: 350" aria-hidden="true">
