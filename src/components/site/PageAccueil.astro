@@ -158,7 +158,7 @@ const projets = phares.map((r) => ({
         <Image class="ntik-affiche" style="--cadrage: 50% 100%" src={designNtik} alt="" width={440} />
       </a>
       <a class="pos d-tuile phare" style="--x: 330; --y: 150; --w: 400; --h: 400; --mx: 20; --my: 96; --mw: 350; --mh: 268" href={lien('design', '#realisations')}>
-        <Image class="remplit" style="--cadrage: 50% 30%" src={designPhare} alt="" width={800} />
+        <Image class="remplit" style="--cadrage: 50% 30%" src={designPhare} alt="" widths={[400, 800]} sizes="(min-width: 1024px) 400px, 90vw" />
         <span class="d-voile">
           <strong>{a.design.phare}</strong>
           <span>{a.design.phareTexte}</span>
@@ -764,8 +764,10 @@ const projets = phares.map((r) => ({
       font-size: 16px;
       line-height: 25px;
     }
+    /* La carte rétrécit avec l'écran, pas les boutons : sous 1100 px environ, le second passe dessous */
     .carte-boutons {
       flex-direction: row;
+      flex-wrap: wrap;
       gap: 12px;
       margin-top: 8px;
     }

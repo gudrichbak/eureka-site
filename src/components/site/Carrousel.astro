@@ -103,7 +103,7 @@ const {
             aria-label={p.titre}
             style={p.cadrage ? `--cadrage: ${p.cadrage}` : undefined}
           >
-            {p.image && <Image class="remplit" src={p.image} alt={p.titre} width={920} />}
+            {p.image && <Image class="remplit" src={p.image} alt={p.titre} widths={[400, 600, 920]} sizes="(min-width: 1024px) 460px, 300px" />}
             {lecture && (
               <span class="lecture" aria-hidden="true">
                 <Icone nom="lecture" />

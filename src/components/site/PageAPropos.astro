@@ -57,7 +57,7 @@ const portraits = [
 
 <Site langue={langue} page="apropos">
   <section class="ouverture">
-    <Image class="fond" src={photoTournage} alt="" width={1600} loading="eager" />
+    <Image class="fond" src={photoTournage} alt="" widths={[480, 800, 1280, 1600]} sizes="100vw" loading="eager" />
     <div class="voile"></div>
     <div class="ouverture-texte">
       <h1>{d.ouverture.titre.map((ligne, i) => (i > 0 ? [<br />, ligne] : ligne))}</h1>
@@ -74,9 +74,9 @@ const portraits = [
 
   <section class="histoire">
     <div class="photos">
-      <Image class="photo plateau ordi" style="--cadrage: 50% 20%" src={portraitSourire} alt="" width={560} />
+      <Image class="photo plateau ordi" style="--cadrage: 50% 20%" src={portraitSourire} alt="" widths={[280, 560]} sizes="248px" />
       <Image class="photo plateau mobile" style="--cadrage: 50% 35%" src={portraitCube} alt="" width={400} />
-      <Image class="photo equipe" src={photoEquipe} alt="" width={600} />
+      <Image class="photo equipe" src={photoEquipe} alt="" widths={[300, 600]} sizes="(min-width: 1024px) 268px, 170px" />
       <div class="flottant poles-carte">
         <div class="ligne-haut">
           <strong>{d.histoire.carte_poles.titre}</strong>

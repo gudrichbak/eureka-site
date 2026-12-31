@@ -121,15 +121,15 @@ const reseaux = RESEAUX;
     <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
       <div>
         <label for="c-nom">{f.nom}</label>
-        <input id="c-nom" name={f.nom} type="text" autocomplete="name" required />
+        <input maxlength="120" id="c-nom" name={f.nom} type="text" autocomplete="name" required />
       </div>
       <div>
         <label for="c-tel">{f.telephone}</label>
-        <input id="c-tel" name={f.telephone} type="tel" autocomplete="tel" required />
+        <input maxlength="30" id="c-tel" name={f.telephone} type="tel" autocomplete="tel" required />
       </div>
       <div>
         <label for="c-mail">{f.email}</label>
-        <input id="c-mail" name={f.email} type="email" autocomplete="email" />
+        <input maxlength="254" id="c-mail" name={f.email} type="email" autocomplete="email" />
       </div>
       <div>
         <label for="c-pole">{c.pole}</label>
@@ -144,7 +144,7 @@ const reseaux = RESEAUX;
       </div>
       <div>
         <label for="c-msg">{f.message}</label>
-        <textarea id="c-msg" name={f.message} rows="4"></textarea>
+        <textarea maxlength="3000" id="c-msg" name={f.message} rows="4"></textarea>
       </div>
       <label class="accord">
         <input type="checkbox" name={c.accord} required />

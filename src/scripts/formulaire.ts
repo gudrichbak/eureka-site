@@ -1,7 +1,8 @@
 // Envoi des formulaires du site (devis, contact, Store).
 // 1. Le formulaire part vers /api/formulaire, qui l'envoie par e-mail à Eureka (voir src/worker.ts).
 // 2. Une fenêtre de confirmation s'ouvre : « Message envoyé ! » et un bouton « D'accord ».
-// Si l'envoi échoue, la fenêtre le dit et propose d'envoyer la demande sur WhatsApp, déjà écrite.
+// Si l'envoi échoue (serveur, réseau coupé, plus de 20 s d'attente), la fenêtre le dit
+// et propose d'envoyer la demande sur WhatsApp, déjà écrite : le visiteur ne perd pas ce qu'il a tapé.
 // Sans JavaScript, le formulaire garde son ancien fonctionnement (messagerie du visiteur).
 
 function messageWhatsApp(donnees: FormData, intro: string): string {
@@ -46,9 +47,12 @@ for (const formulaire of document.querySelectorAll<HTMLFormElement>('form[data-e
     if (bouton) bouton.disabled = true;
     if (attente) attente.hidden = false;
 
+    // Réseau lent ou coupé : sans réponse après 20 secondes, on abandonne et la fenêtre propose WhatsApp
+    // (le message y est déjà écrit, rien n'est perdu). Hors ligne, inutile d'attendre.
     let reussi = false;
     try {
-      const reponse = await fetch('/api/formulaire', { method: 'POST', body: donnees });
+      if (!navigator.onLine) throw new Error('hors ligne');
+      const reponse = await fetch('/api/formulaire', { method: 'POST', body: donnees, signal: AbortSignal.timeout(20_000) });
       const resultat = (await reponse.json()) as { ok?: boolean; code?: string };
       reussi = reponse.ok && resultat.ok === true;
       // Pour le dépannage : la raison de l'échec s'affiche dans la console du navigateur

@@ -43,15 +43,15 @@ const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33
     <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
       <div>
         <label for="avis-nom">{a.nom}</label>
-        <input id="avis-nom" name={a.nom} type="text" autocomplete="name" required />
+        <input maxlength="120" id="avis-nom" name={a.nom} type="text" autocomplete="name" required />
       </div>
       <div>
         <label for="avis-contact">{a.contact}</label>
-        <input id="avis-contact" name={a.contact} type="text" autocomplete="email" required />
+        <input maxlength="254" id="avis-contact" name={a.contact} type="text" autocomplete="email" required />
       </div>
       <div>
         <label for="avis-msg">{a.message}</label>
-        <textarea id="avis-msg" name={a.message} required></textarea>
+        <textarea maxlength="3000" id="avis-msg" name={a.message} required></textarea>
       </div>
       <label class="accord" for="avis-ok">
         <input id="avis-ok" name={a.accord} type="checkbox" value={a.accordOui} />

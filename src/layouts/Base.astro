@@ -18,6 +18,11 @@ const { langue, titre, description, indexer = true, versions = { fr: '/', en: '/
 const url = (chemin: string) => new URL(chemin, Astro.site).href;
 const canonique = url(Astro.url.pathname);
 const partage = url('/partage.png');
+// Aperçus : Cloudflare construit chaque branche et donne son nom (WORKERS_CI_BRANCH).
+// Toute branche autre que main (dev, feat/...) est un aperçu : on demande aux moteurs de ne pas l'indexer.
+// Construction sur l'ordinateur (pas de nom de branche) : rien ne change.
+const branche = process.env.WORKERS_CI_BRANCH;
+const apercu = Boolean(branche) && branche !== 'main';
 ---
 
 <!doctype html>
@@ -33,6 +38,7 @@ const partage = url('/partage.png');
     {
       indexer ? (
         <>
+          {apercu && <meta name="robots" content="noindex" />}
           <link rel="canonical" href={canonique} />
           <link rel="alternate" hreflang="fr" href={url(versions.fr)} />
           <link rel="alternate" hreflang="en" href={url(versions.en)} />
