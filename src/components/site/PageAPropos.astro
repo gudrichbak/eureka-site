@@ -9,9 +9,9 @@ import { TEXTES, type Langue } from '../../i18n/textes';
 import { PAGES, POLES } from '../../i18n/pages';
 import { CONTACT } from '../../config';
 import Icone from './Icone.astro';
-import photoTournage from '../../assets/images/apropos/tournage-mobile.jpg';
+// Maquettes du 31/12 : même photo de tournage (en couleur) sur ordinateur et téléphone
+import photoTournage from '../../assets/images/apropos/tournage.jpg';
 import portraitSourire from '../../assets/images/apropos/portrait-sourire.jpg';
-import portraitCube from '../../assets/images/apropos/portrait-cube.jpg';
 import photoEquipe from '../../assets/images/apropos/equipe.jpg';
 import portraitEureka from '../../assets/images/apropos/eureka.jpg';
 import portraitGudRich from '../../assets/images/apropos/gud-rich.jpg';
@@ -72,8 +72,8 @@ const portraits = [
 
   <section class="histoire">
     <div class="photos">
-      <Image class="photo plateau ordi" style="--cadrage: 50% 20%" src={portraitSourire} alt={t.photosAlt.portraitSourire} widths={[280, 560]} sizes="248px" />
-      <Image class="photo plateau mobile" style="--cadrage: 50% 35%" src={portraitCube} alt={t.photosAlt.portraitCube} width={400} />
+      <!-- Maquettes du 31/12 : même portrait sur ordinateur et téléphone -->
+      <Image class="photo plateau" style="--cadrage: 50% 20%" src={portraitSourire} alt={t.photosAlt.portraitSourire} widths={[280, 560]} sizes="(min-width: 1024px) 248px, 168px" />
       <Image class="photo equipe" src={photoEquipe} alt={t.photosAlt.portraitChaise} widths={[300, 600]} sizes="(min-width: 1024px) 268px, 170px" />
       <div class="flottant poles-carte">
         <div class="ligne-haut">

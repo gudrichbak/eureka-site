@@ -156,10 +156,13 @@ const projets = phares.map((r) => ({
       <a class="pos action ligne petit ordi" style="--r: 110; --y: 50" href={lien('design', '#devis')}>{t.pages.design.bouton2}</a>
 
       <a class="pos d-tuile ntik" style="--x: 110; --y: 214; --w: 220; --h: 336; --mx: 20; --my: 374; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[0]}>
-        <Image class="ntik-affiche" style="--cadrage: 50% 100%" src={designNtik} alt={t.photosAlt.designNtik} width={440} />
+        <!-- Maquettes du 31/12 : sur téléphone, la petite tuile montre le projet phare et la grande l'affiche NTIK -->
+        <Image class="ntik-affiche ordi" style="--cadrage: 50% 100%" src={designNtik} alt={t.photosAlt.designNtik} width={440} />
+        <Image class="remplit mobile decale" style="--cadrage: 50% 30%" src={designPhare} alt={t.photosAlt.designProfil} width={240} />
       </a>
       <a class="pos d-tuile phare" style="--x: 330; --y: 150; --w: 400; --h: 400; --mx: 20; --my: 96; --mw: 350; --mh: 268" href={lien('design', '#realisations')}>
-        <Image class="remplit" style="--cadrage: 50% 30%" src={designPhare} alt={t.photosAlt.designProfil} widths={[400, 800]} sizes="(min-width: 1024px) 400px, 90vw" />
+        <Image class="remplit ordi" style="--cadrage: 50% 30%" src={designPhare} alt={t.photosAlt.designProfil} widths={[400, 800]} sizes="400px" />
+        <Image class="remplit mobile" style="--cadrage: 50% 100%" src={designNtik} alt={t.photosAlt.designNtik} widths={[400, 800]} sizes="90vw" />
         <span class="d-voile">
           <strong>{a.design.phare}</strong>
           <span>{a.design.phareTexte}</span>
@@ -546,6 +549,12 @@ const projets = phares.map((r) => ({
   /* Affiche NTIK : sur ordinateur, bloc lilas en haut et affiche calée en bas de la tuile */
   .ntik {
     background: var(--design-tuile);
+  }
+  /* Petite tuile sur téléphone : image de 115 px remontée de 5 px (maquette) */
+  .ntik :global(.decale) {
+    top: -5px;
+    width: 115px;
+    height: 115px;
   }
   .ntik :global(.ntik-affiche) {
     position: absolute;

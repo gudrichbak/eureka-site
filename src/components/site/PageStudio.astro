@@ -13,7 +13,6 @@ import Tarifs from './Tarifs.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import studioRetouche from '../../assets/images/studio/studio-retouche.jpg';
 import studioCyclo from '../../assets/images/studio/studio-cyclo-softbox.jpg';
-import studioRouge from '../../assets/images/studio/studio-ambiance-rouge.jpg';
 import portraitBordeaux from '../../assets/images/studio/portrait-cheveux-bordeaux.jpg';
 import portraitTailleur from '../../assets/images/studio/portrait-tailleur-blanc.jpg';
 
@@ -33,12 +32,11 @@ const premier = formules[0]?.prix;
 const prixSeance = premier ? new Intl.NumberFormat('fr-FR').format(premier).replace(/\s/g, '\u00a0') + '\u00a0FCFA' : t.surDevis;
 
 // Galerie : la photo du milieu est plus haute, les deux autres descendent (maquettes).
-// Ordinateur : plateau, portrait, fond cyclo. Téléphone : plateau, fond cyclo, ambiance rouge.
+// Mêmes 3 photos sur ordinateur et téléphone (maquettes du 31/12) : plateau, portrait, fond cyclo.
 const galerie = [
   { image: studioRetouche, cadrage: '50% 45%', classe: '' },
-  { image: portraitBordeaux, cadrage: '50% 40%', classe: 'ordi haute-ordi' },
-  { image: studioCyclo, cadrage: '50% 50%', classe: 'haute-mobile' },
-  { image: studioRouge, cadrage: '50% 50%', classe: 'mobile' },
+  { image: portraitBordeaux, cadrage: '50% 40%', classe: 'haute' },
+  { image: studioCyclo, cadrage: '50% 50%', classe: '' },
 ].map((g, i) => ({ ...g, alt: d.galerie.images[i] }));
 ---
 
@@ -381,6 +379,8 @@ const galerie = [
     height: 340px;
     padding: 0 var(--marge);
     overflow-x: auto;
+    /* Sans cette marge d'arrêt, l'accroche décale la galerie de 20 px au chargement */
+    scroll-padding-left: var(--marge);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
@@ -394,7 +394,7 @@ const galerie = [
     background: var(--sombre);
     scroll-snap-align: start;
   }
-  .photo.haute-mobile {
+  .photo.haute {
     align-self: flex-start;
     height: 340px;
   }
@@ -537,12 +537,7 @@ const galerie = [
       flex: 1;
       height: 440px;
     }
-    .photo.haute-mobile {
-      align-self: flex-end;
-      height: 440px;
-    }
-    .photo.haute-ordi {
-      align-self: flex-start;
+    .photo.haute {
       height: 500px;
     }
   }
