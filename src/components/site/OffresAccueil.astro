@@ -1,34 +1,20 @@
 ---
 // Accueil : bloc « offres. » (maquettes HF-Accueil). Bande jaune en haut, grand mot « offres. »,
-// puis les cartes collées les unes aux autres ; une carte sur deux est noire.
-// Ordinateur : 3 cartes côte à côte, points à droite. Téléphone : cartes de 290 px qu'on fait glisser, points dessous.
+// puis les cartes collées les unes aux autres (CarteOffre), la première et la dernière en noir.
+// Ordinateur : 4 cartes côte à côte, points à droite. Téléphone : cartes de 290 px qu'on fait glisser, points dessous.
 // Les offres se modifient dans src/content/offres/offres.yaml (celles qui ont « accueil: true »).
-import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
+import CarteOffre from './CarteOffre.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
-import { PAGES } from '../../i18n/pages';
+import { offresDe } from '../../lib/offres';
 
 interface Props {
   langue: Langue;
 }
 const { langue } = Astro.props;
 const t = TEXTES[langue].offres;
-const fr = langue === 'fr';
-const montant = (n: number) => new Intl.NumberFormat('fr-FR').format(n).replace(/\s/g, '\u00a0');
-
-const offres = (await getCollection('offres', (o) => o.data.accueil))
-  .sort((a, b) => a.data.ordre - b.data.ordre)
-  .map(({ data: o }) => ({
-    image: o.image,
-    cadrage: o.cadrage,
-    titre: fr ? o.titre_fr : o.titre_en,
-    texte: fr ? o.texte_fr : o.texte_en,
-    etiquette: fr ? o.etiquette_fr : o.etiquette_en,
-    quand: fr ? o.quand_fr : o.quand_en,
-    prix: `${o.des ? t.des + ' ' : ''}${montant(o.prix)}\u00a0FCFA`,
-    barre: o.prix_barre ? montant(o.prix_barre) : undefined,
-    lien: PAGES[o.lien][langue] + (o.devis ? '#devis' : ''),
-  }));
+const offres = await offresDe('accueil', langue);
+// Cartes noires : la première et la dernière de chaque groupe de 4 (maquettes)
+const sombre = (i: number) => i % 4 === 0 || i % 4 === 3;
 ---
 
 <section class="offres" id="a-la-une" data-points>
@@ -38,39 +24,13 @@ const offres = (await getCollection('offres', (o) => o.data.accueil))
     <div class="cote">
       <p class="sous-titre">{t.titre}</p>
       <p class="texte">{t.texte}</p>
-      <a class="toutes" href={PAGES.studio[langue] + '#offres'}>{t.toutes}</a>
     </div>
   </div>
   <div class="bas">
     <div class="piste" data-piste tabindex="0" role="region" aria-label={t.titre}>
       {
-        offres.map((o) => (
-          <article class="carte">
-            <div class="visuel">
-              <Image class="remplit" style={`--cadrage: ${o.cadrage}`} src={o.image} alt="" widths={[580, 760]} sizes="(min-width: 1024px) 363px, 290px" />
-            </div>
-            <div class="corps">
-              <p>{o.texte}</p>
-              <h3>
-                <a href={o.lien}>{o.titre}</a>
-              </h3>
-              <div class="pied">
-                <span class="quoi">
-                  <span class="etiquette">{o.etiquette}</span>
-                  <span class="quand">{o.quand}</span>
-                </span>
-                <span class="combien">
-                  {o.barre && (
-                    <del>
-                      <span class="lecteur">{t.prixBarre} </span>
-                      {o.barre}
-                    </del>
-                  )}
-                  <strong>{o.prix}</strong>
-                </span>
-              </div>
-            </div>
-          </article>
+        offres.map((o, i) => (
+          <CarteOffre offre={o} variante="accueil" sombre={sombre(i)} prixBarre={t.prixBarre} />
         ))
       }
     </div>
@@ -132,14 +92,6 @@ const offres = (await getCollection('offres', (o) => o.data.accueil))
     line-height: 22px;
     opacity: 0.82;
   }
-  .toutes {
-    align-self: flex-start;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 5px;
-  }
   .bas {
     position: relative;
     margin-top: 32px;
@@ -151,99 +103,6 @@ const offres = (await getCollection('offres', (o) => o.data.accueil))
     scroll-padding-left: var(--marge);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-  }
-  .carte {
-    display: flex;
-    flex: 0 0 290px;
-    flex-direction: column;
-    background: var(--blanc);
-    color: var(--ink);
-    scroll-snap-align: start;
-  }
-  /* Une carte sur deux en noir, titre en jaune */
-  .carte:nth-child(2n) {
-    background: var(--ink);
-    color: var(--blanc);
-  }
-  .visuel {
-    position: relative;
-    height: 190px;
-    overflow: hidden;
-    background: var(--sombre);
-  }
-  .corps {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 12px;
-    padding: 22px 20px 20px;
-  }
-  .corps p {
-    color: var(--etiquette);
-    font-size: 14px;
-    line-height: 22px;
-  }
-  .carte:nth-child(2n) .corps p,
-  .carte:nth-child(2n) .quand,
-  .carte:nth-child(2n) del {
-    color: var(--gris-sur-sombre);
-  }
-  h3 {
-    font-size: 17px;
-    line-height: 24px;
-    font-weight: 600;
-  }
-  h3 a {
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 5px;
-  }
-  .carte:nth-child(2n) h3 {
-    color: var(--jaune-offres);
-  }
-  .pied {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid var(--ligne);
-  }
-  .carte:nth-child(2n) .pied {
-    border-top-color: var(--ligne-offre-sombre);
-  }
-  .quoi,
-  .combien {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .combien {
-    align-items: flex-end;
-    gap: 2px;
-  }
-  .etiquette {
-    font-size: 13px;
-    font-weight: 600;
-  }
-  .quand,
-  del {
-    color: var(--etiquette);
-    font-size: 12px;
-  }
-  .combien strong {
-    font-size: 15px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .lecteur {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
   .points {
     display: flex;
@@ -300,18 +159,6 @@ const offres = (await getCollection('offres', (o) => o.data.accueil))
     .piste {
       padding: 0 var(--bord);
       scroll-padding-left: var(--bord);
-    }
-    /* 3 cartes dans la largeur de la maquette */
-    .carte {
-      flex: 0 0 calc(100% / 3);
-      min-width: 0;
-    }
-    .visuel {
-      height: 230px;
-    }
-    .corps {
-      gap: 14px;
-      padding: 28px 28px 26px;
     }
     .points {
       position: absolute;

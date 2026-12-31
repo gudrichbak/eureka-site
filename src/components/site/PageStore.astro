@@ -81,7 +81,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
         <legend>{s.interets}</legend>
         <div class="choix">
           {
-            s.rayons.map((r, i) => (
+            [...s.rayons, s.autres].map((r, i) => (
               <label class="puce">
                 <input type="checkbox" name={s.interets} value={r} id={`s-rayon-${i}`} />
                 <span>{r}</span>
@@ -215,6 +215,12 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     display: flex;
     flex-direction: column;
     gap: var(--espace-3);
+  }
+  /* Titre en capitales, centré dans sa colonne (maquettes du 30/12) */
+  .notif-texte :global(h2) {
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-align: center;
   }
   .notif-texte p {
     font-size: 15px;
@@ -364,7 +370,13 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.objet)}`;
     form {
       flex: 1;
     }
-    .notif-texte p {
+    /* Titre en capitales, centré dans sa colonne (maquettes du 30/12) */
+  .notif-texte :global(h2) {
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .notif-texte p {
       font-size: 16px;
       line-height: 26px;
     }

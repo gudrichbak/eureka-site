@@ -44,8 +44,9 @@ const lien = (p: Pole, ancre = '') => PAGES[p][langue] + ancre;
 
 // Prix du lien « Découvrir notre studio photo » : la formule studio la moins chère
 const [formulesStudio] = await getCollection('formules', (f) => f.data.pole === 'studio');
-const prixMini = Math.min(...(formulesStudio?.data.formules ?? []).map((f) => f.prix ?? Infinity));
-const prixStudio = Number.isFinite(prixMini) ? new Intl.NumberFormat('fr-FR').format(prixMini).replace(/\s/g, '\u00a0') + '\u00a0FCFA' : '';
+// Prix de la première formule du studio (séance photo studio)
+const prixSeance = formulesStudio?.data.formules[0]?.prix;
+const prixStudio = prixSeance ? new Intl.NumberFormat('fr-FR').format(prixSeance).replace(/\s/g, '\u00a0') + '\u00a0FCFA' : '';
 
 // Petits carrés de la section Photos : [x, y, côté] en px de maquette, puis la teinte
 const carresOrdi = [
@@ -122,7 +123,7 @@ const projets = phares.map((r) => ({
         <a class="lien-studio" href={PAGES.studio[langue]}>
           <span class="lien-studio-texte">
             <strong>{a.photos.studioTitre}</strong>
-            <span class="ordi">{a.photos.studioTexte} {prixStudio}{a.photos.parHeure}</span>
+            <span class="ordi">{a.photos.studioTexte} {prixStudio}</span>
           </span>
           <span class="lien-studio-fleche" aria-hidden="true"><Icone nom="fleche-longue" /></span>
         </a>
@@ -232,45 +233,26 @@ const projets = phares.map((r) => ({
   <!-- Offres & actualités : promotions et nouveautés (src/content/offres/offres.yaml) -->
   <OffresAccueil langue={langue} />
 
-  <!-- Fin de page, d'après les maquettes :
-       téléphone : « Ils nous ont fait confiance », avis de clients, puis devis ;
-       ordinateur : devis, avis de clients, puis « Ils nous ont fait confiance » (voir .fin-de-page) -->
-  <div class="fin-de-page">
-    <Confiance langue={langue} />
+  <!-- Fin de page (maquettes) : devis, avis de clients, puis « Ils nous ont fait confiance » -->
+  <BlocDevis
+    langue={langue}
+    id="accueil"
+    titre={a.devisTitre}
+    texte={a.devisTexte}
+    texteOrdi={a.devisTexteOrdi}
+    garanties={a.devisGaranties}
+    disposition="carte"
+    typeLabel={a.type}
+    types={a.types}
+  />
 
-    <!-- Avis de clients (src/content/temoignages/temoignages.yaml) -->
-    <Temoignages langue={langue} />
+  <!-- Avis de clients (src/content/temoignages/temoignages.yaml) -->
+  <Temoignages langue={langue} />
 
-    <BlocDevis
-      langue={langue}
-      id="accueil"
-      titre={a.devisTitre}
-      titreMobile={a.devisTitreMobile}
-      texte={a.devisTexte}
-      texteOrdi={a.devisTexteOrdi}
-      garanties={a.devisGaranties}
-      disposition="carte"
-      typeLabel={a.type}
-      types={a.types}
-    />
-  </div>
+  <Confiance langue={langue} />
 </Site>
 
 <style>
-  /* Fin de page : sur ordinateur, le devis passe en premier et « Ils nous ont fait confiance » en dernier (maquette) */
-  .fin-de-page {
-    display: flex;
-    flex-direction: column;
-  }
-  @media (min-width: 1024px) {
-    .fin-de-page > :global(.devis) {
-      order: -1;
-    }
-    .fin-de-page > :global(.confiance) {
-      order: 1;
-    }
-  }
-
   /* Boutons */
   .action {
     display: inline-flex;

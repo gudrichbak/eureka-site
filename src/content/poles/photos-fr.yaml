@@ -52,7 +52,7 @@ methode:
       texte: "Photos retouchées dans une galerie privée."
 
 devis:
-  titre: "Réserver une séance"
+  titre: "Votre séance"
   type: "Type de séance"
   types:
     - "Studio"

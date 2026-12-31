@@ -119,28 +119,31 @@ const reseaux = RESEAUX;
       </ul>
     </div>
     <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
-      <div>
-        <label for="c-nom">{f.nom}</label>
-        <input maxlength="120" id="c-nom" name={f.nom} type="text" autocomplete="name" required />
-      </div>
-      <div>
-        <label for="c-tel">{f.telephone}</label>
-        <input maxlength="30" id="c-tel" name={f.telephone} type="tel" autocomplete="tel" required />
-      </div>
-      <div>
-        <label for="c-mail">{f.email}</label>
-        <input maxlength="254" id="c-mail" name={f.email} type="email" autocomplete="email" />
-      </div>
-      <div>
-        <label for="c-pole">{c.pole}</label>
-        <select id="c-pole" name={c.pole}>
-          {POLES.map((p) => <option>{t.nav[p]}</option>)}
-          <option>{c.autre}</option>
-        </select>
-      </div>
-      <div>
-        <label for="c-date">{c.dateProjet}</label>
-        <input id="c-date" name={c.dateProjet} type="date" />
+      <!-- Ordinateur : champs deux par deux -->
+      <div class="champs">
+        <div>
+          <label for="c-nom">{f.nom}</label>
+          <input maxlength="120" id="c-nom" name={f.nom} type="text" autocomplete="name" required />
+        </div>
+        <div>
+          <label for="c-tel">{f.telephone}</label>
+          <input maxlength="30" id="c-tel" name={f.telephone} type="tel" autocomplete="tel" required />
+        </div>
+        <div>
+          <label for="c-mail">{f.email}</label>
+          <input maxlength="254" id="c-mail" name={f.email} type="email" autocomplete="email" />
+        </div>
+        <div>
+          <label for="c-pole">{c.pole}</label>
+          <select id="c-pole" name={c.pole}>
+            {POLES.map((p) => <option>{t.nav[p]}</option>)}
+            <option>{c.autre}</option>
+          </select>
+        </div>
+        <div>
+          <label for="c-date">{c.dateProjet}</label>
+          <input id="c-date" name={c.dateProjet} type="date" />
+        </div>
       </div>
       <div>
         <label for="c-msg">{f.message}</label>
@@ -321,15 +324,20 @@ const reseaux = RESEAUX;
     padding: 20px var(--marge);
     background: var(--gris-clair);
   }
+  /* Titre en capitales et texte centrés (maquettes du 30/12) */
   .message-texte {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: var(--espace-3);
+    text-align: center;
   }
   .message h2 {
     font-size: 28px;
     line-height: 1.25;
     font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
   }
   .message-texte p {
     color: var(--etiquette);
@@ -339,6 +347,7 @@ const reseaux = RESEAUX;
   .message ul {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 12px;
     margin: var(--espace-2) 0 0;
     padding: 0;
@@ -349,13 +358,14 @@ const reseaux = RESEAUX;
     align-items: center;
     gap: 10px;
   }
-  form {
+  form,
+  .champs {
     display: flex;
     flex-direction: column;
     gap: var(--espace-3);
-    padding: var(--espace-4) 20px;
-    border-radius: 20px;
-    background: var(--blanc);
+  }
+  form {
+    margin-top: var(--espace-1);
   }
   label {
     display: block;
@@ -443,9 +453,6 @@ const reseaux = RESEAUX;
     .envoyer {
       align-self: flex-start;
     }
-    form {
-      padding: var(--espace-5);
-    }
   }
   @media (min-width: 1024px) {
     .haut h1 {
@@ -478,21 +485,49 @@ const reseaux = RESEAUX;
       width: 64px;
       height: 64px;
     }
+    /* Tout est centré : texte, atouts sur une ligne, formulaire de 720 px aux champs deux par deux */
     .message {
-      flex-direction: row;
-      gap: 96px;
+      align-items: center;
+      gap: 40px;
       padding: 48px 48px;
     }
-    .message-texte,
-    form {
-      flex: 1;
+    .message-texte {
+      gap: 12px;
+      max-width: 960px;
     }
     .message h2 {
-      font-size: 44px;
+      font-size: 40px;
     }
     .message-texte p {
+      max-width: 560px;
       font-size: 16px;
       line-height: 26px;
+    }
+    .message ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 28px;
+      margin-top: var(--espace-1);
+      font-size: 15px;
+      line-height: 24px;
+    }
+    .message li {
+      gap: 8px;
+    }
+    form {
+      width: 720px;
+      max-width: 100%;
+      margin-top: 0;
+    }
+    .champs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--espace-3) 12px;
+    }
+    .envoyer {
+      align-self: center;
+      margin-top: var(--espace-3);
     }
   }
 </style>

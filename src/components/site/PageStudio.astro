@@ -1,5 +1,5 @@
 ---
-// Page Studio : location du plateau photo et vidéo, d'après les maquettes HF-Studio (desktop 1280 px, mobile 390 px).
+// Page Studio : séances photo au studio (et émissions, podcasts), d'après les maquettes HF-Studio (desktop 1280 px, mobile 390 px).
 // Elle n'est pas dans le menu : on y arrive par les offres de l'accueil et le lien du bloc Photos.
 // Textes : src/content/pages/studio-fr.yaml et studio-en.yaml. Prix : src/content/formules/studio.yaml.
 // Offres : src/content/offres/offres.yaml.
@@ -13,7 +13,9 @@ import Tarifs from './Tarifs.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
 import studioRetouche from '../../assets/images/studio/studio-retouche.jpg';
 import studioCyclo from '../../assets/images/studio/studio-cyclo-softbox.jpg';
-import studioPlateau from '../../assets/images/studio/studio-plateau-eureka.jpg';
+import studioRouge from '../../assets/images/studio/studio-ambiance-rouge.jpg';
+import portraitBordeaux from '../../assets/images/studio/portrait-cheveux-bordeaux.jpg';
+import portraitTailleur from '../../assets/images/studio/portrait-tailleur-blanc.jpg';
 
 interface Props {
   langue: Langue;
@@ -26,17 +28,17 @@ const d = entree.data;
 
 const [prix] = await getCollection('formules', (f) => f.data.pole === 'studio');
 const formules = prix?.data.formules ?? [];
-// Prix du haut de page : la formule la moins chère (1 heure)
-const prixMini = Math.min(...formules.map((f) => f.prix ?? Infinity));
-const prixHeure = Number.isFinite(prixMini)
-  ? new Intl.NumberFormat('fr-FR').format(prixMini).replace(/\s/g, '\u00a0') + '\u00a0FCFA'
-  : t.surDevis;
+// Prix du haut de page : la première formule (séance photo studio)
+const premier = formules[0]?.prix;
+const prixSeance = premier ? new Intl.NumberFormat('fr-FR').format(premier).replace(/\s/g, '\u00a0') + '\u00a0FCFA' : t.surDevis;
 
-// Galerie : la photo du milieu est plus haute, les deux autres descendent (maquettes)
+// Galerie : la photo du milieu est plus haute, les deux autres descendent (maquettes).
+// Ordinateur : plateau, portrait, fond cyclo. Téléphone : plateau, fond cyclo, ambiance rouge.
 const galerie = [
-  { image: studioRetouche, cadrage: '50% 45%', haute: false },
-  { image: studioCyclo, cadrage: '50% 50%', haute: true },
-  { image: studioPlateau, cadrage: '50% 50%', haute: false },
+  { image: studioRetouche, cadrage: '50% 45%', classe: '' },
+  { image: portraitBordeaux, cadrage: '50% 40%', classe: 'ordi haute-ordi' },
+  { image: studioCyclo, cadrage: '50% 50%', classe: 'haute-mobile' },
+  { image: studioRouge, cadrage: '50% 50%', classe: 'mobile' },
 ].map((g, i) => ({ ...g, alt: d.galerie.images[i] }));
 ---
 
@@ -69,7 +71,7 @@ const galerie = [
     <!-- Ordinateur : prix en bas à droite -->
     <div class="prix-ordi ordi">
       <span>{d.ouverture.prix_avant}</span>
-      <strong>{prixHeure}<span>{d.ouverture.unite}</span></strong>
+      <strong>{prixSeance}{d.ouverture.unite && <span>{d.ouverture.unite}</span>}</strong>
       <span>{d.ouverture.prix_apres}</span>
     </div>
   </section>
@@ -92,7 +94,7 @@ const galerie = [
   <!-- Le plateau photo & vidéo : photo à gauche (ordinateur), texte et liste de ce qui est inclus -->
   <section class="plateau">
     <div class="plateau-photo">
-      <Image class="remplit" src={studioPlateau} alt={d.plateau.image} widths={[440, 880]} sizes="(min-width: 1024px) 440px, 100vw" />
+      <Image class="remplit" style="--cadrage: 50% 30%" src={portraitTailleur} alt={d.plateau.image} widths={[440, 880]} sizes="(min-width: 1024px) 440px, 100vw" />
     </div>
     <div class="plateau-texte">
       <span class="surtitre">{d.plateau.surtitre}</span>
@@ -119,7 +121,7 @@ const galerie = [
     <div class="photos" tabindex="0" role="region" aria-label={d.galerie.titre}>
       {
         galerie.map((g) => (
-          <div class:list={['photo', { haute: g.haute }]}>
+          <div class:list={['photo', g.classe]}>
             <Image class="remplit" style={`--cadrage: ${g.cadrage}`} src={g.image} alt={g.alt} widths={[480, 900]} sizes="(min-width: 1024px) 360px, 240px" />
           </div>
         ))
@@ -135,8 +137,6 @@ const galerie = [
   <Tarifs
     langue={langue}
     id="tarifs"
-    titre={d.tarifs.titre}
-    texte={d.tarifs.texte}
     couleur="var(--films-texte)"
     image={studioCyclo}
     alt={d.tarifs.image}
@@ -144,7 +144,7 @@ const galerie = [
     studio
   />
 
-  <Offres langue={langue} page="studio" id="offres" titre={d.offres.titre} texte={d.offres.texte} />
+  <Offres langue={langue} id="offres" titre={d.offres.titre} texte={d.offres.texte} />
 
   <BlocDevis
     langue={langue}
@@ -394,7 +394,7 @@ const galerie = [
     background: var(--sombre);
     scroll-snap-align: start;
   }
-  .photo.haute {
+  .photo.haute-mobile {
     align-self: flex-start;
     height: 340px;
   }
@@ -537,7 +537,12 @@ const galerie = [
       flex: 1;
       height: 440px;
     }
-    .photo.haute {
+    .photo.haute-mobile {
+      align-self: flex-end;
+      height: 440px;
+    }
+    .photo.haute-ordi {
+      align-self: flex-start;
       height: 500px;
     }
   }

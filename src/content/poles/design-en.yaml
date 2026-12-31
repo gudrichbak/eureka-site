@@ -52,7 +52,7 @@ methode:
       texte: "Print and web files, with the sources."
 
 devis:
-  titre: "Tell us about your project"
+  titre: "Your project"
   type: "Project type"
   types:
     - "Brand identity"

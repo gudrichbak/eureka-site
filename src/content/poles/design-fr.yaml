@@ -52,7 +52,7 @@ methode:
       texte: "Fichiers print et web, avec les sources."
 
 devis:
-  titre: "Parlez-nous de votre projet"
+  titre: "Votre projet"
   type: "Type de projet"
   types:
     - "Identité visuelle"

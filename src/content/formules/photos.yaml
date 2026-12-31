@@ -5,16 +5,27 @@
 pole: photos
 # La formule « mise_en_avant: true » a son haut en couleur et l'étiquette « Le plus choisi ».
 formules:
+  - nom_fr: "Petit budget"
+    nom_en: "Small budget"
+    prix: 15000
+    inclus_fr:
+      - "5 photos retouchées"
+      - "1 fond"
+      - "1 tenue"
+    inclus_en:
+      - "5 retouched photos"
+      - "1 backdrop"
+      - "1 outfit"
   - nom_fr: "Séance studio"
     nom_en: "Studio session"
     prix: 35000
     inclus_fr:
-      - "1 h en studio"
-      - "10 photos retouchées"
+      - "2 à 3 tenues possibles"
+      - "15 photos retouchées"
       - "Galerie en ligne privée"
     inclus_en:
-      - "1 hour in the studio"
-      - "10 retouched photos"
+      - "2 to 3 outfits"
+      - "15 retouched photos"
       - "Private online gallery"
   - nom_fr: "Séance extérieure"
     nom_en: "On-location session"

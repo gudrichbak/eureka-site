@@ -52,7 +52,7 @@ methode:
       texte: "Selection, editing, files ready to publish."
 
 devis:
-  titre: "Book a flight"
+  titre: "Your flight"
   type: "Flight type"
   types:
     - "Event"

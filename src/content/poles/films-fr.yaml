@@ -52,7 +52,7 @@ methode:
       texte: "Étalonnage, son, sous-titres, tous formats."
 
 devis:
-  titre: "Parlez-nous de votre film"
+  titre: "Votre film"
   type: "Type de projet"
   types:
     - "Publicité"

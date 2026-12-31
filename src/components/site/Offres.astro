@@ -1,76 +1,40 @@
 ---
-// Carrousel des offres : « Offres & actualités » (accueil) et « Promotions & offres de saison » (page Studio).
+// Carrousel « Promotions & offres de saison » de la page Studio (cartes CarteOffre).
 // Les offres se modifient dans src/content/offres/offres.yaml.
 // Ordinateur : cartes de 376 px, flèches en haut à droite. Téléphone : cartes de 290 px, on glisse au doigt.
-import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
+import CarteOffre from './CarteOffre.astro';
 import Fleches from './Fleches.astro';
 import { TEXTES, type Langue } from '../../i18n/textes';
-import { PAGES } from '../../i18n/pages';
+import { offresDe } from '../../lib/offres';
 
 interface Props {
   langue: Langue;
-  /** Page qui montre le bloc : chaque offre choisit ses pages */
-  page: 'accueil' | 'studio';
   id: string;
   titre: string;
   texte: string;
 }
-const { langue, page, id, titre, texte } = Astro.props;
+const { langue, id, titre, texte } = Astro.props;
 const t = TEXTES[langue].offres;
-const surStudio = page === 'studio';
-
-const offres = (await getCollection('offres', (o) => o.data[page]))
-  .sort((a, b) => a.data.ordre - b.data.ordre)
-  .map(({ data: o }) => {
-    // Sur la page Studio, les offres du studio mènent directement au formulaire
-    const ancre = o.devis || (surStudio && o.lien === 'studio') ? '#devis' : '';
-    const lien = surStudio && o.lien === 'studio' ? '#devis' : PAGES[o.lien][langue] + ancre;
-    return {
-      image: (surStudio && o.image_studio) || o.image,
-      cadrage: (surStudio && o.cadrage_studio) || o.cadrage,
-      couleur: `var(--${o.couleur}-texte)`,
-      badge: langue === 'fr' ? o.badge_fr : o.badge_en,
-      infos: langue === 'fr' ? o.infos_fr : o.infos_en,
-      titre: langue === 'fr' ? o.titre_fr : o.titre_en,
-      texte: langue === 'fr' ? o.texte_fr : o.texte_en,
-      bouton: langue === 'fr' ? o.bouton_fr : o.bouton_en,
-      lien,
-    };
-  });
+const offres = await offresDe('studio', langue);
 ---
 
-<section class:list={['offres', { studio: surStudio }]} id={id} data-defilement>
+<section class="offres" id={id} data-defilement>
   <div class="haut">
     <div class="titres">
       <h2>{titre}</h2>
       <p>{texte}</p>
     </div>
     <div class="commandes">
-      {!surStudio && <a class="toutes ordi" href={PAGES.studio[langue] + '#offres'}>{t.toutes}</a>}
       <Fleches precedent={t.precedent} suivant={t.suivant} />
     </div>
   </div>
   <div class="piste" data-piste tabindex="0" role="region" aria-label={titre}>
     {
       offres.map((o) => (
-        <article class="carte">
-          <div class="visuel">
-            <Image class="remplit" style={`--cadrage: ${o.cadrage}`} src={o.image} alt="" widths={[580, 760]} sizes="376px" />
-            <span class="badge" style={`--badge: ${o.couleur}`}>{o.badge}</span>
-          </div>
-          <div class="corps">
-            <span class="infos">{o.infos}</span>
-            <h3>{o.titre}</h3>
-            <p>{o.texte}</p>
-            <a class="action" href={o.lien}>{o.bouton}</a>
-          </div>
-        </article>
+        <CarteOffre offre={o} variante="studio" prixBarre={t.prixBarre} />
       ))
     }
   </div>
-  <!-- Téléphone : le lien passe sous les cartes -->
-  {!surStudio && <a class="toutes mobile" href={PAGES.studio[langue] + '#offres'}>{t.toutes}</a>}
 </section>
 
 <script>
@@ -94,13 +58,9 @@ const offres = (await getCollection('offres', (o) => o.data[page]))
     gap: 8px;
   }
   h2 {
-    font-size: 26px;
-    line-height: 32px;
-    font-weight: 600;
-  }
-  .studio h2 {
     font-size: 28px;
     line-height: 34px;
+    font-weight: 600;
   }
   .titres p {
     color: var(--etiquette);
@@ -119,87 +79,6 @@ const offres = (await getCollection('offres', (o) => o.data[page]))
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
-  .carte {
-    display: flex;
-    flex: 0 0 290px;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--ligne);
-    border-radius: 18px;
-    background: var(--blanc);
-    scroll-snap-align: start;
-  }
-  .visuel {
-    position: relative;
-    height: 170px;
-    overflow: hidden;
-    background: var(--sombre);
-  }
-  .badge {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    display: flex;
-    align-items: center;
-    height: 28px;
-    padding: 0 12px;
-    border-radius: 14px;
-    background: var(--badge);
-    color: var(--blanc);
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .corps {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 8px;
-    padding: 18px;
-  }
-  .infos {
-    color: var(--etiquette);
-    font-size: 12px;
-    font-weight: 600;
-  }
-  h3 {
-    font-size: 18px;
-    line-height: 24px;
-    font-weight: 600;
-  }
-  .corps p {
-    color: var(--etiquette);
-    font-size: 14px;
-    line-height: 21px;
-  }
-  .action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 44px;
-    margin-top: auto;
-    padding: 0 24px;
-    border-radius: var(--rayon-s);
-    background: var(--ink);
-    color: var(--blanc);
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .action:hover {
-    opacity: 0.88;
-  }
-  .toutes {
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .toutes:hover {
-    text-decoration: underline;
-  }
-  .toutes.mobile {
-    align-self: flex-start;
-  }
-
   @media (min-width: 1024px) {
     .offres {
       gap: 36px;
@@ -215,8 +94,7 @@ const offres = (await getCollection('offres', (o) => o.data[page]))
     .titres {
       gap: 10px;
     }
-    h2,
-    .studio h2 {
+    h2 {
       font-size: 40px;
       line-height: 48px;
       letter-spacing: -0.02em;
@@ -234,24 +112,12 @@ const offres = (await getCollection('offres', (o) => o.data[page]))
       gap: 20px;
       padding-right: 0;
     }
-    .carte {
-      flex-basis: 376px;
+    /* Cartes centrées tant qu'elles tiennent dans la largeur (marges automatiques : rien n'est coupé à gauche) */
+    .piste > :global(:first-child) {
+      margin-left: auto;
     }
-    .visuel {
-      height: 220px;
-    }
-    .corps {
-      padding: 22px;
-    }
-    h3 {
-      font-size: 20px;
-      line-height: 26px;
-    }
-    .action {
-      align-self: flex-start;
-      width: 220px;
-      height: 48px;
-      font-size: 15px;
+    .piste > :global(:last-child) {
+      margin-right: auto;
     }
   }
 </style>

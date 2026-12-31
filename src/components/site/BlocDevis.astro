@@ -2,9 +2,9 @@
 // Bloc « Parlez-nous de votre projet » : texte et WhatsApp, puis le formulaire de devis.
 // Téléphone : tout l'un sous l'autre, sur fond gris clair.
 // Ordinateur, trois dispositions (maquettes) :
-//  - « centre » (pages pôles) : titre centré, formulaire de 720 px, boutons Envoyer et WhatsApp côte à côte ;
-//  - « carte » (accueil) : encadré gris aux coins ronds sur fond blanc, texte et garanties à gauche ;
-//  - « cote » (Studio) : texte à gauche, formulaire à droite.
+//  - « centre » (pages pôles et Studio) : titre centré, formulaire de 720 px, boutons Envoyer et WhatsApp côte à côte ;
+//  - « carte » (accueil) : encadré gris aux coins ronds sur fond blanc, texte et garanties à gauche.
+// Le titre est en capitales, centré sur téléphone.
 // Envoi : e-mail à Eureka par /api/formulaire, puis bouton WhatsApp prérempli (voir RetourFormulaire).
 import EnteteBloc from './EnteteBloc.astro';
 import Icone from './Icone.astro';
@@ -30,8 +30,8 @@ interface Props {
   titreHaut?: boolean;
   /** Téléphone : titre plus court (facultatif) */
   titreMobile?: string;
-  /** Disposition sur ordinateur (voir plus haut). Par défaut : « centre » pour un pôle, sinon « cote ». */
-  disposition?: 'centre' | 'carte' | 'cote';
+  /** Disposition sur ordinateur (voir plus haut). Par défaut : « centre ». */
+  disposition?: 'centre' | 'carte';
   /** Ordinateur : texte plus long, à la place de `texte` */
   texteOrdi?: string;
   /** Ordinateur, disposition « carte » : petites garanties cochées sous le bouton WhatsApp */
@@ -50,7 +50,7 @@ const {
   id,
   envoyer,
   titreHaut = Boolean(couleur),
-  disposition = couleur ? 'centre' : 'cote',
+  disposition = 'centre',
   texteOrdi,
   garanties = [],
 } = Astro.props;
@@ -175,6 +175,12 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     display: flex;
     flex-direction: column;
     gap: 20px;
+  }
+  /* Titre en capitales (maquettes du 30/12), centré sur téléphone */
+  .gauche :global(h2) {
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
   }
   .texte {
     color: var(--etiquette);
@@ -328,7 +334,7 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     }
     .carte .gauche :global(h2) {
       line-height: 48px;
-      letter-spacing: -0.02em;
+      text-align: start;
     }
     .carte .whatsapp {
       border-color: var(--ink);
@@ -338,16 +344,6 @@ const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} 
     .carte form {
       flex: 1;
       min-width: 0;
-    }
-
-    /* Studio : texte à gauche, formulaire à droite */
-    .cote .encadre {
-      flex-direction: row;
-      gap: 96px;
-    }
-    .cote .gauche,
-    .cote form {
-      flex: 1;
     }
   }
 </style>

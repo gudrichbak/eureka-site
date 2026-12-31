@@ -1,7 +1,7 @@
 # Clients montrés dans la bande « Ils nous ont fait confiance » (accueil et pages des pôles).
 # - ordre : place dans la bande (1 = premier)
 # - logo : l'image, rangée dans src/assets/clients/
-# - fond : couleur de la carte derrière le logo (blanc, noir, beige ou bleu)
+# - fond : couleur de la carte derrière le logo (blanc, noir, beige, bleu ou azur)
 # - plein : true si le logo occupe toute la carte, sans marge
 # - recadrer : true si le logo doit remplir la carte quitte à être un peu coupé
 - id: groupe-cofina
@@ -57,3 +57,14 @@
   ordre: 10
   logo: ../../assets/clients/ba-na-kimanu.jpg
   fond: blanc
+- id: lycious
+  nom: Lycious
+  ordre: 11
+  logo: ../../assets/clients/lycious.png
+  fond: blanc
+- id: aash
+  nom: AASH, Association Action Sociale & Humanitaire
+  ordre: 12
+  logo: ../../assets/clients/aash.png
+  fond: azur
+  plein: true
