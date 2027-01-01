@@ -8,7 +8,7 @@ categorie_fr: "Print"
 categorie_en: "Print"
 image: ../../assets/realisations/design-ntik.jpg
 contenir: true
-phare: true
+phare: false
 ordre_accueil: 55
 page_pole: false
 brouillon: false
