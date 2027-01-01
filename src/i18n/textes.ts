@@ -91,7 +91,7 @@ const fr = {
     photos: {
       presentation: 'Présentation',
       texte:
-        'Studio, extérieur, événements, produits et portraits. Une équipe de photographes à Brazzaville, de la préparation à la retouche.',
+        'Studio, extérieur, événements, produits et portraits. Une équipe de photographes au Congo-Brazzaville, de la préparation à la retouche.',
     },
     skypixel: {
       titre: 'Votre projet',
@@ -456,7 +456,7 @@ const en: typeof fr = {
     photos: {
       presentation: 'About',
       texte:
-        'Studio, on location, events, products and portraits. A team of photographers in Brazzaville, from preparation to retouching.',
+        'Studio, on location, events, products and portraits. A team of photographers in Congo-Brazzaville, from preparation to retouching.',
     },
     skypixel: {
       titre: 'Your project',
