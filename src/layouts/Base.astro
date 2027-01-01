@@ -19,7 +19,7 @@ interface Props {
 const { langue, titre, description, indexer = true, versions = { fr: '/', en: '/en/' } } = Astro.props;
 const url = (chemin: string) => new URL(chemin, Astro.site).href;
 const canonique = url(Astro.url.pathname);
-const partage = url('/partage.png');
+const partage = url('/partage-eureka.png');
 // Aperçus : Cloudflare construit chaque branche et donne son nom (WORKERS_CI_BRANCH).
 // Toute branche autre que main (dev, feat/...) est un aperçu : on demande aux moteurs de ne pas l'indexer.
 // Construction sur l'ordinateur (pas de nom de branche) : rien ne change.

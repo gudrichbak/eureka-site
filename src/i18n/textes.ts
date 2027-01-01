@@ -286,9 +286,9 @@ const fr = {
       sousTitre: 'Nous donnons vie à vos histoires, à vos événements, à vos marques',
       bouton1: 'Voir le showreel',
       bouton2: 'Demander un devis',
-      titrePage: 'Eureka - Production vidéo, photo et drone à Brazzaville',
+      titrePage: 'Eureka - Maison de création',
       description:
-        'Production audiovisuelle à Brazzaville : films publicitaires, clips, photographe, studio photo, prises de vue par drone et design graphique. Devis gratuit.',
+        "Réalisateurs, photographes, designers et pilotes de drone réunis pour des créations d'exception, au Congo-Brazzaville comme à l'international.",
     },
     films: {
       surtitre: '',
@@ -639,9 +639,9 @@ const en: typeof fr = {
       sousTitre: 'We bring your stories, your events and your brands to life',
       bouton1: 'Watch the showreel',
       bouton2: 'Request a quote',
-      titrePage: 'Eureka - Video, photo and drone production in Brazzaville',
+      titrePage: 'Eureka - Creative house',
       description:
-        'Audiovisual production company in Brazzaville: commercials, music videos, photographer, photo studio, drone footage and graphic design. Free quote.',
+        'Directors, photographers, designers and drone pilots creating exceptional work, in Congo-Brazzaville and worldwide.',
     },
     films: {
       surtitre: '',
