@@ -8,7 +8,7 @@ categorie_fr: "Print"
 categorie_en: "Print"
 image: ../../assets/realisations/design-cross-over-night.jpg
 contenir: true
-phare: true
+phare: false
 ordre_accueil: 54
 page_pole: false
 brouillon: false

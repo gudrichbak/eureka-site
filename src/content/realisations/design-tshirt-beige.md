@@ -8,7 +8,7 @@ categorie_fr: "Identité"
 categorie_en: "Identity"
 image: ../../assets/realisations/design-ba-na-kimanu-tshirt-beige-2.jpg
 contenir: true
-phare: true
+phare: false
 ordre_accueil: 28
 page_pole: true
 ordre: 7

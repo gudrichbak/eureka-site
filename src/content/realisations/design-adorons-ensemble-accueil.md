@@ -8,7 +8,7 @@ categorie_fr: "Réseaux sociaux"
 categorie_en: "Social media"
 image: ../../assets/realisations/design-adorons-ensemble-6-carre.jpg
 contenir: true
-phare: true
+phare: false
 ordre_accueil: 56
 page_pole: false
 brouillon: false

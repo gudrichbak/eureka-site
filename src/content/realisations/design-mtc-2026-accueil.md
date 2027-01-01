@@ -8,7 +8,7 @@ categorie_fr: "Print"
 categorie_en: "Print"
 image: ../../assets/realisations/design-mtc-2026.jpg
 contenir: true
-phare: true
+phare: false
 ordre_accueil: 52
 page_pole: false
 brouillon: false
