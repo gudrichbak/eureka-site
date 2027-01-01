@@ -8,8 +8,7 @@ categorie_fr: "Studio"
 categorie_en: "Studio"
 image: ../../assets/realisations/photos-04.jpg
 phare: true
-page_pole: false
 ordre_accueil: 30
-ordre: 4
+ordre: 59
 brouillon: false
 ---

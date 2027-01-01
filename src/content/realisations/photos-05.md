@@ -11,5 +11,5 @@ phare: true
 page_pole: false
 ordre_accueil: 31
 ordre: 5
-brouillon: false
+brouillon: true
 ---

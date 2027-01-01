@@ -68,3 +68,8 @@
   logo: ../../assets/clients/aash.png
   fond: azur
   plein: true
+- id: sgdcepe
+  nom: SGDCEPE, Système de Gestion de la Délivrance du CEPE
+  ordre: 13
+  logo: ../../assets/clients/sgdcepe.png
+  fond: blanc

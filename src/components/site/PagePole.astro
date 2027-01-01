@@ -128,6 +128,7 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
           precedent={t.accueilPage.precedent}
           suivant={t.accueilPage.suivant}
           visionneuse={t.accueilPage.visionneuse}
+          logo
           couleur={`var(--${pole})`}
           cadrage={cadrages[pole]}
           lecture={pole === 'films'}
@@ -528,6 +529,12 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     }
     .etapes {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    /* Étapes centrées sous le titre (demande du 01/01) */
+    .etapes li,
+    .etapes li div {
+      align-items: center;
+      text-align: center;
     }
   }
 </style>

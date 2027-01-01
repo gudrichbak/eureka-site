@@ -91,7 +91,7 @@ const fr = {
     photos: {
       presentation: 'Présentation',
       texte:
-        'Studio, extérieur, événements, produits et portraits. Une équipe de photographes à Brazzaville, de la préparation à la retouche.',
+        'Studio, extérieur, événements, produits et portraits. Une équipe de photographes au Congo-Brazzaville, de la préparation à la retouche.',
     },
     skypixel: {
       titre: 'Votre projet',
@@ -331,7 +331,6 @@ const fr = {
       titre: 'Bientôt disponible',
       sousTitre: 'La boutique Eureka de matériel audiovisuel et photo.',
       bouton1: "Être prévenu de l'ouverture",
-      bouton2: 'Nous contacter',
       titrePage: 'Eureka Store - Matériel audiovisuel et photo à Brazzaville',
       description: "Caméras, objectifs, drones, éclairage et micros : la boutique de matériel audiovisuel et photo d'Eureka ouvre bientôt à Brazzaville. Restez informé.",
     },
@@ -457,7 +456,7 @@ const en: typeof fr = {
     photos: {
       presentation: 'About',
       texte:
-        'Studio, on location, events, products and portraits. A team of photographers in Brazzaville, from preparation to retouching.',
+        'Studio, on location, events, products and portraits. A team of photographers in Congo-Brazzaville, from preparation to retouching.',
     },
     skypixel: {
       titre: 'Your project',
@@ -685,7 +684,6 @@ const en: typeof fr = {
       titre: 'Opening soon',
       sousTitre: "Eureka's audiovisual and photo gear shop.",
       bouton1: 'Notify me when it opens',
-      bouton2: 'Contact us',
       titrePage: 'Eureka Store - Audiovisual and photo gear in Brazzaville',
       description: "Cameras, lenses, drones, lighting and microphones: Eureka's audiovisual and photo gear shop opens soon in Brazzaville. Stay informed.",
     },
