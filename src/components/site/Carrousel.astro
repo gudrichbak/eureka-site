@@ -278,6 +278,9 @@ const copies = [false, true];
     border: 0;
     background: var(--voile-visionneuse);
     color: var(--blanc);
+    /* Le doigt qui glisse change d'image : le navigateur ne fait ni défiler ni recharger la page */
+    touch-action: pinch-zoom;
+    overscroll-behavior: contain;
   }
   .visionneuse[open] {
     display: flex;
