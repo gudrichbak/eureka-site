@@ -1,0 +1,64 @@
+# Textes de la page Design (français). Garder les noms à gauche des « : » et les tirets.
+pole: design
+langue: fr
+
+services:
+  titre: "Ce que nous faisons"
+  liste:
+    - nom: "Identité visuelle"
+      texte: "Logo, charte graphique et cartes de visite : une image claire et cohérente sur tous vos supports."
+      image: ../../assets/images/accueil/design-phare.jpg
+    - nom: "Flyers et affiches"
+      texte: "Événements, concerts, promotions, menus : des visuels qui se remarquent et se lisent vite."
+      image: ../../assets/images/accueil/design-flyers.jpg
+    - nom: "Livres et édition"
+      texte: "Couvertures, mise en page, magazines : du fichier brut au document prêt à imprimer."
+      image: ../../assets/images/accueil/design-livres.jpg
+    - nom: "Apps et sites web"
+      texte: "Maquettes d’interfaces mobiles et web, pensées pour vos utilisateurs."
+      image: ../../assets/images/accueil/design-apps.jpg
+    - nom: "Réseaux sociaux"
+      texte: "Visuels et gabarits pour vos publications, déclinés dans votre style."
+      image: ../../assets/images/accueil/design.jpg
+
+realisations:
+  titre: "Projets"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Identité"
+    - "Print"
+    - "Édition"
+    - "Apps et web"
+    - "Réseaux sociaux"
+
+tarifs:
+  # Bloc noir des formules (les prix sont dans src/content/formules/design.yaml)
+  titre: "Nos formules"
+  texte: "Tarifs indicatifs : chaque devis est adapté à votre projet, du flyer à l'identité complète."
+  # Texte de remplacement de la photo du bandeau « TARIFS »
+  image: "Visuel design"
+
+methode:
+  titre: "Notre méthode"
+  etapes:
+    - nom: "Brief"
+      texte: "Votre message, votre public, vos contraintes."
+    - nom: "Pistes créatives"
+      texte: "Plusieurs propositions pour choisir une direction."
+    - nom: "Ajustements"
+      texte: "Des allers-retours inclus pour affiner."
+    - nom: "Livraison"
+      texte: "Fichiers print et web, avec les sources."
+
+devis:
+  titre: "Votre projet"
+  type: "Type de projet"
+  types:
+    - "Identité visuelle"
+    - "Flyer / affiche"
+    - "Livre / édition"
+    - "App / site web"
+    - "Réseaux sociaux"
+  lieu: false
+  date: true

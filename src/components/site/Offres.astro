@@ -1,0 +1,129 @@
+---
+// Carrousel « Nos offres » de la page Studio (cartes CarteOffre).
+// Les offres se modifient dans src/content/offres/offres.yaml.
+// Ordinateur : cartes de 376 px, flèches en haut à droite. Téléphone : cartes de 290 px, on glisse au doigt.
+import CarteOffre from './CarteOffre.astro';
+import Fleches from './Fleches.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { offresDe } from '../../lib/offres';
+
+interface Props {
+  langue: Langue;
+  id: string;
+  titre: string;
+  texte: string;
+}
+const { langue, id, titre, texte } = Astro.props;
+const t = TEXTES[langue].offres;
+const offres = await offresDe('studio', langue);
+---
+
+<section class="offres" id={id} data-defilement>
+  <div class="haut">
+    <div class="titres">
+      <h2>{titre}</h2>
+      <p>{texte}</p>
+    </div>
+    <div class="commandes">
+      <Fleches precedent={t.precedent} suivant={t.suivant} />
+    </div>
+  </div>
+  <div class="piste" data-piste tabindex="0" role="region" aria-label={titre}>
+    {
+      offres.map((o) => (
+        <CarteOffre offre={o} variante="studio" prixBarre={t.prixBarre} />
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import '../../scripts/defilement';
+</script>
+
+<style>
+  .offres {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0 20px var(--marge);
+    background: var(--blanc);
+  }
+  .haut {
+    padding-right: var(--marge);
+  }
+  .titres {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  h2 {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+  }
+  .titres p {
+    color: var(--etiquette);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  /* Téléphone : pas de flèches, on glisse au doigt */
+  .commandes {
+    display: none;
+  }
+  .piste {
+    display: flex;
+    gap: 12px;
+    padding-right: var(--marge);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  @media (min-width: 1024px) {
+    .offres {
+      gap: 36px;
+      padding: 48px calc(48px + max(0px, (100% - 1280px) / 2));
+    }
+    .haut {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      padding-right: 0;
+    }
+    .titres {
+      gap: 10px;
+    }
+    h2 {
+      font-size: 40px;
+      line-height: 48px;
+      letter-spacing: -0.02em;
+    }
+    .titres p {
+      font-size: 15px;
+      line-height: 24px;
+    }
+    .commandes {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .piste {
+      gap: 20px;
+      padding-right: 0;
+    }
+    /* Cartes centrées tant qu'elles tiennent dans la largeur (marges automatiques : rien n'est coupé à gauche) */
+    .piste > :global(:first-child) {
+      margin-left: auto;
+    }
+    .piste > :global(:last-child) {
+      margin-right: auto;
+    }
+  }
+
+  /* Maquettes du 31/12 : titres de section en capitales */
+  h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+</style>

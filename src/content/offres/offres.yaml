@@ -1,0 +1,106 @@
+# Offres et actualités : cartes « Offres & actualités » (accueil) et « Promotions & offres de saison » (page Studio).
+# - ordre : place dans le carrousel (1 = première) ; ordre_studio : place sur la page Studio (facultatif)
+# - accueil / studio : true pour montrer l'offre sur cette page
+# - teinte : couleur du bandeau sous la photo (films, photos, design, skypixel, store, jaune ou noir)
+#   teinte_studio : autre couleur sur la page Studio (facultatif)
+# - image : rangée dans src/assets/ ; cadrage : partie de l'image gardée, horizontal puis vertical
+# - image_studio / cadrage_studio : autre image ou autre cadrage sur la page Studio (facultatif)
+# - lien : page de l'offre (studio, films, photos, design ou skypixel) ; devis : true pour aller au formulaire
+# - badge : texte du bandeau ; titre (titre_studio : autre titre sur la page Studio, facultatif) ; quand : la ligne en couleur sous le titre (dates ou durée)
+#   quand_studio : autre ligne sur la page Studio (facultatif) ; calendrier: false pour enlever le petit calendrier
+# - prix en FCFA (chiffres seulement), prix_barre : ancien prix (facultatif)
+# - details : la ligne grise sous le prix, éléments séparés par « · » (sur ordinateur, l'accueil les met l'un sous l'autre) ; bouton : texte du bouton (page Studio)
+- id: petit-budget
+  ordre: 1
+  ordre_studio: 3
+  accueil: true
+  studio: true
+  teinte: jaune
+  teinte_studio: noir
+  image: ../../assets/realisations/photos-portrait-lunettes.jpg
+  cadrage: 50% 20%
+  lien: studio
+  badge_fr: Petit budget
+  badge_en: Small budget
+  titre_fr: Formule petit budget
+  titre_en: Small budget package
+  quand_fr: Séance studio · toute l'année
+  quand_en: Studio session · all year round
+  quand_studio_fr: Séance studio
+  quand_studio_en: Studio session
+  calendrier: false
+  prix: 15000
+  details_fr: 1 fond · 1 tenue · 7 photos retouchées
+  details_en: 1 backdrop · 1 outfit · 7 retouched photos
+  bouton_fr: Réserver
+  bouton_en: Book
+- id: promo-drone
+  ordre: 2
+  accueil: true
+  studio: false
+  teinte: skypixel
+  image: ../../assets/realisations/skypixel-01.jpg
+  cadrage: 50% 50%
+  lien: skypixel
+  devis: true
+  badge_fr: Promo DRONE
+  badge_en: DRONE offer
+  titre_fr: Vu du ciel
+  titre_en: Seen from the sky
+  quand_fr: Jusqu'au 31 mars 2027
+  quand_en: Until 31 March 2027
+  prix: 20000
+  details_fr: 15 photos aériennes · rushs vidéo · 1 h de vol
+  details_en: 15 aerial photos · video rushes · 1 h of flight
+  bouton_fr: Réserver un vol
+  bouton_en: Book a flight
+- id: saint-valentin
+  ordre: 3
+  ordre_studio: 1
+  accueil: true
+  studio: true
+  teinte: films
+  image: ../../assets/images/studio/couple-noir-studio-recadre.jpg
+  cadrage: 50% 40%
+  image_studio: ../../assets/realisations/photos-couple-vert.jpg
+  cadrage_studio: 50% 35%
+  lien: studio
+  badge_fr: Offre saisonnière
+  badge_en: Seasonal offer
+  titre_fr: Saint-Valentin
+  titre_en: Valentine's Day
+  titre_studio_fr: Saint-Valentin en couple
+  titre_studio_en: Valentine's Day for two
+  quand_fr: 1er - 14 février 2027
+  quand_en: 1 - 14 February 2027
+  prix: 20000
+  prix_barre: 28000
+  details_fr: 2 tenues · 15 photos retouchées
+  details_en: 2 outfits · 15 retouched photos
+  bouton_fr: Réserver une séance
+  bouton_en: Book a session
+- id: pack-reseaux
+  ordre: 4
+  ordre_studio: 2
+  accueil: true
+  studio: true
+  teinte: photos
+  image: ../../assets/images/studio/portrait-chemise-rose.jpg
+  cadrage: 50% 40%
+  image_studio: ../../assets/images/studio/portrait-cravate-jaune.jpg
+  cadrage_studio: 50% 25%
+  lien: studio
+  badge_fr: Promo limitée
+  badge_en: Limited offer
+  titre_fr: Pack réseaux
+  titre_en: Social media pack
+  titre_studio_fr: Pack contenus réseaux
+  titre_studio_en: Social media content pack
+  quand_fr: Jusqu'au 31 mars 2027
+  quand_en: Until 31 March 2027
+  prix: 70000
+  prix_barre: 80000
+  details_fr: 15 photos retouchées · 1 reel de 30 s
+  details_en: 15 retouched photos · one 30-second reel
+  bouton_fr: Réserver
+  bouton_en: Book

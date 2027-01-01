@@ -1,0 +1,69 @@
+# Textes de la page Studio, en français. Version anglaise : studio-en.yaml.
+# Les prix des séances sont dans src/content/formules/studio.yaml ; les offres dans src/content/offres/offres.yaml.
+langue: fr
+
+ouverture:
+  # Petite ligne en capitales au-dessus du titre (ordinateur)
+  surtitre: Vos séances studio à Brazzaville
+  # Le titre, puis sa fin en couleur dorée
+  titre: Des séances studio pensées pour
+  titre_fin: vos images.
+  # Téléphone : fin du titre plus courte (maquette)
+  titre_fin_mobile: vous.
+  # Encadré du prix (ordinateur ; le prix vient de la première formule de src/content/formules/studio.yaml)
+  prix_avant: Séances photo à partir de
+  prix_apres: 2 à 3 tenues · 20 photos retouchées
+  bouton_reserver: Réserver votre séance studio
+
+atouts:
+  - nom: Fond cyclo
+    texte: Un fond blanc continu pour des images nettes, sans arêtes.
+  - nom: Éclairage pro
+    texte: Softbox, bol beauté et projecteurs réglables.
+  - nom: Ambiances colorées
+    texte: Lumières colorées pour des looks rouges, bleus ou néon.
+  - nom: Retouche de qualité
+    texte: Des images retouchées avec soin, prêtes à publier.
+
+plateau:
+  surtitre: Un espace, mille images
+  # Le titre, puis sa fin en couleur
+  titre: Le plateau
+  titre_fin: photo & vidéo
+  texte: "Portraits, mode, produits ou contenus réseaux : nous réalisons vos séances photo en studio. Nous accompagnons aussi la création de vos émissions et podcasts."
+  image: Portrait en tailleur blanc sur fond orange, séance studio
+  inclus_titre: Ce qui est inclus
+  inclus:
+    - 20 photos retouchées par séance
+    - 2 à 3 tenues possibles
+    - Fond cyclo blanc ou ambiances colorées
+    - Retouche de qualité
+    - Émissions et podcasts sur demande
+
+galerie:
+  titre: Le studio en images
+  # 3 photos, dans l'ordre : plateau, portrait (plus haut), fond cyclo
+  images:
+    - Plateau, éclairages et poste de retouche
+    - Portrait réalisé en séance studio
+    - Fond cyclo et softbox
+  bouton: Réserver votre séance
+
+tarifs:
+  image: Fond cyclo et softbox du studio
+
+offres:
+  titre: Nos offres
+  texte: Offres limitées dans le temps, à réserver directement en ligne ou sur WhatsApp.
+
+devis:
+  titre: Votre séance
+  type: Type de séance
+  types:
+    - Séance photo studio (35 000 FCFA)
+    - Saint-Valentin, séance couple (20 000 FCFA)
+    - Pack contenus réseaux (70 000 FCFA)
+    - Petit budget, 1 fond et 1 tenue (15 000 FCFA)
+    - Podcast ou émission (75 000 FCFA)
+    - Autre demande
+  envoyer: Envoyer la réservation

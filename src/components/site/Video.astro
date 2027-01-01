@@ -1,0 +1,106 @@
+---
+// Vidéo de fond en boucle, sans son, comme sur les maquettes (Films, Skypixel).
+// Une image fixe s'affiche d'abord : une seule est téléchargée, à la taille de l'écran (<picture>).
+// Elle reste seule si le visiteur a demandé moins d'animations, s'il a activé l'économie de données
+// ou si sa connexion est très lente (2G) : la vidéo n'est alors jamais téléchargée.
+// Sinon la vidéo se charge quand elle approche de l'écran : celle du téléphone ou celle de l'ordinateur, jamais les deux.
+// Adresses des vidéos : src/config.ts (VIDEOS).
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** Adresse de la vidéo pour l'ordinateur */
+  ordi: string;
+  /** Adresse de la vidéo pour le téléphone (par défaut, la même) */
+  mobile?: string;
+  /** Image affichée avant la vidéo, sur ordinateur */
+  image: ImageMetadata;
+  /** Image affichée avant la vidéo, sur téléphone (par défaut, la même) */
+  imageMobile?: ImageMetadata;
+  /** Vrai pour une vidéo en haut de page (visible tout de suite) : son image se charge sans attendre */
+  prioritaire?: boolean;
+  class?: string;
+}
+const { ordi, mobile = ordi, image, imageMobile = image, prioritaire = false, class: classe } = Astro.props;
+
+// Image d'attente en plusieurs tailles : le navigateur prend la plus petite qui suffit
+const versionOrdi = await getImage({ src: image, widths: [1024, 1440, 1920], sizes: '100vw' });
+const versionMobile = await getImage({ src: imageMobile, widths: [400, 800, 1080], sizes: '100vw' });
+---
+
+<div class:list={['video', classe]}>
+  <picture>
+    <source media="(min-width: 1024px)" srcset={versionOrdi.srcSet.attribute} sizes="100vw" />
+    <img
+      class="remplit"
+      src={versionMobile.src}
+      srcset={versionMobile.srcSet.attribute}
+      sizes="100vw"
+      alt=""
+      width={versionMobile.attributes.width}
+      height={versionMobile.attributes.height}
+      loading={prioritaire ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </picture>
+  <video class="remplit" data-ordi={ordi} data-mobile={mobile} muted loop playsinline preload="none" aria-hidden="true"
+  ></video>
+</div>
+
+<style>
+  .video {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  video {
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  video.prete {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  // Choisit la vidéo selon la largeur de l'écran et la lance quand elle est visible
+  const ordinateur = window.matchMedia('(min-width: 1024px)');
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-ordi]');
+  // Économie de données (Chrome, Android) ou connexion très lente : on garde l'image fixe
+  const connexion = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const economie = Boolean(connexion?.saveData) || /(^|-)2g$/.test(connexion?.effectiveType ?? '');
+
+  const charger = (v: HTMLVideoElement) => {
+    const adresse = (ordinateur.matches ? v.dataset.ordi : v.dataset.mobile) ?? '';
+    if (!adresse || v.getAttribute('src') === adresse) return;
+    v.src = adresse;
+    v.addEventListener('playing', () => v.classList.add('prete'), { once: true });
+  };
+
+  if (!calme.matches && !economie) {
+    const observateur = new IntersectionObserver(
+      (entrees) => {
+        entrees.forEach(({ target, isIntersecting }) => {
+          const v = target as HTMLVideoElement;
+          if (isIntersecting) {
+            charger(v);
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      },
+      { rootMargin: '200px' },
+    );
+    videos.forEach((v) => observateur.observe(v));
+    ordinateur.addEventListener('change', () =>
+      videos.forEach((v) => {
+        v.classList.remove('prete');
+        v.removeAttribute('src');
+        charger(v);
+        v.play().catch(() => {});
+      }),
+    );
+  }
+</script>

@@ -1,0 +1,68 @@
+# Studio page texts, in English. French version: studio-fr.yaml.
+# Session prices are in src/content/formules/studio.yaml; offers in src/content/offres/offres.yaml.
+langue: en
+
+ouverture:
+  # Small capital line above the title (desktop)
+  surtitre: Your studio sessions in Brazzaville
+  # The title, then its golden ending
+  titre: Studio sessions designed for
+  titre_fin: your images.
+  # Phone: shorter title ending (mockup)
+  titre_fin_mobile: you.
+  # Price box (desktop; the price comes from the first package in src/content/formules/studio.yaml)
+  prix_avant: Photo sessions from
+  prix_apres: 2 to 3 outfits · 20 retouched photos
+  bouton_reserver: Book your studio session
+
+atouts:
+  - nom: Cyclorama
+    texte: A seamless white backdrop for clean images, with no edges.
+  - nom: Pro lighting
+    texte: Softboxes, beauty dish and adjustable spotlights.
+  - nom: Coloured moods
+    texte: Coloured lights for red, blue or neon looks.
+  - nom: Quality retouching
+    texte: Carefully retouched images, ready to publish.
+
+plateau:
+  surtitre: One space, a thousand images
+  titre: The photo
+  titre_fin: "& video set"
+  texte: "Portraits, fashion, products or social media content: we run your photo sessions in the studio. We also help you create your shows and podcasts."
+  image: Portrait in a white suit on an orange backdrop, studio session
+  inclus_titre: What's included
+  inclus:
+    - 20 retouched photos per session
+    - 2 to 3 outfits
+    - White cyclorama or coloured moods
+    - Quality retouching
+    - Shows and podcasts on request
+
+galerie:
+  titre: The studio in pictures
+  # 3 photos, in order: set, portrait (taller), cyclorama
+  images:
+    - Set, lighting and retouching station
+    - Portrait taken during a studio session
+    - Cyclorama and softbox
+  bouton: Book your session
+
+tarifs:
+  image: Cyclorama and softbox in the studio
+
+offres:
+  titre: Our offers
+  texte: Limited-time offers, to book directly online or on WhatsApp.
+
+devis:
+  titre: Your session
+  type: Type of session
+  types:
+    - Studio photo session (35,000 FCFA)
+    - Valentine's Day, couple session (20,000 FCFA)
+    - Social media content pack (70,000 FCFA)
+    - Small budget, 1 backdrop and 1 outfit (15,000 FCFA)
+    - Podcast or show (75,000 FCFA)
+    - Other request
+  envoyer: Send the booking

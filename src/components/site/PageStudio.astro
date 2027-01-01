@@ -1,0 +1,550 @@
+---
+// Page Studio : séances photo au studio (et émissions, podcasts), d'après les maquettes HF-Studio (desktop 1280 px, mobile 390 px).
+// Elle n'est pas dans le menu : on y arrive par les offres de l'accueil et le lien du bloc Photos.
+// Textes : src/content/pages/studio-fr.yaml et studio-en.yaml. Prix : src/content/formules/studio.yaml.
+// Offres : src/content/offres/offres.yaml.
+import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Site from '../../layouts/Site.astro';
+import BlocDevis from './BlocDevis.astro';
+import Icone from './Icone.astro';
+import Offres from './Offres.astro';
+import Tarifs from './Tarifs.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import studioRetouche from '../../assets/images/studio/studio-retouche.jpg';
+import studioCyclo from '../../assets/images/studio/studio-cyclo-softbox.jpg';
+import portraitBordeaux from '../../assets/images/studio/portrait-cheveux-bordeaux.jpg';
+import portraitTailleur from '../../assets/images/studio/portrait-tailleur-blanc.jpg';
+
+interface Props {
+  langue: Langue;
+}
+const { langue } = Astro.props;
+const t = TEXTES[langue];
+const entree = await getEntry('studio', `studio-${langue}`);
+if (!entree) throw new Error(`Textes de la page Studio introuvables : src/content/pages/studio-${langue}.yaml`);
+const d = entree.data;
+
+const [prix] = await getCollection('formules', (f) => f.data.pole === 'studio');
+const formules = prix?.data.formules ?? [];
+// Prix du haut de page : la première formule (séance photo studio)
+const premier = formules[0]?.prix;
+const prixSeance = premier ? new Intl.NumberFormat('fr-FR').format(premier).replace(/\s/g, '\u00a0') + '\u00a0FCFA' : t.surDevis;
+
+// Galerie : la photo du milieu est plus haute, les deux autres descendent (maquettes).
+// Mêmes 3 photos sur ordinateur et téléphone (maquettes du 31/12) : plateau, portrait, fond cyclo.
+const galerie = [
+  { image: studioRetouche, cadrage: '50% 45%', classe: '' },
+  { image: portraitBordeaux, cadrage: '50% 40%', classe: 'haute' },
+  { image: studioCyclo, cadrage: '50% 50%', classe: '' },
+].map((g, i) => ({ ...g, alt: d.galerie.images[i] }));
+---
+
+<Site langue={langue} page="studio">
+  <!-- Haut de page : photo du plateau sous un voile sombre. Ordinateur : texte en bas à gauche, prix à droite ;
+       téléphone : titre et bouton centrés dans la hauteur -->
+  <section class="heros">
+    <Image class="remplit" style="--cadrage: 50% 40%" src={studioRetouche} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
+    <span class="voile" aria-hidden="true"></span>
+    <div class="heros-texte">
+      <!-- Téléphone : la maquette n'a plus de surtitre ni de prix dans le haut de page -->
+      <span class="surtitre ordi">{d.ouverture.surtitre}</span>
+      <h1>
+        {d.ouverture.titre}{' '}
+        {
+          d.ouverture.titre_fin_mobile ? (
+            <span class="or">
+              <span class="ordi">{d.ouverture.titre_fin}</span>
+              <span class="mobile">{d.ouverture.titre_fin_mobile}</span>
+            </span>
+          ) : (
+            <span class="or">{d.ouverture.titre_fin}</span>
+          )
+        }
+      </h1>
+      <div class="heros-boutons">
+        <a class="action contour large" href="#devis">{d.ouverture.bouton_reserver}</a>
+      </div>
+    </div>
+    <!-- Ordinateur : prix en bas à droite -->
+    <div class="prix-ordi ordi">
+      <span>{d.ouverture.prix_avant}</span>
+      <strong>{prixSeance}{d.ouverture.unite && <span>{d.ouverture.unite}</span>}</strong>
+      <span>{d.ouverture.prix_apres}</span>
+    </div>
+  </section>
+
+  <!-- Bandeau sombre : les 4 atouts du studio -->
+  <section class="atouts">
+    <ol>
+      {
+        d.atouts.map((a, i) => (
+          <li>
+            <span class="numero">{String(i + 1).padStart(2, '0')}</span>
+            <strong>{a.nom}</strong>
+            <span class="texte">{a.texte}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Le plateau photo & vidéo : photo à gauche (ordinateur), texte et liste de ce qui est inclus -->
+  <section class="plateau">
+    <div class="plateau-photo">
+      <Image class="remplit" style="--cadrage: 50% 30%" src={portraitTailleur} alt={d.plateau.image} widths={[440, 880]} sizes="(min-width: 1024px) 440px, 100vw" />
+    </div>
+    <div class="plateau-texte">
+      <span class="surtitre">{d.plateau.surtitre}</span>
+      <h2>{d.plateau.titre} <span class="dore">{d.plateau.titre_fin}</span></h2>
+      <p>{d.plateau.texte}</p>
+      <span class="inclus-titre">{d.plateau.inclus_titre}</span>
+      <ul>
+        {
+          d.plateau.inclus.map((ligne) => (
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+              {ligne}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Le studio en images : 3 photos en escalier, puis le bouton de réservation -->
+  <section class="galerie" id="galerie" aria-label={d.galerie.titre}>
+    <div class="photos" tabindex="0" role="region" aria-label={d.galerie.titre}>
+      {
+        galerie.map((g) => (
+          <div class:list={['photo', g.classe]}>
+            <Image class="remplit" style={`--cadrage: ${g.cadrage}`} src={g.image} alt={g.alt} widths={[480, 900]} sizes="(min-width: 1024px) 360px, 240px" />
+          </div>
+        ))
+      }
+    </div>
+    <a class="action noir" href="#devis">
+      {d.galerie.bouton}
+      <span class="mobile"><Icone nom="fleche-longue" /></span>
+    </a>
+  </section>
+
+  <!-- Réservez le studio : bloc noir des formules, comme sur les pages des pôles -->
+  <Tarifs
+    langue={langue}
+    id="tarifs"
+    couleur="var(--films-texte)"
+    image={studioCyclo}
+    alt={d.tarifs.image}
+    formules={formules}
+    studio
+  />
+
+  <Offres langue={langue} id="offres" titre={d.offres.titre} texte={d.offres.texte} />
+
+  <BlocDevis
+    langue={langue}
+    id="studio"
+    titre={d.devis.titre}
+    texte={t.devisTexte}
+    typeLabel={d.devis.type}
+    types={d.devis.types}
+    date
+    envoyer={d.devis.envoyer}
+    titreHaut
+  />
+</Site>
+
+<style>
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
+    border: 1.5px solid transparent;
+    border-radius: var(--rayon-s);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .action:hover {
+    opacity: 0.88;
+  }
+  .action :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .contour {
+    border-color: var(--blanc-45);
+    color: var(--blanc);
+  }
+  .noir {
+    background: var(--noir);
+    color: var(--blanc);
+  }
+  .surtitre {
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Haut de page (téléphone) ---------- */
+  .heros {
+    position: relative;
+    height: 579px;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--blanc);
+  }
+  .voile {
+    position: absolute;
+    inset: 0;
+    background: var(--voile-studio-mobile);
+  }
+  /* Téléphone (maquette) : titre et bouton centrés dans la hauteur, sous l'en-tête */
+  .heros-texte {
+    position: absolute;
+    top: 64px;
+    right: var(--marge);
+    bottom: 0;
+    left: var(--marge);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .heros .surtitre {
+    color: var(--blanc-80);
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 44px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .or {
+    color: var(--or-studio);
+  }
+  .prix-ordi strong span {
+    color: var(--blanc-70);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: pre;
+  }
+  .heros-boutons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-self: stretch;
+    margin-top: 4px;
+  }
+
+  /* ---------- Atouts ---------- */
+  .atouts {
+    padding: 20px var(--marge);
+    background: var(--ink);
+    color: var(--blanc);
+  }
+  .atouts ol {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .atouts li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 0;
+    border-top: 1px solid var(--ligne-sur-sombre);
+  }
+  .numero {
+    color: var(--photos);
+    font-size: 28px;
+    line-height: 32px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .atouts strong {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .atouts .texte {
+    color: var(--blanc-70);
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  /* ---------- Le plateau photo & vidéo (téléphone) ---------- */
+  .plateau {
+    display: flex;
+    flex-direction: column;
+    /* 64 px en bas : 40 px plus la rangée vide de 24 px de la maquette */
+    padding: 20px var(--marge) 44px;
+    background: var(--blanc);
+  }
+  /* Téléphone : surtitre et titre au-dessus de la photo */
+  .plateau-texte {
+    display: contents;
+  }
+  .plateau .surtitre {
+    order: 1;
+    color: var(--photos-texte);
+  }
+  .plateau h2 {
+    order: 2;
+    margin-top: 20px;
+    font-size: 30px;
+    line-height: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .dore {
+    color: var(--photos-texte);
+  }
+  .plateau-photo {
+    position: relative;
+    order: 3;
+    height: 420px;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--sombre);
+  }
+  .plateau p {
+    order: 4;
+    margin-top: 20px;
+    color: var(--etiquette);
+    font-size: 15px;
+    line-height: 25px;
+  }
+  .inclus-titre {
+    order: 5;
+    margin-top: 24px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .plateau ul {
+    order: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .plateau li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--texte-avis);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .plateau li svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    fill: none;
+    stroke: var(--photos);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- Galerie (téléphone) : photos de 240 px qu'on fait glisser ---------- */
+  .galerie {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 20px 0;
+    background: var(--blanc);
+  }
+  .photos {
+    display: flex;
+    align-self: stretch;
+    gap: 14px;
+    height: 340px;
+    padding: 0 var(--marge);
+    overflow-x: auto;
+    /* Sans cette marge d'arrêt, l'accroche décale la galerie de 20 px au chargement */
+    scroll-padding-left: var(--marge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .photo {
+    position: relative;
+    flex: 0 0 240px;
+    align-self: flex-end;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--sombre);
+    scroll-snap-align: start;
+  }
+  .photo.haute {
+    align-self: flex-start;
+    height: 340px;
+  }
+
+  /* ---------- Ordinateur : maquette desktop ---------- */
+  @media (min-width: 1024px) {
+    .surtitre {
+      font-size: 12px;
+    }
+    .heros {
+      --bord: calc(96px + max(0px, (100% - 1280px) / 2));
+      height: 760px;
+    }
+    .voile {
+      background: var(--voile-studio-ordi);
+    }
+    .heros-texte {
+      top: auto;
+      right: auto;
+      bottom: 120px;
+      justify-content: flex-start;
+      align-items: flex-start;
+      left: var(--bord);
+      gap: 22px;
+      width: 640px;
+    }
+    h1 {
+      font-size: 64px;
+      line-height: 68px;
+    }
+    .heros-boutons {
+      flex-direction: row;
+      gap: 12px;
+      align-self: flex-start;
+      margin-top: 6px;
+    }
+    .large {
+      width: 311px;
+    }
+    .prix-ordi {
+      position: absolute;
+      right: var(--bord);
+      bottom: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      text-align: right;
+    }
+    .prix-ordi > span {
+      color: var(--blanc-70);
+      font-size: 13px;
+    }
+    .prix-ordi strong {
+      font-size: 34px;
+      line-height: 38px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .prix-ordi strong span {
+      font-size: 15px;
+    }
+
+    .atouts {
+      padding: 48px calc(48px + max(0px, (100% - 1280px) / 2));
+    }
+    .atouts ol {
+      flex-direction: row;
+      border-top: 1px solid var(--ligne-sur-sombre);
+    }
+    .atouts li {
+      flex: 1;
+      gap: 8px;
+      padding: 28px;
+      border-top: 0;
+      border-left: 1px solid var(--ligne-sur-sombre);
+    }
+    .numero {
+      font-size: 32px;
+      line-height: 36px;
+    }
+    .atouts strong {
+      font-size: 18px;
+    }
+
+    .plateau {
+      flex-direction: row;
+      align-items: center;
+      gap: 88px;
+      padding: 48px calc(96px + max(0px, (100% - 1280px) / 2));
+    }
+    .plateau-texte {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .plateau-photo {
+      order: 0;
+      flex: 0 0 440px;
+      height: 560px;
+      margin-top: 0;
+    }
+    .plateau h2,
+    .plateau p,
+    .plateau ul {
+      margin-top: 0;
+    }
+    .plateau h2 {
+      font-size: 44px;
+      line-height: 52px;
+    }
+    .plateau p {
+      max-width: 520px;
+      font-size: 16px;
+      line-height: 27px;
+    }
+    .inclus-titre {
+      margin-top: 6px;
+    }
+    .plateau ul {
+      gap: 12px;
+    }
+    .plateau li {
+      font-size: 15px;
+      line-height: 23px;
+    }
+
+    .galerie {
+      gap: 40px;
+      padding: 48px calc(96px + max(0px, (100% - 1280px) / 2));
+    }
+    .photos {
+      gap: 24px;
+      height: 500px;
+      padding: 0;
+      overflow: visible;
+    }
+    .photo {
+      flex: 1;
+      height: 440px;
+    }
+    .photo.haute {
+      height: 500px;
+    }
+  }
+
+  /* Maquettes du 31/12 : titres de section en capitales */
+  .plateau-texte h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+</style>

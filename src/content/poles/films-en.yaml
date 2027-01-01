@@ -1,0 +1,64 @@
+# Textes de la page Films (anglais). Garder les noms à gauche des « : » et les tirets.
+pole: films
+langue: en
+
+services:
+  titre: "What we do"
+  liste:
+    - nom: "Commercials and spots"
+      texte: "For TV, the web and social media. A strong idea, careful filming and an edit designed to grab attention in a few seconds."
+      image: ../../assets/realisations/films-01.jpg
+    - nom: "Corporate films"
+      texte: "Present your company, your teams and your projects with a clear, professional film, from interview to cutaway."
+      image: ../../assets/realisations/films-02.jpg
+    - nom: "Short films"
+      texte: "From writing the script to release: casting, filming, editing, colour grading and sound."
+      image: ../../assets/realisations/films-03.jpg
+    - nom: "Reels and short content"
+      texte: "Vertical formats for Instagram, TikTok and WhatsApp, delivered ready to post."
+      image: ../../assets/images/videos/films-section.jpg
+    - nom: "Event coverage"
+      texte: "Concerts, weddings, conferences, launches: several cameras, clean sound and a keepsake film delivered quickly."
+      image: ../../assets/realisations/films-04.jpg
+
+realisations:
+  titre: "Some of our work"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Commercials"
+    - "Corporate"
+    - "Short films"
+    - "Reels"
+    - "Events"
+
+tarifs:
+  # Bloc noir des formules (les prix sont dans src/content/formules/films.yaml)
+  titre: "Our packages"
+  texte: "Indicative prices: every quote is tailored to your project, from a short video to a corporate film."
+  # Texte de remplacement de la photo du bandeau « TARIFS »
+  image: "Filming image"
+
+methode:
+  titre: "Our method"
+  etapes:
+    - nom: "Brief and idea"
+      texte: "We listen to your needs and suggest a concept."
+    - nom: "Writing and preparation"
+      texte: "Script, location scouting, casting, schedule."
+    - nom: "Shooting"
+      texte: "Crew, cameras, lighting and sound on site."
+    - nom: "Editing and delivery"
+      texte: "Color grading, sound, subtitles, every format."
+
+devis:
+  titre: "Your film"
+  type: "Project type"
+  types:
+    - "Commercial"
+    - "Corporate film"
+    - "Short film"
+    - "Reel"
+    - "Event"
+  lieu: false
+  date: true

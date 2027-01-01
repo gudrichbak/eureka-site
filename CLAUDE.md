@@ -15,7 +15,9 @@ Cahier des charges : `docs/cahier-des-charges.md`.
 - Astro statique, HTML, CSS et TypeScript. Pas de React, Tailwind ou autre dépendance sans accord.
 - Mobile d'abord. Paliers : 768 px et 1024 px. Vérifier à 320, 390, 768, 1280 et 1920 px, sans débordement.
 - Couleurs et espacements : uniquement les variables de `src/styles/global.css`.
-- Textes : uniquement dans `src/i18n/textes.ts`, toujours en français ET en anglais.
+- Textes de l'interface (menu, boutons, titres) : uniquement dans `src/i18n/textes.ts`, toujours en français ET en anglais.
+- Contenus modifiables par le porteur du projet : dans `src/content/` (prix dans `formules/`, réalisations dans `realisations/`, textes rédigés dans `pages/`), règles dans `src/content.config.ts`. Toujours FR et EN.
+- Adresses des pages : uniquement dans `src/i18n/pages.ts`.
 - Coordonnées, réseaux et date d'ouverture : uniquement dans `src/config.ts`.
 - Images par le composant `Image` d'Astro. Vidéos hors du dépôt (Cloudflare R2, limite de 25 Mio par fichier sur Workers).
 - Aucun secret dans le dépôt.

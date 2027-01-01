@@ -1,0 +1,64 @@
+# Textes de la page Design (anglais). Garder les noms à gauche des « : » et les tirets.
+pole: design
+langue: en
+
+services:
+  titre: "What we do"
+  liste:
+    - nom: "Visual identity"
+      texte: "Logo, brand guidelines and business cards: a clear, consistent image across all your media."
+      image: ../../assets/images/accueil/design-phare.jpg
+    - nom: "Flyers and posters"
+      texte: "Events, concerts, promotions, menus: visuals that stand out and read fast."
+      image: ../../assets/images/accueil/design-flyers.jpg
+    - nom: "Books and publishing"
+      texte: "Covers, layout, magazines: from raw file to print-ready document."
+      image: ../../assets/images/accueil/design-livres.jpg
+    - nom: "Apps and websites"
+      texte: "Mobile and web interface mockups, designed for your users."
+      image: ../../assets/images/accueil/design-apps.jpg
+    - nom: "Social media"
+      texte: "Visuals and templates for your posts, adapted to your style."
+      image: ../../assets/images/accueil/design.jpg
+
+realisations:
+  titre: "Projects"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Identity"
+    - "Print"
+    - "Publishing"
+    - "Apps and web"
+    - "Social media"
+
+tarifs:
+  # Bloc noir des formules (les prix sont dans src/content/formules/design.yaml)
+  titre: "Our packages"
+  texte: "Indicative prices: every quote is tailored to your project, from a flyer to a full brand identity."
+  # Texte de remplacement de la photo du bandeau « TARIFS »
+  image: "Design visual"
+
+methode:
+  titre: "Our method"
+  etapes:
+    - nom: "Brief"
+      texte: "Your message, your audience, your constraints."
+    - nom: "Creative directions"
+      texte: "Several proposals to choose a direction."
+    - nom: "Revisions"
+      texte: "Rounds of revisions included to fine-tune."
+    - nom: "Delivery"
+      texte: "Print and web files, with the sources."
+
+devis:
+  titre: "Your project"
+  type: "Project type"
+  types:
+    - "Brand identity"
+    - "Flyer / poster"
+    - "Book / publishing"
+    - "App / website"
+    - "Social media"
+  lieu: false
+  date: true

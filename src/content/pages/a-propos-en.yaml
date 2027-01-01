@@ -1,0 +1,85 @@
+# About page texts, in English. French version: a-propos-fr.yaml.
+# Texts can be changed freely; keep the names left of the ":" and the list dashes.
+langue: en
+
+ouverture:
+  surtitre: About
+  titre:
+    - Eureka,
+    - more than creation
+  texte: "Films, photos, design, drone footage and gear: we bring your stories, your events and your brands to life."
+  bouton_contact: Let's work together
+  bouton_poles: Discover our divisions
+  visuel: The Eureka team on set
+
+histoire:
+  titre: Creative house
+  paragraphes:
+    - "At Eureka, we believe every story, every event and every brand deserves exceptional creations that live up to their ambitions and to international standards."
+    - "Our house brings together directors, photographers, designers and drone pilots who share the same commitment to quality, in collaboration with a fully equipped partner studio."
+    - "Companies, institutions, artists or individuals, in Congo-Brazzaville and worldwide: Eureka guides you from idea to delivery, across every visual craft."
+  visuel: Team or on-set photo
+  carte_poles:
+    titre: 5 divisions
+  carte_reponse:
+    titre: Fast reply
+    texte: Within 24 hours
+
+guide:
+  surtitre: What drives us
+  titre: Mission, vision and values
+  mission:
+    surtitre: Our mission
+    texte: Bringing your stories, your events and your brands to life with images people remember.
+  vision:
+    surtitre: Our vision
+    texte: Becoming the creative reference, combining local know-how with international standards.
+  valeurs_titre: Our values
+  valeurs:
+    - nom: Creativity
+      texte: Every project starts from a strong idea, designed for your audience.
+    - nom: High standards
+      texte: Attention to detail, from preparation to delivery.
+    - nom: Closeness
+      texte: In Congo-Brazzaville, and worldwide for design.
+    - nom: Reliability
+      texte: Deadlines met and a single contact for the whole project.
+
+poles:
+  titre: Five crafts
+  texte: Each division has its own expertise. Together, they cover everything your project needs, from idea to release.
+  decouvrir: Discover
+  films: Corporate films, commercials, music videos, event coverage.
+  photos: Reportage, portraits, products and event coverage.
+  design: Brand identity, print and social media content.
+  skypixel: Aerial drone footage, photo and video.
+  store: Audiovisual gear for sale. Coming soon.
+
+methode:
+  titre: Our method
+  etapes:
+    - nom: Listening
+      texte: We understand your goals, your audience and your constraints.
+    - nom: Design
+      texte: We suggest an idea, a production plan and a clear quote.
+    - nom: Production
+      texte: "Filming, photo shoot, design or drone flight: our teams make it happen."
+    - nom: Delivery
+      texte: Editing, retouching, formats suited to each channel, on time.
+
+equipe:
+  titre: Our team
+  texte: "Two co-founders, one ambition: putting Congolese creativity in the spotlight."
+  membres:
+    - nom: Eureka Moumbouolo
+      role: Co-founder · CEO
+      citation: "“Create boldly, deliver rigorously: that is how we build brands that matter.”"
+      photo: Eureka's photo
+    - nom: Gud Rich Bakoua
+      role: Co-founder · COO
+      citation: "“Solid processes, deadlines met: the responsiveness of a professional team, the standards of international work.”"
+      photo: Gud Rich's photo
+
+appel:
+  titre: A project?
+  texte: Let's talk. We reply within 24 hours.

@@ -1,0 +1,59 @@
+---
+// Deux flèches rondes « précédent / suivant » des carrousels (offres, avis, galerie du Studio).
+// Maquettes : la flèche utilisable est noire ; celle qui ne sert pas (début ou fin) est blanche.
+// Le défilement est géré par src/scripts/defilement.ts.
+import Icone from './Icone.astro';
+
+interface Props {
+  precedent: string;
+  suivant: string;
+  /** 40 px au lieu de 44 px (galerie du Studio sur téléphone) */
+  petites?: boolean;
+}
+const { precedent, suivant, petites = false } = Astro.props;
+---
+
+<div class:list={['fleches', { petites }]}>
+  <button type="button" class="fleche" data-precedent aria-label={precedent}>
+    <Icone nom="fleche-gauche" />
+  </button>
+  <button type="button" class="fleche" data-suivant aria-label={suivant}>
+    <Icone nom="fleche" />
+  </button>
+</div>
+
+<style>
+  .fleches {
+    display: flex;
+    gap: 8px;
+  }
+  .fleche {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--blanc);
+    cursor: pointer;
+  }
+  .fleche:disabled {
+    border-color: var(--ligne);
+    background: var(--blanc);
+    color: var(--ink);
+    cursor: default;
+  }
+  .petites .fleche {
+    width: 40px;
+    height: 40px;
+  }
+  @media (min-width: 1024px) {
+    .petites .fleche {
+      width: 44px;
+      height: 44px;
+    }
+  }
+</style>

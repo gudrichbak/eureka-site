@@ -1,0 +1,176 @@
+---
+// Accueil : bloc « offres. » (maquettes HF-Accueil). Bande jaune en haut, grand mot « offres. »,
+// puis les cartes collées les unes aux autres (CarteOffre), la première et la dernière en noir.
+// Ordinateur : 4 cartes côte à côte, points à droite. Téléphone : cartes de 290 px qu'on fait glisser, points dessous.
+// Les offres se modifient dans src/content/offres/offres.yaml (celles qui ont « accueil: true »).
+import CarteOffre from './CarteOffre.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { offresDe } from '../../lib/offres';
+
+interface Props {
+  langue: Langue;
+}
+const { langue } = Astro.props;
+const t = TEXTES[langue].offres;
+const offres = await offresDe('accueil', langue);
+// Cartes noires : la première et la dernière de chaque groupe de 4 (maquettes)
+const sombre = (i: number) => i % 4 === 0 || i % 4 === 3;
+---
+
+<section class="offres" id="a-la-une" data-points>
+  <span class="jaune" aria-hidden="true"></span>
+  <div class="haut">
+    <h2>{t.grand}<span class="point" aria-hidden="true">.</span></h2>
+    <div class="cote">
+      <p class="sous-titre">{t.titre}</p>
+      <p class="texte">{t.texte}</p>
+    </div>
+  </div>
+  <div class="bas">
+    <div class="piste" data-piste tabindex="0" role="region" aria-label={t.titre}>
+      {
+        offres.map((o, i) => (
+          <CarteOffre offre={o} variante="accueil" sombre={sombre(i)} prixBarre={t.prixBarre} />
+        ))
+      }
+    </div>
+    <div class="points">
+      {offres.map((o, i) => <button type="button" data-point aria-label={`${t.point} ${i + 1} : ${o.titre}`} aria-current={i === 0 ? 'true' : undefined} />)}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/points';
+</script>
+
+<style>
+  /* ---------- Téléphone ---------- */
+  .offres {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 0;
+    background: var(--blanc);
+  }
+  .jaune {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 380px;
+    background: var(--jaune-offres);
+  }
+  .haut {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--marge);
+  }
+  h2 {
+    font-size: 96px;
+    line-height: 0.85;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+  .point {
+    color: var(--blanc);
+  }
+  .cote {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .sous-titre {
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .texte {
+    font-size: 14px;
+    line-height: 22px;
+    opacity: 0.82;
+  }
+  .bas {
+    position: relative;
+    margin-top: 32px;
+  }
+  .piste {
+    display: flex;
+    padding: 0 var(--marge);
+    overflow-x: auto;
+    scroll-padding-left: var(--marge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .points {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .points button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+  .points button[aria-current] {
+    background: var(--ink);
+  }
+
+  /* ---------- Ordinateur ---------- */
+  @media (min-width: 1024px) {
+    .offres {
+      --bord: calc(96px + max(0px, (100% - 1280px) / 2));
+      padding: 48px 0;
+    }
+    .jaune {
+      height: 400px;
+    }
+    .haut {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 0 var(--bord);
+    }
+    h2 {
+      font-size: 184px;
+      line-height: 0.82;
+    }
+    .cote {
+      gap: 12px;
+      width: 300px;
+      margin-top: 0;
+      padding-bottom: 8px;
+    }
+    .sous-titre {
+      font-size: 24px;
+      line-height: 30px;
+    }
+    .bas {
+      margin-top: 56px;
+    }
+    .piste {
+      padding: 0 var(--bord);
+      scroll-padding-left: var(--bord);
+    }
+    .points {
+      position: absolute;
+      top: 200px;
+      right: calc(34px + max(0px, (100% - 1280px) / 2));
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 0;
+    }
+    .points button {
+      width: 22px;
+      height: 22px;
+    }
+  }
+</style>

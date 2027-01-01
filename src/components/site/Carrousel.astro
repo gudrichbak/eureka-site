@@ -1,0 +1,432 @@
+---
+// Carrousel de réalisations, d'après les maquettes (accueil « Quelques projets » et pages des pôles).
+// Maquettes du 31/12 : la bande défile seule, en continu, et s'arrête au survol.
+// Un clic (ou un toucher) sur une carte ouvre la visionneuse plein écran : flèches, glissement du doigt, Échap pour fermer.
+// Ordinateur : cartes de 460 x 345 px, flèches à droite. Téléphone : cartes de 300 x 225 px.
+// Format portrait (Design) : cartes de 345 x 460 px, 240 x 320 px sur téléphone.
+// Le titre n'apparaît plus sur les maquettes : il reste lu par les lecteurs d'écran.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icone from './Icone.astro';
+import logoEureka from '../../assets/logos/eureka-blanc.png';
+
+interface Projet {
+  titre: string;
+  image?: ImageMetadata;
+  /** Adresse d'une vidéo : la visionneuse la lit à la place de l'image */
+  video?: string;
+  /** Cadrage propre à l'image, sinon celui du carrousel */
+  cadrage?: string;
+  /** true : image montrée en entière, sur fond clair */
+  contenir?: boolean;
+}
+interface Props {
+  id: string;
+  titre: string;
+  projets: Projet[];
+  precedent: string;
+  suivant: string;
+  /** Textes de la visionneuse */
+  visionneuse: { titre: string; agrandir: string; fermer: string; precedent: string; suivant: string };
+  /** Logo Eureka en haut de la visionneuse (accueil et pages des pôles) */
+  logo?: boolean;
+  /** Vitesse du défilement en pixels par seconde : téléphone puis ordinateur (maquettes) */
+  vitesse?: [number, number];
+  /** Couleur du pôle pour la flèche « suivant » */
+  couleur?: string;
+  /** Recadrage des images, comme sur la maquette */
+  cadrage?: string;
+  /** Pastille « lecture » sur les cartes (vidéos) */
+  lecture?: boolean;
+  /** Fond gris des pages pôles */
+  gris?: boolean;
+  /** Cartes en hauteur (affiches Design) */
+  portrait?: boolean;
+}
+const {
+  id,
+  titre,
+  projets,
+  precedent,
+  suivant,
+  visionneuse: v,
+  logo = false,
+  vitesse = [60, 80],
+  couleur = 'var(--ink)',
+  cadrage = '50% 28%',
+  lecture = false,
+  gris = false,
+  portrait = false,
+} = Astro.props;
+
+// Grande version de chaque image, chargée seulement à l'ouverture de la visionneuse
+const grandes = await Promise.all(
+  projets.map(async (p) => (p.image ? (await getImage({ src: p.image, width: 1600, format: 'webp' })).src : '')),
+);
+// La bande est écrite deux fois : quand la première copie est passée, la seconde prend sa place sans saut
+const copies = [false, true];
+---
+
+<section
+  class:list={['carrousel', { gris, portrait }]}
+  id={id}
+  data-carrousel
+  style={`--couleur: ${couleur}; --cadrage: ${cadrage}; --vitesse-mobile: ${vitesse[0]}; --vitesse-ordi: ${vitesse[1]}`}
+>
+  <div class="haut">
+    <h2 class="titre">{titre}</h2>
+    <div class="fleches">
+      <button type="button" class="fleche" data-precedent aria-label={precedent}>
+        <Icone nom="fleche-gauche" />
+      </button>
+      <button type="button" class="fleche suivante" data-suivant aria-label={suivant}>
+        <Icone nom="fleche" />
+      </button>
+    </div>
+  </div>
+  <div class="fenetre" data-fenetre>
+    <div class="piste" data-piste>
+      {
+        copies.map((copie) =>
+          projets.map((p, i) => (
+            <button
+              type="button"
+              class:list={['carte', { contenir: p.contenir }]}
+              data-copie={copie ? '' : undefined}
+              inert={copie}
+              aria-hidden={copie ? 'true' : undefined}
+              data-index={i}
+              data-grande={grandes[i]}
+              data-video={p.video}
+              data-titre={p.titre}
+              aria-label={`${v.agrandir} : ${p.titre}`}
+              style={p.cadrage ? `--cadrage: ${p.cadrage}` : undefined}
+            >
+              {p.image && (
+                <Image class="remplit" src={p.image} alt="" widths={[400, 600, 920]} sizes="(min-width: 1024px) 460px, 300px" />
+              )}
+              {lecture && (
+                <span class="lecture" aria-hidden="true">
+                  <Icone nom="lecture" />
+                </span>
+              )}
+            </button>
+          )),
+        )
+      }
+    </div>
+  </div>
+
+  <dialog class:list={['visionneuse', { 'avec-logo': logo }]} aria-label={v.titre} data-visionneuse>
+    <button type="button" class="v-fermer" data-fermer aria-label={v.fermer}>
+      <Icone nom="croix" />
+    </button>
+    {logo && <Image class="v-logo" src={logoEureka} alt="Eureka" width={288} />}
+    <div class="v-media" data-media></div>
+    <span class="v-compte" data-compte></span>
+    <button type="button" class="v-fleche v-precedent" data-v-precedent aria-label={v.precedent}>
+      <Icone nom="fleche-gauche" />
+    </button>
+    <button type="button" class="v-fleche v-suivant" data-v-suivant aria-label={v.suivant}>
+      <Icone nom="fleche" />
+    </button>
+  </dialog>
+</section>
+
+<script>
+  import { lancerCarrousels } from '../../scripts/carrousel';
+  lancerCarrousels();
+</script>
+
+<style>
+  .carrousel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0 20px var(--marge);
+    background: var(--blanc);
+  }
+  .gris {
+    background: var(--gris-clair);
+  }
+  /* Accueil : fond blanc, blocs un peu plus espacés.
+     Téléphone : la maquette donne au bloc 321 px de contenu, soit 32 px vides sous les cartes */
+  .carrousel:not(.gris) {
+    gap: 24px;
+    padding-bottom: calc(20px + 32px);
+  }
+  .haut {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding-right: var(--marge);
+  }
+  .titre {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .fleches {
+    display: flex;
+    gap: 8px;
+  }
+  /* Maquettes : flèche « précédent » blanche à contour gris, « suivant » à la couleur du pôle */
+  .fleche {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--gris-fleche);
+    border-radius: 50%;
+    background: var(--blanc);
+    color: var(--gris-sur-sombre);
+    cursor: pointer;
+  }
+  .carrousel:not(.gris) .fleche {
+    border-color: var(--ligne);
+  }
+  .fleche.suivante {
+    border-color: var(--couleur);
+    background: var(--couleur);
+    color: var(--blanc);
+  }
+  .fenetre {
+    overflow: hidden;
+  }
+  .piste {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    padding-right: 16px;
+    animation: defiler var(--duree, 60s) linear infinite;
+  }
+  /* Pause au survol, et quand une carte a le focus du clavier */
+  .piste:hover,
+  .piste:focus-within {
+    animation-play-state: paused;
+  }
+  @keyframes defiler {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* Moins d'animations demandées : la bande ne bouge plus, on la fait glisser au doigt ou avec les flèches */
+  @media (prefers-reduced-motion: reduce) {
+    .fenetre {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .piste {
+      animation: none;
+    }
+    .carte[data-copie] {
+      display: none;
+    }
+  }
+  .carte {
+    position: relative;
+    flex: 0 0 300px;
+    height: 225px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 16px;
+    background: var(--sombre);
+    cursor: zoom-in;
+  }
+  .portrait .carte {
+    flex-basis: 240px;
+    height: 320px;
+    background: var(--blanc);
+  }
+  .contenir {
+    background: var(--gris-clair);
+  }
+  .contenir :global(.remplit) {
+    object-fit: contain;
+  }
+  .lecture {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--blanc-90);
+    color: var(--ink);
+  }
+
+  /* ---------- Visionneuse plein écran (maquettes) ---------- */
+  .visionneuse {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 16px;
+    border: 0;
+    background: var(--voile-visionneuse);
+    color: var(--blanc);
+  }
+  .visionneuse[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .visionneuse::backdrop {
+    background: transparent;
+  }
+  .v-media {
+    display: flex;
+    justify-content: center;
+  }
+  .v-media :global(img),
+  .v-media :global(video) {
+    display: block;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 140px);
+    border-radius: 8px;
+    object-fit: contain;
+  }
+  .v-media :global(video) {
+    background: var(--noir);
+  }
+  .avec-logo .v-media {
+    margin-top: 56px;
+  }
+  .avec-logo .v-media :global(img),
+  .avec-logo .v-media :global(video) {
+    max-height: calc(100vh - 220px);
+  }
+  .v-logo {
+    position: absolute;
+    top: 24px;
+    left: 20px;
+    width: 101px;
+    height: 28px;
+    object-fit: contain;
+  }
+  .v-compte {
+    font-size: 14px;
+    line-height: 20px;
+    opacity: 0.8;
+  }
+  .v-fermer,
+  .v-fleche {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--blanc-35);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--blanc);
+    cursor: pointer;
+  }
+  .v-fermer {
+    top: 16px;
+    right: 16px;
+  }
+  .v-fleche {
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--fond-fleche-visionneuse);
+  }
+  .v-precedent {
+    left: 16px;
+  }
+  .v-suivant {
+    right: 16px;
+    border: 0;
+    background: var(--blanc);
+    color: var(--ink);
+  }
+
+  @media (min-width: 1024px) {
+    .carrousel {
+      gap: 32px;
+      padding: 48px 0 48px 48px;
+    }
+    .carrousel:not(.gris) {
+      gap: 40px;
+      padding-bottom: 48px;
+    }
+    .haut {
+      padding-right: 48px;
+    }
+    .fleche {
+      width: 48px;
+      height: 48px;
+    }
+    .piste {
+      gap: 24px;
+      padding-right: 24px;
+    }
+    .carte {
+      flex-basis: 460px;
+      height: 345px;
+    }
+    .portrait .carte {
+      flex-basis: 345px;
+      height: 460px;
+    }
+    .lecture {
+      right: 16px;
+      bottom: 16px;
+      width: 44px;
+      height: 44px;
+    }
+
+    .visionneuse {
+      padding: 40px;
+    }
+    .v-media :global(img),
+    .v-media :global(video) {
+      max-width: calc(100vw - 200px);
+    }
+    .avec-logo .v-media {
+      margin-top: 72px;
+    }
+    .avec-logo .v-media :global(img),
+    .avec-logo .v-media :global(video) {
+      max-height: calc(100vh - 240px);
+    }
+    .v-logo {
+      top: 48px;
+      left: 50%;
+      width: 144px;
+      height: 40px;
+      transform: translateX(-50%);
+    }
+    .v-fermer,
+    .v-fleche {
+      width: 56px;
+      height: 56px;
+    }
+    .v-fermer {
+      top: 40px;
+      right: 40px;
+    }
+    .v-precedent {
+      left: 40px;
+    }
+    .v-suivant {
+      right: 40px;
+    }
+  }
+</style>

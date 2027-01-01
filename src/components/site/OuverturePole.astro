@@ -1,0 +1,585 @@
+---
+// Haut de page clair des pôles Photos, Design et Skypixel, d'après les maquettes HF-<Pôle>.
+// Chaque élément reprend les cotes de la maquette (voir « Plans à cotes fixes » dans global.css) :
+// --x --y --w --h pour l'ordinateur (1280 px), --mx --my --mw --mh pour le téléphone (390 px).
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { RESEAUX } from '../../config';
+import portrait from '../../assets/images/photos/portrait-studio.jpg';
+import visuelDesign from '../../assets/images/accueil/design.jpg';
+import designNtik from '../../assets/realisations/design-ntik-affiche.jpg';
+import designConference from '../../assets/realisations/design-conference-des-femmes-2.jpg';
+import designTshirt from '../../assets/realisations/design-ba-na-kimanu-tshirt-beige.jpg';
+import drone from '../../assets/images/skypixel/drone.webp';
+
+interface Props {
+  langue: Langue;
+  pole: 'photos' | 'design' | 'skypixel';
+  /** Faux quand la partie « Réalisations » est masquée : le bouton qui y mène disparaît aussi */
+  realisations?: boolean;
+}
+const { langue, pole, realisations = true } = Astro.props;
+const t = TEXTES[langue];
+const haut = t.pages[pole];
+const h = t.heros;
+
+// Skypixel : « À partir de » reprend le plus petit prix des formules
+const [prix] = await getCollection('formules', (f) => f.data.pole === 'skypixel');
+const montants = (prix?.data.formules ?? []).map((f) => f.prix).filter((n): n is number => Boolean(n));
+const minimum = montants.length ? Math.min(...montants) : 0;
+const aPartir = minimum
+  ? `${t.aPartirDe} ${new Intl.NumberFormat(langue === 'fr' ? 'fr-FR' : 'en-US').format(minimum)} FCFA`
+  : t.surDevis;
+
+// Vignettes Design : image, cadrage et position (ordinateur, téléphone)
+const vignettes = [
+  { image: designNtik, cadrage: '50% 48%', cadrageMobile: '50% 95%', x: 760, mx: 20 },
+  { image: designConference, cadrage: '50% 45%', cadrageMobile: '50% 45%', x: 920, mx: 140 },
+  { image: designTshirt, cadrage: '50% 40%', cadrageMobile: '50% 40%', x: 1080, mx: 260 },
+];
+const abreges: Record<string, string> = { Instagram: 'Ig', Facebook: 'Fb', TikTok: 'Tt', LinkedIn: 'In', YouTube: 'Yt' };
+const reseaux = RESEAUX.filter((r) => r.nom !== 'YouTube');
+---
+
+{
+  pole === 'photos' && (
+    <section class="plan haut photos">
+      <div class="cadre" style="--haut: 720; --mhaut: 720">
+        <span class="pos filigrane ordi" style="--x: 860; --y: 150" aria-hidden="true">Photos</span>
+        <span class="pos filigrane mobile" style="--mx: 250; --my: 120" aria-hidden="true">Ph</span>
+        <div class="pos visuel" style="--x: 0; --y: 76; --w: 520; --h: 644; --mx: 0; --my: 64; --mw: 300; --mh: 300">
+          <Image class="remplit" style="--cadrage: 50% 30%" src={portrait} alt={t.photosAlt.portraitRobeJaune} widths={[400, 640, 1040]} sizes="(min-width: 1280px) 520px, (min-width: 1024px) 41vw, 77vw" loading="eager" />
+        </div>
+        <div class="pos contenu" style="--x: 600; --y: 118; --w: 560; --mx: 20; --my: 388; --mw: 350">
+          <h1>{haut.titre}</h1>
+          <p class="mobile">{h.photos.texte}</p>
+        </div>
+        <div class="pos presentation ordi" style="--x: 600; --y: 420; --r: 0">
+          <span class="surtitre">{h.photos.presentation}</span>
+          <span class="trait" />
+        </div>
+        <!-- Ordinateur : texte puis boutons à la suite, pour que les boutons descendent
+             quand le texte prend plus de lignes (écrans de 1024 à 1200 px) -->
+        <div class="pos suite ordi" style="--x: 600; --y: 460">
+          <p class="texte">{h.photos.texte}</p>
+          <div class="boutons">
+            <a class="action plein" href="#realisations">{haut.bouton1}</a>
+            <a class="action ligne" href="#devis">{haut.bouton2}</a>
+          </div>
+        </div>
+        <div class="pos boutons mobile" style="--mx: 20; --mb: 40; --mw: 350">
+          <a class="action plein" href="#realisations">{haut.bouton1}</a>
+          <a class="action ligne" href="#devis">{haut.bouton2}</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+{
+  pole === 'design' && (
+    <section class="plan haut design">
+      <div class="cadre" style="--haut: 720; --mhaut: 720">
+        <ul class="pos reseaux-v ordi" style="--x: 56; --y: 300">
+          {reseaux.map((r) => (
+            <li>
+              {r.url ? (
+                <a href={r.url} aria-label={r.nom}>
+                  {abreges[r.nom]}
+                </a>
+              ) : (
+                <span title={r.nom}>{abreges[r.nom]}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div class="pos visuel" style="--x: 300; --y: 120; --w: 340; --h: 600; --mx: 84; --my: 64; --mw: 306; --mh: 300">
+          <Image class="remplit" style="--cadrage: 50% 40%" src={visuelDesign} alt={t.photosAlt.designCollage} widths={[340, 680]} sizes="(min-width: 1024px) 340px, 80vw" loading="eager" />
+        </div>
+        <span class="pos carre" style="--x: 318; --y: 640; --w: 40; --h: 40; --mx: 100; --my: 332; --mw: 24; --mh: 24" aria-hidden="true" />
+        <span class="pos mot ombre" style="--x: 176; --y: 560; --mx: 14; --my: 358" aria-hidden="true">Design</span>
+        <span class="pos mot" style="--x: 190; --y: 548; --mx: 22; --my: 350" aria-hidden="true">Design</span>
+        <span class="pos compteur ordi" style="--x: 190; --y: 600" aria-hidden="true">
+          <span class="fonce">01</span>
+          <span class="trait-40" />
+          <span>05</span>
+        </span>
+        <span class="pos filigrane-design ordi" style="--x: 730; --y: 560" aria-hidden="true">DE<br />SIGN</span>
+        <div class="pos contenu" style="--x: 760; --y: 116; --w: 440; --mx: 20; --my: 384; --mw: 350">
+          <h1>{haut.titre}</h1>
+          <!-- Téléphone : la maquette n'a plus de sous-titre -->
+          <p class="ordi">{haut.sousTitre}</p>
+          <div class="boutons-design ordi">
+            <a class="action ligne petit" href="#realisations">{haut.bouton1}</a>
+            <a class="action plein petit" href="#devis">{haut.bouton2}</a>
+          </div>
+        </div>
+        {vignettes.map((v) => (
+          <div class="pos vignette" style={`--x: ${v.x}; --y: 452; --w: 144; --h: 190; --mx: ${v.mx}; --my: 532; --mw: 110; --mh: 96`}>
+            <Image class="remplit cadrage-double" style={`--cadrage-ordi: ${v.cadrage}; --cadrage-mobile: ${v.cadrageMobile}`} src={v.image} alt="" width={300} />
+          </div>
+        ))}
+        <div class="pos boutons mobile" style="--mx: 20; --mb: 28; --mw: 350">
+          <a class="action ligne bas" href="#realisations">{haut.bouton1}</a>
+          <a class="action plein bas" href="#devis">{haut.bouton2}</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+{
+  pole === 'skypixel' && (
+    <section class="plan haut skypixel">
+      <div class="cadre" style="--haut: 720; --mhaut: 714">
+        <span class="pos panneau" style="--x: 900; --y: 0; --r: -2000; --h: 720; --mx: 180; --my: 250; --mr: -2000; --mh: 224" aria-hidden="true">
+          <span class="filigrane-sky ordi">SKYPIXEL</span>
+        </span>
+        <div class="pos drone" style="--x: 560; --y: 130; --w: 620; --h: 420; --mx: 30; --my: 262; --mw: 340; --mh: 200">
+          <Image class="contient" src={drone} alt={t.photosAlt.drone} widths={[480, 800, 1240]} sizes="(min-width: 1280px) 620px, (min-width: 1024px) 49vw, 88vw" loading="eager" />
+        </div>
+        <div class="pos contenu" style="--x: 96; --y: 200; --w: 480; --mx: 20; --my: 88; --mw: 350">
+          <h1>
+            {h.skypixel.titre} <span>{h.skypixel.titreFin}</span>
+          </h1>
+          <p>{haut.sousTitre}</p>
+          <div class="boutons-vol ordi">
+            <a class="action noir" href="#devis">{haut.bouton2}</a>
+            {realisations && <a class="action ligne" href="#realisations">{haut.bouton1}</a>}
+          </div>
+        </div>
+        <ul class="pos chiffres" style="--x: 96; --y: 600; --w: 480; --mx: 20; --my: 482; --mw: 350">
+          {h.skypixel.chiffres.map((c) => (
+            <li>
+              <strong>
+                {c.valeur}
+                {c.unite && <small>{c.unite}</small>}
+              </strong>
+              <span>{c.texte}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="pos boutons mobile" style="--mx: 20; --mb: 112; --mw: 350">
+          <a class="action noir bas" href="#devis">{haut.bouton2}</a>
+          {realisations && <a class="action ligne bas" href="#realisations">{haut.bouton1}</a>}
+        </div>
+        <a class="pos reserver" style="--x: 900; --r: -2000; --b: 0; --h: 108; --mx: 0; --mr: -2000; --mb: 0; --mh: 96" href="#devis">
+          <span class="reserver-texte">
+            <strong>{haut.bouton2}</strong>
+            <span>{aPartir}</span>
+          </span>
+          <Icone nom="fleche" />
+        </a>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .haut {
+    background: var(--blanc);
+    color: var(--ink);
+  }
+  h1 {
+    font-weight: 700;
+  }
+  .surtitre {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+  }
+  p {
+    color: var(--etiquette);
+  }
+  .contenu {
+    display: flex;
+    flex-direction: column;
+  }
+  .visuel,
+  .vignette {
+    overflow: hidden;
+  }
+  /* Vignettes Design : cadrage propre au téléphone puis à l'ordinateur */
+  .vignette :global(.cadrage-double) {
+    --cadrage: var(--cadrage-mobile);
+  }
+  @media (min-width: 1024px) {
+    .vignette :global(.cadrage-double) {
+      --cadrage: var(--cadrage-ordi);
+    }
+  }
+
+  /* Boutons */
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    border: 1.5px solid transparent;
+    border-radius: var(--rayon-s);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .action:hover {
+    opacity: 0.88;
+  }
+  .action.petit {
+    height: 42px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+  .plein {
+    background: var(--couleur-pole);
+    color: var(--blanc);
+  }
+  .ligne {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .noir {
+    background: var(--noir);
+    color: var(--blanc);
+  }
+  .boutons {
+    display: flex;
+    gap: 10px;
+  }
+  .boutons .action {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 14px;
+  }
+  /* Photos (téléphone) : « Réserver une séance » tient sur une ligne en 13 px */
+  @media (max-width: 1023px) {
+    .photos .boutons .action {
+      font-size: 13px;
+      white-space: nowrap;
+    }
+  }
+  .boutons .action.bas {
+    height: 44px;
+  }
+
+  /* ---------- Photos ---------- */
+  .photos {
+    --couleur-pole: var(--photos);
+  }
+  .filigrane {
+    color: var(--photos-pale);
+    font-size: calc(150 * var(--u));
+    line-height: 1;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .photos .contenu {
+    gap: 12px;
+  }
+  .photos .surtitre {
+    color: var(--photos);
+  }
+  .photos h1 {
+    font-size: calc(32 * var(--u));
+    line-height: 1.19;
+    letter-spacing: -0.01em;
+  }
+  .photos .contenu p {
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .presentation {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .presentation .surtitre {
+    color: var(--photos);
+  }
+  .trait {
+    flex: 1;
+    height: 1px;
+    background: var(--gris-fleche);
+  }
+  .texte {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  /* ---------- Design ---------- */
+  .design {
+    --couleur-pole: var(--design);
+  }
+  .reseaux-v {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    color: var(--etiquette);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .reseaux-v li {
+    transform: rotate(-90deg);
+  }
+  .carre {
+    background: var(--design);
+  }
+  .mot {
+    transform: rotate(-90deg);
+    transform-origin: left top;
+    color: var(--ink);
+    font-size: calc(70 * var(--u));
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .mot.ombre {
+    color: var(--design-ombre);
+  }
+  .compteur {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--etiquette);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .fonce {
+    color: var(--ink);
+  }
+  .trait-40 {
+    width: 40px;
+    height: 1px;
+    background: var(--gris-sur-sombre);
+  }
+  .fonce-fond {
+    background: var(--ink);
+  }
+  .filigrane-design {
+    color: var(--design-pale);
+    font-size: calc(120 * var(--u));
+    line-height: 0.9;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .design .contenu {
+    gap: 10px;
+  }
+  .design h1 {
+    font-size: calc(26 * var(--u));
+    line-height: 1.19;
+    font-weight: 600;
+  }
+  .design .contenu p {
+    color: var(--etiquette);
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .boutons-design {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  /* ---------- Skypixel ---------- */
+  .skypixel {
+    --couleur-pole: var(--skypixel);
+    border-bottom: 6px solid var(--skypixel);
+  }
+  .panneau {
+    overflow: hidden;
+    background: var(--skypixel-fond);
+  }
+  .filigrane-sky {
+    position: absolute;
+    top: calc(250 * var(--u));
+    left: calc(30 * var(--u));
+    color: var(--skypixel-pale);
+    font-size: calc(230 * var(--u));
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .drone {
+    z-index: 1;
+  }
+  .drone :global(.contient) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .skypixel .contenu {
+    z-index: 1;
+    gap: 10px;
+  }
+  .skypixel h1 {
+    font-size: calc(34 * var(--u));
+    line-height: 1.12;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .skypixel h1 span {
+    font-weight: 400;
+  }
+  .skypixel .contenu p {
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .chiffres {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .chiffres li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .chiffres strong {
+    font-size: calc(26 * var(--u));
+    line-height: 1;
+    font-weight: 700;
+  }
+  .chiffres small {
+    margin-left: 3px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .chiffres li > span {
+    color: var(--etiquette);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .reserver {
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 calc(24 * var(--u) + 2000 * var(--u)) 0 24px;
+    background: var(--skypixel);
+    color: var(--blanc);
+  }
+  .reserver-texte {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .reserver strong {
+    font-size: 19px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .reserver-texte span {
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  /* ---------- Ordinateur ---------- */
+  @media (min-width: 1024px) {
+    .design .contenu p {
+      max-width: 360px;
+      font-size: 15px;
+      line-height: 24px;
+    }
+    .filigrane {
+      font-size: calc(300 * var(--u));
+      letter-spacing: -0.04em;
+    }
+    .photos .contenu {
+      gap: 18px;
+    }
+    /* Texte (3 lignes de 26 px à 1280 px) puis boutons 34 px plus bas, comme sur la maquette (y 460 et 572) */
+    .suite {
+      display: flex;
+      flex-direction: column;
+      gap: calc(34 * var(--u));
+    }
+    .suite .texte {
+      width: calc(420 * var(--u));
+    }
+    .photos h1 {
+      font-size: calc(60 * var(--u));
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .boutons {
+      gap: 12px;
+    }
+    .boutons .action {
+      flex: none;
+      padding: 0 24px;
+      font-size: 15px;
+    }
+
+    .mot {
+      font-size: calc(118 * var(--u));
+    }
+    .design .contenu {
+      gap: 16px;
+    }
+    .design h1 {
+      font-size: calc(40 * var(--u));
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .skypixel {
+      border-bottom: 0;
+    }
+    .skypixel .contenu {
+      gap: 18px;
+    }
+    .skypixel h1 {
+      font-size: calc(58 * var(--u));
+      line-height: 1.07;
+      letter-spacing: -0.02em;
+    }
+    .skypixel .contenu p {
+      font-size: 19px;
+      line-height: 28px;
+    }
+    .boutons-vol {
+      display: flex;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .chiffres {
+      display: flex;
+      gap: 0;
+    }
+    .chiffres li {
+      flex: 1;
+      align-items: center;
+    }
+    .chiffres li + li {
+      border-left: 1px solid var(--ligne);
+    }
+    .chiffres strong {
+      font-size: calc(30 * var(--u));
+    }
+    .chiffres small {
+      font-size: 16px;
+    }
+    .chiffres li > span {
+      text-align: center;
+    }
+    .reserver {
+      padding: 0 calc(48 * var(--u) + 2000 * var(--u)) 0 calc(48 * var(--u));
+    }
+    .reserver-texte {
+      gap: 4px;
+    }
+    .reserver strong {
+      font-size: 22px;
+    }
+    .reserver-texte span {
+      font-size: 13px;
+    }
+  }
+</style>

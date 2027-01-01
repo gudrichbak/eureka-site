@@ -3,8 +3,25 @@
   // Nom du projet chez Cloudflare : donne l'adresse provisoire eureka-site.<compte>.workers.dev
   "name": "eureka-site",
   "compatibility_date": "2026-12-01",
-  // Site statique : Cloudflare sert le dossier dist/ fabriqué par Astro
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
-  // Aperçus des branches hors production : bloc vide, c'est tout ce que demande « wrangler preview »
-  "previews": {}
+  // Petit serveur qui reçoit les formulaires (/api/...) ; tout le reste est le site statique
+  "main": "./src/worker.ts",
+  // Site statique : Cloudflare sert le dossier dist/ fabriqué par Astro.
+  // Les adresses /api/... et /_astro/... passent d'abord par le serveur (voir src/worker.ts).
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/_astro/*"]
+  },
+  // Envoi des formulaires par e-mail (Cloudflare Email Sending), sans mot de passe ni clé
+  "send_email": [{ "name": "EMAIL" }],
+  // Anti-spam du formulaire : au plus 5 envois par minute et par adresse IP (voir src/worker.ts)
+  "ratelimits": [{ "name": "LIMITE_FORMULAIRE", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  // Aperçus des branches hors production (dev...), créés par « wrangler preview ».
+  // Les liaisons (comme EMAIL) ne sont pas reprises automatiquement : il faut les redéclarer ici,
+  // sinon le formulaire échoue sur l'aperçu (« Cannot read properties of undefined (reading 'send') »).
+  "previews": {
+    "send_email": [{ "name": "EMAIL" }],
+    "ratelimits": [{ "name": "LIMITE_FORMULAIRE", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
+  }
 }

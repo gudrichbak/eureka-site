@@ -1,0 +1,64 @@
+# Textes de la page Skypixel (français). Garder les noms à gauche des « : » et les tirets.
+pole: skypixel
+langue: fr
+
+services:
+  titre: "Ce que nous faisons"
+  liste:
+    - nom: "Événements"
+      texte: "Mariages, festivals, inaugurations vus d’en haut, pour des images que personne d’autre n’aura."
+      image: ../../assets/realisations/skypixel-01.jpg
+    - nom: "Immobilier et hôtellerie"
+      texte: "Mettre en valeur un bien et son environnement : accès, vue, quartier."
+      image: ../../assets/realisations/skypixel-03.jpg
+    - nom: "Chantiers et BTP"
+      texte: "Suivi d’avancement et relevés visuels réguliers, de la première pierre à la livraison."
+      image: ../../assets/realisations/skypixel-04.jpg
+    - nom: "Tourisme et paysages"
+      texte: "Montrer une région, un site, une ville sous son meilleur angle."
+      image: ../../assets/realisations/skypixel-02.jpg
+    - nom: "Publicités et clips"
+      texte: "Plans aériens pour vos films, publicités et clips musicaux."
+      image: ../../assets/realisations/skypixel-05.jpg
+
+realisations:
+  titre: "Vols récents"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Événements"
+    - "Immobilier"
+    - "Chantiers"
+    - "Tourisme"
+    - "Pubs et clips"
+
+tarifs:
+  # Bloc noir des formules (les prix sont dans src/content/formules/skypixel.yaml)
+  titre: "Nos formules"
+  texte: "Tarifs indicatifs : chaque devis est adapté à votre projet, du vol unique au suivi de chantier."
+  # Texte de remplacement de la photo du bandeau « TARIFS »
+  image: "Vue aérienne par drone"
+
+methode:
+  titre: "Notre méthode"
+  etapes:
+    - nom: "Repérage"
+      texte: "Lieu, contraintes, autorisations à prévoir."
+    - nom: "Plan de vol"
+      texte: "Trajectoires, horaires, météo."
+    - nom: "Vol et prises de vue"
+      texte: "Photos et vidéos en haute définition."
+    - nom: "Montage et livraison"
+      texte: "Sélection, montage, fichiers prêts à diffuser."
+
+devis:
+  titre: "Votre vol"
+  type: "Type de vol"
+  types:
+    - "Événement"
+    - "Immobilier"
+    - "Chantier"
+    - "Tourisme"
+    - "Publicité / clip"
+  lieu: true
+  date: true

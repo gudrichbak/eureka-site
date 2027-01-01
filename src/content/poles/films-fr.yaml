@@ -1,0 +1,64 @@
+# Textes de la page Films (français). Garder les noms à gauche des « : » et les tirets.
+pole: films
+langue: fr
+
+services:
+  titre: "Ce que nous faisons"
+  liste:
+    - nom: "Publicités et spots"
+      texte: "Pour la télévision, le web et les réseaux sociaux. Une idée forte, un tournage soigné et un montage pensé pour capter l’attention en quelques secondes."
+      image: ../../assets/realisations/films-01.jpg
+    - nom: "Films institutionnels"
+      texte: "Présenter votre entreprise, vos équipes et vos projets avec un film clair et professionnel, de l’interview au plan de coupe."
+      image: ../../assets/realisations/films-02.jpg
+    - nom: "Courts-métrages"
+      texte: "De l’écriture du scénario jusqu’à la diffusion : casting, tournage, montage, étalonnage et son."
+      image: ../../assets/realisations/films-03.jpg
+    - nom: "Reels et contenus courts"
+      texte: "Formats verticaux pour Instagram, TikTok et WhatsApp, livrés prêts à publier."
+      image: ../../assets/images/videos/films-section.jpg
+    - nom: "Captation d’événements"
+      texte: "Concerts, mariages, conférences, lancements : plusieurs caméras, un son propre et un film souvenir livré rapidement."
+      image: ../../assets/realisations/films-04.jpg
+
+realisations:
+  titre: "Quelques réalisations"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Publicités"
+    - "Institutionnels"
+    - "Courts-métrages"
+    - "Reels"
+    - "Événements"
+
+tarifs:
+  # Bloc noir des formules (les prix sont dans src/content/formules/films.yaml)
+  titre: "Nos formules"
+  texte: "Tarifs indicatifs : chaque devis est adapté à votre projet, de la vidéo courte au film d'entreprise."
+  # Texte de remplacement de la photo du bandeau « TARIFS »
+  image: "Image de tournage"
+
+methode:
+  titre: "Notre méthode"
+  etapes:
+    - nom: "Brief et idée"
+      texte: "On écoute votre besoin et on propose un concept."
+    - nom: "Écriture et préparation"
+      texte: "Scénario, repérages, casting, planning."
+    - nom: "Tournage"
+      texte: "Équipe, caméras, lumière et son sur place."
+    - nom: "Montage et livraison"
+      texte: "Étalonnage, son, sous-titres, tous formats."
+
+devis:
+  titre: "Votre film"
+  type: "Type de projet"
+  types:
+    - "Publicité"
+    - "Film institutionnel"
+    - "Court-métrage"
+    - "Reel"
+    - "Événement"
+  lieu: false
+  date: true

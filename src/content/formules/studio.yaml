@@ -1,0 +1,48 @@
+# Séances au studio : prix en FCFA (page Studio, bloc « TARIFS »).
+# Écrire le prix en chiffres, sans espace ni « FCFA » : 35000
+# « texte » : la phrase sous le nom ; « inclus » : une ligne par tiret, en français puis en anglais.
+# La formule « mise_en_avant: true » s'affiche en couleur, avec son étiquette (« etiquette », sinon « Le plus choisi »).
+pole: studio
+formules:
+  - nom_fr: "Séance photo studio"
+    nom_en: "Studio photo session"
+    texte_fr: "Portrait, mode, produit ou contenu réseaux."
+    texte_en: "Portrait, fashion, product or social media content."
+    prix: 35000
+    inclus_fr:
+      - "20 photos retouchées"
+      - "2 à 3 tenues possibles"
+      - "Fond cyclo ou ambiance colorée"
+    inclus_en:
+      - "20 retouched photos"
+      - "2 to 3 outfits"
+      - "Cyclorama or coloured mood"
+  - nom_fr: "Saint-Valentin"
+    nom_en: "Valentine's Day"
+    texte_fr: "Séance couple du 1er au 14 février 2027."
+    texte_en: "Couple session from 1 to 14 February 2027."
+    prix: 20000
+    mise_en_avant: true
+    etiquette_fr: "Promo de saison"
+    etiquette_en: "Seasonal offer"
+    inclus_fr:
+      - "15 photos retouchées"
+      - "2 tenues"
+      - "Fond cyclo ou ambiance colorée"
+    inclus_en:
+      - "15 retouched photos"
+      - "2 outfits"
+      - "Cyclorama or coloured mood"
+  - nom_fr: "Podcast & émission"
+    nom_en: "Podcast & show"
+    texte_fr: "Tournage de votre podcast ou émission en studio."
+    texte_en: "Filming of your podcast or show in the studio."
+    prix: 75000
+    inclus_fr:
+      - "Plateau installé et éclairé"
+      - "Tournage en studio"
+      - "Montage sur devis"
+    inclus_en:
+      - "Set built and lit"
+      - "Filming in the studio"
+      - "Editing on quote"

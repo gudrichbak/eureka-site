@@ -1,0 +1,184 @@
+---
+// À placer à la fin de chaque <form data-envoi> : nom du formulaire pour l'e-mail, piège à robots,
+// message « Envoi en cours… » et fenêtre de confirmation (succès ou échec) avec le bouton WhatsApp prérempli.
+// Le script d'envoi est dans src/scripts/formulaire.ts.
+import Icone from './Icone.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+
+interface Props {
+  langue: Langue;
+  /** Nom du formulaire dans l'objet de l'e-mail reçu par Eureka, par exemple « Demande de devis - Films » */
+  formulaire: string;
+  /** Fond sombre (formulaire Store) : texte « Envoi en cours… » en blanc */
+  clair?: boolean;
+  /** Titre et texte de la fenêtre après un envoi réussi, si différents du message habituel */
+  succesTitre?: string;
+  succes?: string;
+}
+const { langue, formulaire, clair = false, succesTitre, succes } = Astro.props;
+const e = TEXTES[langue].envoi;
+// Identifiant unique du titre de la fenêtre (plusieurs formulaires peuvent exister)
+const idTitre = `fenetre-${formulaire.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<input type="hidden" name="_formulaire" value={formulaire} />
+<div class="piege" aria-hidden="true">
+  <label>
+    {e.piege}
+    <input type="text" name="_site" tabindex="-1" autocomplete="off" />
+  </label>
+</div>
+<p class:list={['attente', { clair }]} role="status" aria-live="polite" hidden>{e.attente}</p>
+
+<dialog
+  class="fenetre"
+  aria-labelledby={idTitre}
+  data-succes-titre={succesTitre ?? e.succesTitre}
+  data-succes={succes ?? e.succes}
+  data-erreur-titre={e.erreurTitre}
+  data-erreur={e.erreur}
+  data-intro={e.intro}
+>
+  <button type="button" class="croix" aria-label={e.fermer} data-fermer>
+    <Icone nom="croix" taille={16} />
+  </button>
+  <span class="pastille" aria-hidden="true">
+    <span class="si-succes"><Icone nom="coche" taille={24} /></span>
+    <span class="si-erreur"><Icone nom="message" taille={22} /></span>
+  </span>
+  <h2 id={idTitre}></h2>
+  <p class="texte"></p>
+  <button type="button" class="ok si-succes" data-fermer>{e.ok}</button>
+  <a class="whatsapp si-erreur" target="_blank" rel="noopener">
+    <Icone nom="message" />
+    {e.whatsapp}
+  </a>
+</dialog>
+
+<script src="../../scripts/formulaire.ts"></script>
+
+<style>
+  /* Invisible pour les visiteurs, mais rempli par les robots qui remplissent tout */
+  .piege {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .attente {
+    color: var(--etiquette);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .attente.clair {
+    color: var(--blanc);
+  }
+  .attente[hidden] {
+    display: none;
+  }
+
+  /* Fenêtre de confirmation, centrée par-dessus la page (maquette « Confirmation ») */
+  .fenetre {
+    position: fixed;
+    width: min(320px, calc(100vw - 40px));
+    max-height: calc(100dvh - 40px);
+    margin: auto;
+    padding: 28px 24px 24px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--blanc);
+    color: var(--ink);
+    text-align: center;
+  }
+  .fenetre[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .fenetre::backdrop {
+    background: var(--voile-fenetre);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .croix {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gris-clair);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  /* Pastille : coche blanche sur vert quand c'est envoyé, bulle sur noir en cas d'échec */
+  .pastille {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 4px;
+    border-radius: 50%;
+    background: var(--store);
+    color: var(--blanc);
+  }
+  .pastille :global(svg) {
+    stroke-width: 2.6;
+  }
+  .fenetre[data-etat='erreur'] .pastille {
+    background: var(--ink);
+  }
+  .fenetre[data-etat='erreur'] .pastille :global(svg) {
+    stroke-width: 2;
+  }
+  .fenetre h2 {
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 600;
+  }
+  .texte {
+    color: var(--etiquette);
+    font-size: 14px;
+    line-height: 21px;
+  }
+  /* Succès ou échec : le script pose data-etat sur la fenêtre */
+  .fenetre[data-etat='erreur'] .si-succes,
+  .fenetre[data-etat='envoye'] .si-erreur {
+    display: none;
+  }
+  .ok,
+  .whatsapp {
+    display: inline-flex;
+    align-self: stretch;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 44px;
+    margin-top: 8px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--rayon-s);
+    font: 600 15px var(--police);
+    cursor: pointer;
+  }
+  .ok {
+    background: var(--noir);
+    color: var(--blanc);
+  }
+  .whatsapp {
+    background: var(--whatsapp);
+    color: var(--blanc);
+  }
+  @media (min-width: 768px) {
+    .fenetre {
+      width: 380px;
+    }
+  }
+</style>

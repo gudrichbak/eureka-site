@@ -1,6 +1,6 @@
 ---
 // Logos des réseaux, fournis par Font Awesome Free (licence CC BY 4.0).
-import { faFacebookF, faInstagram, faLinkedinIn, faTiktok, faYoutube } from '@fortawesome/free-brands-svg-icons';
+import { faFacebookF, faInstagram, faLinkedinIn, faTiktok, faWhatsapp, faYoutube } from '@fortawesome/free-brands-svg-icons';
 import type { NomReseau } from '../config';
 
 const icones = {
@@ -9,8 +9,9 @@ const icones = {
   YouTube: faYoutube,
   TikTok: faTiktok,
   LinkedIn: faLinkedinIn,
+  WhatsApp: faWhatsapp,
 };
-const { nom } = Astro.props as { nom: NomReseau };
+const { nom } = Astro.props as { nom: NomReseau | 'WhatsApp' };
 const [largeur, hauteur, , , trace] = icones[nom].icon;
 ---
 

@@ -1,0 +1,64 @@
+# Textes de la page Skypixel (anglais). Garder les noms à gauche des « : » et les tirets.
+pole: skypixel
+langue: en
+
+services:
+  titre: "What we do"
+  liste:
+    - nom: "Events"
+      texte: "Weddings, festivals, openings seen from above, for images no one else will have."
+      image: ../../assets/realisations/skypixel-01.jpg
+    - nom: "Real estate and hospitality"
+      texte: "Showcase a property and its surroundings: access, view, neighbourhood."
+      image: ../../assets/realisations/skypixel-03.jpg
+    - nom: "Construction"
+      texte: "Progress tracking and regular visual surveys, from the first stone to handover."
+      image: ../../assets/realisations/skypixel-04.jpg
+    - nom: "Tourism and landscapes"
+      texte: "Show a region, a site, a city from its best angle."
+      image: ../../assets/realisations/skypixel-02.jpg
+    - nom: "Commercials and music videos"
+      texte: "Aerial shots for your films, commercials and music videos."
+      image: ../../assets/realisations/skypixel-05.jpg
+
+realisations:
+  titre: "Recent flights"
+  # Les filtres de la galerie. Dans chaque fiche de src/content/realisations/,
+  # « categorie_fr » et « categorie_en » reprennent exactement l'un de ces mots.
+  categories:
+    - "Events"
+    - "Real estate"
+    - "Construction"
+    - "Tourism"
+    - "Ads and videos"
+
+tarifs:
+  # Bloc noir des formules (les prix sont dans src/content/formules/skypixel.yaml)
+  titre: "Our packages"
+  texte: "Indicative prices: every quote is tailored to your project, from a single flight to site monitoring."
+  # Texte de remplacement de la photo du bandeau « TARIFS »
+  image: "Aerial drone view"
+
+methode:
+  titre: "Our method"
+  etapes:
+    - nom: "Scouting"
+      texte: "Location, constraints, permits to plan."
+    - nom: "Flight plan"
+      texte: "Flight paths, timing, weather."
+    - nom: "Flight and shooting"
+      texte: "High-definition photos and videos."
+    - nom: "Editing and delivery"
+      texte: "Selection, editing, files ready to publish."
+
+devis:
+  titre: "Your flight"
+  type: "Flight type"
+  types:
+    - "Event"
+    - "Real estate"
+    - "Construction site"
+    - "Tourism"
+    - "Commercial / music video"
+  lieu: true
+  date: true

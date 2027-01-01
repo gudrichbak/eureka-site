@@ -1,0 +1,67 @@
+---
+// Page de texte rédigé (mentions légales) : le texte vient de src/content/pages/.
+import { getCollection, render } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import Ouverture from './Ouverture.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+
+interface Props {
+  langue: Langue;
+  page: 'mentions';
+}
+const { langue, page } = Astro.props;
+const t = TEXTES[langue];
+const [fiche] = await getCollection('pages', (f) => f.data.page === page && f.data.langue === langue);
+if (!fiche) throw new Error(`Texte manquant : src/content/pages/ (page ${page}, langue ${langue})`);
+const { Content } = await render(fiche);
+---
+
+<Site langue={langue} page={page}>
+  <Ouverture
+    titre={t.pages[page].titre}
+    surtitre={t.pages[page].surtitre || undefined}
+    sousTitre={t.pages[page].sousTitre || undefined}
+    visuel={t.visuels[page]}
+    basse
+  />
+  <article>
+    <Content />
+  </article>
+</Site>
+
+<style>
+  article {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px var(--marge) 96px;
+    color: var(--texte-doux);
+    line-height: 26px;
+  }
+  article :global(h2) {
+    margin: var(--espace-6) 0 var(--espace-3);
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 600;
+  }
+  article :global(h2:first-child) {
+    margin-top: 0;
+  }
+  article :global(p),
+  article :global(ul) {
+    margin: 0 0 var(--espace-3);
+  }
+  article :global(ul) {
+    padding-left: var(--espace-4);
+    list-style: disc;
+  }
+  article :global(strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  @media (min-width: 1024px) {
+    article {
+      padding: 96px 48px 128px;
+    }
+  }
+</style>

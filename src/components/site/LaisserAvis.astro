@@ -1,0 +1,237 @@
+---
+// Accueil : « Laissez-nous votre avis » (maquette HF-Accueil desktop), entre les avis clients et le devis.
+// Encadré gris : à gauche le titre, le texte et 3 garanties ; à droite le formulaire.
+// Envoi : l'avis part par e-mail à Eureka (CONTACT.email) par /api/formulaire, comme le devis,
+// puis une fenêtre « Merci pour votre avis ». Rien n'est publié automatiquement sur le site :
+// pour afficher un avis, l'ajouter à la main dans src/content/temoignages/temoignages.yaml.
+// Téléphone : pas de maquette ; même contenu, en colonne.
+import Icone from './Icone.astro';
+import RetourFormulaire from './RetourFormulaire.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { CONTACT } from '../../config';
+
+interface Props {
+  langue: Langue;
+}
+const { langue } = Astro.props;
+const a = TEXTES[langue].avis;
+// Sans JavaScript, le formulaire ouvre la messagerie du visiteur
+const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(a.titre)}`;
+const guillemets = 'M0 56V33C0 14 9 3 27 0l3 7C20 10 15 16 15 25h13v31zM42 56V33C42 14 51 3 69 0l3 7c-10 3-15 9-15 18h13v31z';
+---
+
+<section class="avis" id="avis">
+  <div class="encadre">
+    <div class="gauche">
+      <svg class="guillemets" viewBox="0 0 72 56" aria-hidden="true"><path d={guillemets} /></svg>
+      <h2>{a.titre}</h2>
+      <p class="texte">{a.texte}</p>
+      <ul>
+        {
+          a.garanties.map((g) => (
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12l5 5L20 7" />
+              </svg>
+              {g}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
+      <div>
+        <label for="avis-nom">{a.nom}</label>
+        <input maxlength="120" id="avis-nom" name={a.nom} type="text" autocomplete="name" required />
+      </div>
+      <div>
+        <label for="avis-contact">{a.contact}</label>
+        <input maxlength="254" id="avis-contact" name={a.contact} type="text" autocomplete="email" required />
+      </div>
+      <div>
+        <label for="avis-msg">{a.message}</label>
+        <textarea maxlength="3000" id="avis-msg" name={a.message} required></textarea>
+      </div>
+      <label class="accord" for="avis-ok">
+        <input id="avis-ok" name={a.accord} type="checkbox" value={a.accordOui} />
+        {a.accord}
+      </label>
+      <button type="submit" class="envoyer">
+        {a.envoyer}
+        <Icone nom="fleche" />
+      </button>
+      <!-- Objet de l'e-mail reçu : « Nouvel avis client - <nom> » (toujours en français) -->
+      <RetourFormulaire langue={langue} formulaire="Nouvel avis client" succesTitre={a.succesTitre} succes={a.succes} />
+    </form>
+  </div>
+</section>
+
+<style>
+  /* ---------- Téléphone ---------- */
+  .avis {
+    padding: 0 var(--marge) 56px;
+    background: var(--blanc);
+    color: var(--ink);
+  }
+  .encadre {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 32px 20px;
+    border-radius: 20px;
+    background: var(--gris-clair);
+  }
+  .gauche {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .guillemets {
+    width: 40px;
+    height: 32px;
+    fill: var(--photos);
+  }
+  h2 {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .texte {
+    color: var(--etiquette);
+    font-size: 15px;
+    line-height: 24px;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 22px;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  li svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--store);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  input[type='text'],
+  textarea {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-s);
+    background: var(--blanc);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+  }
+  textarea {
+    height: 140px;
+    padding: 12px 14px;
+    resize: vertical;
+  }
+  .accord {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    color: var(--etiquette);
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .accord input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    accent-color: var(--ink);
+  }
+  .envoyer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-2);
+    height: 48px;
+    padding: 0 var(--espace-4);
+    border: 0;
+    border-radius: var(--rayon-s);
+    background: var(--noir);
+    color: var(--blanc);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .envoyer:hover {
+    opacity: 0.88;
+  }
+
+  @media (min-width: 768px) {
+    .envoyer {
+      align-self: flex-start;
+    }
+  }
+
+  /* ---------- Ordinateur : maquette desktop ---------- */
+  @media (min-width: 1024px) {
+    .avis {
+      padding: 48px calc(96px + max(0px, (100% - 1280px) / 2)) 96px;
+    }
+    .encadre {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 72px;
+      padding: 56px;
+      border-radius: 24px;
+    }
+    .gauche {
+      flex: 0 0 380px;
+      gap: 20px;
+    }
+    .guillemets {
+      width: 48px;
+      height: 38px;
+    }
+    h2 {
+      font-size: 40px;
+      line-height: 48px;
+    }
+    .texte {
+      font-size: 16px;
+      line-height: 26px;
+    }
+    form {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+</style>

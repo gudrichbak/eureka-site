@@ -1,0 +1,849 @@
+---
+// Page d'accueil, d'après les maquettes HF-Accueil (desktop 1280 px, mobile 390 px).
+// Chaque bloc reprend les cotes de la maquette (voir « Plans à cotes fixes » dans global.css) :
+// --x --y --w --h pour l'ordinateur, --mx --my --mw --mh pour le téléphone.
+// Les images gardent le cadrage choisi dans la maquette (--cadrage).
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Site from '../../layouts/Site.astro';
+import BlocDevis from './BlocDevis.astro';
+import Carrousel from './Carrousel.astro';
+import Confiance from './Confiance.astro';
+import Icone from './Icone.astro';
+import OffresAccueil from './OffresAccueil.astro';
+import Temoignages from './Temoignages.astro';
+import Video from './Video.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { PAGES, POLES } from '../../i18n/pages';
+import { VIDEOS } from '../../config';
+import logoFilms from '../../assets/logos/films-blanc.png';
+import logoPhotos from '../../assets/logos/photos-blanc.png';
+import logoDesign from '../../assets/logos/design-couleur.png';
+import logoSkypixel from '../../assets/logos/skypixel-blanc.png';
+import logoStore from '../../assets/logos/store-couleur.png';
+import posterSectionFilms from '../../assets/images/videos/films-section.jpg';
+import posterSectionFilmsMobile from '../../assets/images/videos/films-section-mobile.jpg';
+import posterSkypixel from '../../assets/images/videos/skypixel-section.jpg';
+import posterSkypixelMobile from '../../assets/images/videos/skypixel-section-mobile.jpg';
+import photos1 from '../../assets/images/accueil/photos-1.jpg';
+import photos2 from '../../assets/images/accueil/photos-2.jpg';
+import photos3 from '../../assets/images/accueil/photos-3.jpg';
+import designPhare from '../../assets/images/accueil/design-phare.jpg';
+import designFlyers from '../../assets/images/accueil/design-flyers.jpg';
+import designNtik from '../../assets/realisations/design-ntik-affiche.jpg';
+import designAdorons from '../../assets/realisations/design-adorons-ensemble-6-carre.jpg';
+
+interface Props {
+  langue: Langue;
+}
+const { langue } = Astro.props;
+const t = TEXTES[langue];
+const a = t.accueilPage;
+type Pole = (typeof POLES)[number];
+const lien = (p: Pole, ancre = '') => PAGES[p][langue] + ancre;
+
+// Prix du lien « Découvrir notre studio photo » : la formule studio la moins chère
+const [formulesStudio] = await getCollection('formules', (f) => f.data.pole === 'studio');
+// Prix de la première formule du studio (séance photo studio)
+const prixSeance = formulesStudio?.data.formules[0]?.prix;
+const prixStudio = prixSeance ? new Intl.NumberFormat('fr-FR').format(prixSeance).replace(/\s/g, '\u00a0') + '\u00a0FCFA' : '';
+
+// Petits carrés de la section Photos : [x, y, côté] en px de maquette, puis la teinte
+const carresOrdi = [
+  [0, 0, 72, 'fonce'], [72, 0, 36, 'dore'], [0, 72, 36, 'sable'], [1160, 40, 48, 'dore'], [1208, 88, 72, 'fonce'],
+  [1172, 160, 24, 'lin'], [860, 96, 32, 'lin'], [920, 128, 64, 'dore'], [1100, 560, 40, 'sable'], [1140, 600, 120, 'fonce'],
+  [1240, 560, 40, 'dore'], [560, 640, 48, 'lin'], [608, 592, 24, 'dore'], [700, 680, 40, 'fonce'], [980, 300, 28, 'sable'],
+] as const;
+const carresMobile = [
+  [0, 0, 48, 'fonce'], [48, 0, 24, 'dore'], [0, 48, 24, 'sable'], [318, 60, 48, 'dore'], [366, 108, 24, 'fonce'],
+  [330, 150, 16, 'lin'], [270, 90, 28, 'lin'], [342, 300, 40, 'sable'], [300, 330, 30, 'fonce'],
+] as const;
+
+// Quelques projets : les réalisations « phare », dans l'ordre choisi
+const phares = (await getCollection('realisations', (r) => r.data.phare && !r.data.brouillon)).sort(
+  (x, y) => x.data.ordre_accueil - y.data.ordre_accueil || x.data.ordre - y.data.ordre,
+);
+const projets = phares.map((r) => ({
+  titre: langue === 'fr' ? r.data.titre_fr : r.data.titre_en,
+  image: r.data.image,
+  cadrage: r.data.cadrage,
+  contenir: r.data.contenir,
+}));
+
+---
+
+<Site langue={langue} page="accueil">
+  <!-- Haut de page : « MORE THAN CREATION. » qui passe en blanc sur le panneau noir -->
+  <section class="plan heros">
+    <div class="cadre" style="--haut: 724; --mhaut: 720">
+      <span class="pos panneau" style="--x: 200; --y: 100; --r: 0; --b: 88; --mx: 40; --my: 170; --mr: 0; --mb: 120" aria-hidden="true"></span>
+      <p class="pos slogan" style="--x: 56; --y: 178; --mx: 41; --my: 119">
+        <span>More than</span><span>creation.</span>
+      </p>
+      <!-- Copie blanche du slogan, rangée dans une boîte de la forme du panneau : seule la partie sur le noir est visible -->
+      <div class="pos forme-panneau" style="--x: 200; --y: 100; --r: 0; --b: 88; --mx: 40; --my: 170; --mr: 0; --mb: 120" aria-hidden="true">
+        <p class="slogan blanc-sur-panneau">
+          <span>More than</span><span>creation.</span>
+        </p>
+      </div>
+      <div class="pos heros-texte" style="--x: 314; --y: 441; --w: 420; --mx: 72; --my: 330; --mw: 294">
+        <h1>{a.herosTitre}</h1>
+        <p>{a.herosTexte}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photos : trois photos verticales, carrés dorés et carte -->
+  <section class="plan photos">
+    <div class="colonnes">
+      <Image class="colonne" src={photos1} alt={t.photosAlt.portraitBlazer} widths={[300, 640, 1000]} sizes="34vw" />
+      <Image class="colonne" src={photos2} alt={t.photosAlt.portraitCravate} widths={[300, 640, 1000]} sizes="34vw" />
+      <Image class="colonne" src={photos3} alt={t.photosAlt.portraitTradition} widths={[300, 640, 1000]} sizes="34vw" />
+    </div>
+    <div class="carres ordi" aria-hidden="true">
+      {carresOrdi.map(([x, y, c, teinte]) => <span class:list={['carre', teinte]} style={`--cx: ${x}; --cy: ${y}; --c: ${c}`} />)}
+    </div>
+    <div class="carres mobile" aria-hidden="true">
+      {carresMobile.map(([x, y, c, teinte]) => <span class:list={['carre', teinte]} style={`--cx: ${x}; --cy: ${y}; --c: ${c}`} />)}
+    </div>
+    <div class="cadre" style="--haut: 720; --mhaut: 720">
+      <div class="pos carte-photos" style="--x: 48; --b: 64; --w: 464; --mx: 20; --mb: 36; --mw: 350">
+        <span class="deco un" aria-hidden="true"></span>
+        <span class="deco deux ordi" aria-hidden="true"></span>
+        <h2><Image class="carte-logo" src={logoPhotos} alt="Eureka Photos" width={340} /></h2>
+        <p class="carte-titre">{a.photos.titre}</p>
+        <!-- Téléphone : la maquette n'a plus de texte ici -->
+        <p class="carte-texte ordi">{a.photos.texte}</p>
+        <div class="carte-boutons">
+          <a class="action blanc" href={lien('photos', '#realisations')}>{t.pages.photos.bouton1}</a>
+          <a class="action verre" href={lien('photos', '#devis')}>{a.photos.bouton2}</a>
+        </div>
+        <!-- Lien vers la page Studio (maquettes) -->
+        <a class="lien-studio" href={PAGES.studio[langue]}>
+          <span class="lien-studio-texte">
+            <strong>{a.photos.studioTitre}</strong>
+            <span class="ordi">{a.photos.studioTexte} {prixStudio}</span>
+          </span>
+          <span class="lien-studio-fleche" aria-hidden="true"><Icone nom="fleche-longue" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Films : vidéo plein écran -->
+  <section class="plan sombre" style="--bouton: var(--films)">
+    <Video ordi={VIDEOS.sectionFilms.ordi} mobile={VIDEOS.sectionFilms.mobile} image={posterSectionFilms} imageMobile={posterSectionFilmsMobile} />
+    <div class="voile"></div>
+    <div class="cadre" style="--haut: 713; --mhaut: 720">
+      <div class="pos sombre-texte" style="--x: 0; --y: 130; --w: 1280; --mx: 24; --my: 110; --mw: 342">
+        <h2><Image class="sombre-logo" src={logoFilms} alt="Eureka Films" width={506} /></h2>
+        <p>{a.poles.films}</p>
+      </div>
+      <div class="pos sombre-boutons" style="--x: 0; --b: 64; --w: 1280; --mx: 24; --mb: 40; --mw: 342">
+        <a class="action plein" href={lien('films', '#realisations')}>{t.pages.films.bouton1}</a>
+        <a class="action verre" href={lien('films', '#devis')}>{t.pages.films.bouton2}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design : projet phare au centre, trois tuiles autour -->
+  <section class="plan design">
+    <div class="cadre" style="--haut: 720; --mhaut: 720">
+      <h2 class="pos" style="--x: 110; --y: 30; --w: 218; --h: 80; --mx: 20; --my: 26; --mw: 163; --mh: 60">
+        <Image class="design-logo" src={logoDesign} alt="Eureka Design" width={436} />
+      </h2>
+      <a class="pos action ligne petit ordi" style="--r: 110; --y: 50" href={lien('design', '#devis')}>{t.pages.design.bouton2}</a>
+
+      <a class="pos d-tuile ntik" style="--x: 110; --y: 214; --w: 220; --h: 336; --mx: 20; --my: 374; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[0]}>
+        <!-- Maquettes du 31/12 : sur téléphone, la petite tuile montre le projet phare et la grande l'affiche NTIK -->
+        <Image class="ntik-affiche ordi" style="--cadrage: 50% 100%" src={designNtik} alt={t.photosAlt.designNtik} width={440} />
+        <Image class="remplit mobile decale" style="--cadrage: 50% 30%" src={designPhare} alt={t.photosAlt.designProfil} width={240} />
+      </a>
+      <a class="pos d-tuile phare" style="--x: 330; --y: 150; --w: 400; --h: 400; --mx: 20; --my: 96; --mw: 350; --mh: 268" href={lien('design', '#realisations')}>
+        <Image class="remplit ordi" style="--cadrage: 50% 30%" src={designPhare} alt={t.photosAlt.designProfil} widths={[400, 800]} sizes="400px" />
+        <Image class="remplit mobile" style="--cadrage: 50% 100%" src={designNtik} alt={t.photosAlt.designNtik} widths={[400, 800]} sizes="90vw" />
+        <span class="d-voile">
+          <strong>{a.design.phare}</strong>
+          <span>{a.design.phareTexte}</span>
+        </span>
+      </a>
+      <a class="pos d-tuile" style="--x: 730; --y: 214; --w: 220; --h: 220; --mx: 140; --my: 374; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[1]}>
+        <Image class="remplit" style="--cadrage: 50% 30%" src={designFlyers} alt={t.photosAlt.designFlyer} width={440} />
+      </a>
+      <a class="pos d-tuile" style="--x: 950; --y: 214; --w: 220; --h: 220; --mx: 260; --my: 374; --mw: 110; --mh: 110" href={lien('design', '#realisations')} aria-label={a.design.tuiles[2]}>
+        <Image class="remplit" style="--cadrage: 50% 40%" src={designAdorons} alt={t.photosAlt.designAdorons} width={440} />
+      </a>
+
+      <div class="pos progression" style="--x: 730; --y: 470; --w: 440; --mx: 20; --my: 496; --mw: 350" aria-hidden="true">
+        <span class="barre"><span></span></span>
+        <span class="compte"><span>1</span><span class="actif">2</span><span>3</span><span>4</span></span>
+      </div>
+      <p class="pos design-titre" style="--x: 110; --y: 600; --w: 180; --mx: 20; --my: 536; --mw: 350">
+        {a.design.titre} <span>{a.design.titreFin}</span>
+      </p>
+      <p class="pos design-texte ordi" style="--x: 440; --y: 604; --w: 300; --mx: 20; --my: 590; --mw: 350">{a.design.texte}</p>
+      <a class="pos action violet ordi" style="--x: 950; --y: 610; --w: 220" href={lien('design', '#realisations')}>{t.pages.design.bouton1}</a>
+      <div class="pos duo mobile" style="--mx: 20; --mb: 36; --mw: 350">
+        <a class="action violet" href={lien('design', '#realisations')}>{t.pages.design.bouton1}</a>
+        <a class="action ligne" href={lien('design', '#devis')}>{t.pages.design.bouton2}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skypixel : vidéo plein écran -->
+  <section class="plan sombre" style="--bouton: var(--skypixel)">
+    <Video ordi={VIDEOS.sectionSkypixel.ordi} mobile={VIDEOS.sectionSkypixel.mobile} image={posterSkypixel} imageMobile={posterSkypixelMobile} />
+    <div class="voile"></div>
+    <div class="cadre" style="--haut: 720; --mhaut: 720">
+      <div class="pos sombre-texte" style="--x: 0; --y: 130; --w: 1280; --mx: 24; --my: 110; --mw: 342">
+        <h2><Image class="sombre-logo sky" src={logoSkypixel} alt="Eureka Skypixel" width={510} /></h2>
+        <p>{a.poles.skypixel}</p>
+      </div>
+      <div class="pos sombre-boutons" style="--x: 0; --b: 64; --w: 1280; --mx: 24; --mb: 40; --mw: 342">
+        <a class="action plein" href={lien('skypixel')}>{t.pages.skypixel.bouton1}</a>
+        <a class="action verre" href={lien('skypixel', '#devis')}>{t.pages.skypixel.bouton2}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store : bandeau « Bientôt disponible » -->
+  <section class="plan store">
+    <div class="cadre" style="--haut: 424; --mhaut: 440">
+      <div class="pos store-haut" style="--x: 0; --y: 28; --w: 1280; --mx: 20; --my: 32; --mw: 350">
+        <h2><Image class="store-logo" src={logoStore} alt="Eureka Store" width={498} /></h2>
+      </div>
+      <p class="pos store-titre" style="--x: 0; --y: 150; --w: 1280; --mx: 20; --my: 96; --mw: 350">{a.store.titre}</p>
+      <p class="pos store-bientot" style="--x: 0; --y: 204; --w: 1280; --mx: 20; --my: 196; --mw: 350" aria-hidden="true">
+        {a.bientot.split(' ').map((mot) => <span>{mot}</span>)}
+      </p>
+      <div class="pos store-boutons" style="--x: 0; --y: 324; --w: 1280; --mx: 20; --mb: 36; --mw: 350">
+        <a class="action vert" href={lien('store', '#notif')}>{t.pages.store.bouton1}</a>
+        <a class="action ligne" href={lien('store')}>{a.enSavoirPlus}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quelques projets : carrousel des réalisations « phare » -->
+  <Carrousel
+    id="projets"
+    titre={a.projets}
+    projets={projets}
+    precedent={a.precedent}
+    suivant={a.suivant}
+    visionneuse={a.visionneuse}
+    logo
+    vitesse={[60, 117]}
+  />
+
+  <!-- Offres & actualités : promotions et nouveautés (src/content/offres/offres.yaml) -->
+  <OffresAccueil langue={langue} />
+
+  <!-- Fin de page (maquettes) : devis, avis de clients, puis « Ils nous ont fait confiance » -->
+  <BlocDevis
+    langue={langue}
+    id="accueil"
+    titre={a.devisTitre}
+    texte={a.devisTexte}
+    texteOrdi={a.devisTexteOrdi}
+    garanties={a.devisGaranties}
+    disposition="carte"
+    typeLabel={a.type}
+    types={a.types}
+  />
+
+  <!-- Avis de clients (src/content/temoignages/temoignages.yaml) -->
+  <Temoignages langue={langue} />
+
+  <Confiance langue={langue} />
+</Site>
+
+<style>
+  /* Boutons */
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    border: 1.5px solid transparent;
+    border-radius: var(--rayon-s);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .action:hover {
+    opacity: 0.88;
+  }
+  .action.petit {
+    height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+  .noir {
+    background: var(--ink);
+    color: var(--blanc);
+  }
+  .plein {
+    background: var(--bouton);
+    color: var(--blanc);
+  }
+  .verre {
+    border-color: var(--contour-sur-sombre);
+    color: var(--blanc);
+  }
+  .blanc {
+    background: var(--blanc);
+    color: var(--noir);
+  }
+  .ligne {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .violet {
+    background: var(--design);
+    color: var(--blanc);
+  }
+  .vert {
+    background: var(--store);
+    color: var(--blanc);
+  }
+  .duo {
+    display: flex;
+    gap: 10px;
+  }
+  .duo .action {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 14px;
+  }
+
+  /* ---------- Haut de page : slogan géant et panneau noir ---------- */
+  .heros {
+    background: var(--blanc);
+    color: var(--ink);
+  }
+  .panneau {
+    border-top-left-radius: calc(110 * var(--u));
+    background: var(--noir);
+  }
+  .slogan {
+    margin: 0;
+    font-size: calc(56 * var(--u));
+    line-height: calc(52 * var(--u));
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .slogan span {
+    display: block;
+  }
+  /* Copie blanche du slogan dans une boîte de la forme du panneau (coins arrondis, débord caché) :
+     le texte change de couleur en entrant dans le noir. Téléphone : le slogan est 1 px à droite
+     et 51 px au-dessus du coin du panneau (maquette). */
+  .forme-panneau {
+    overflow: hidden;
+    border-top-left-radius: calc(110 * var(--u));
+    pointer-events: none;
+  }
+  .blanc-sur-panneau {
+    position: absolute;
+    top: calc(-51 * var(--u));
+    left: calc(1 * var(--u));
+    color: var(--blanc);
+  }
+  .heros-texte {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--blanc);
+  }
+  .heros-texte h1 {
+    font-size: calc(19 * var(--u));
+    line-height: calc(26 * var(--u));
+    font-weight: 600;
+  }
+  .heros-texte p {
+    font-size: 14px;
+    line-height: 22px;
+    opacity: 0.8;
+  }
+
+  /* ---------- Films et Skypixel : vidéo plein écran ---------- */
+  .sombre {
+    border-top: 2px solid var(--blanc);
+    background: var(--sombre);
+    color: var(--blanc);
+    text-align: center;
+  }
+  .voile {
+    position: absolute;
+    inset: 0;
+    background: var(--voile-sombre);
+  }
+  .sombre-texte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .sombre-texte :global(.sombre-logo) {
+    width: calc(175 * var(--u));
+    height: calc(72 * var(--u));
+  }
+  .sombre-texte :global(.sombre-logo.sky) {
+    width: calc(177 * var(--u));
+  }
+  .sombre-texte p {
+    font-size: 16px;
+    line-height: 24px;
+    opacity: 0.92;
+  }
+  .sombre-boutons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ---------- Photos ---------- */
+  .photos {
+    border-top: 2px solid var(--blanc);
+    background: var(--blanc);
+    color: var(--blanc);
+  }
+  .colonnes {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .colonnes :global(.colonne) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+  .carres {
+    position: absolute;
+    inset: 0;
+    container-type: inline-size;
+    pointer-events: none;
+  }
+  .carre {
+    --u: min(100cqw / 390, 1.4px);
+    position: absolute;
+    top: calc(var(--cy) * var(--u));
+    left: calc(var(--cx) / 390 * 100%);
+    width: calc(var(--c) * var(--u));
+    height: calc(var(--c) * var(--u));
+    background: var(--photos);
+  }
+  .carre.fonce {
+    background: var(--photos-texte);
+  }
+  .carre.sable {
+    background: var(--photos-sable);
+  }
+  .carre.lin {
+    background: var(--photos-lin);
+  }
+  .carte-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background: var(--photos-texte);
+  }
+  .deco {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+  }
+  .deco.un {
+    top: -28px;
+    right: 0;
+    background: var(--photos);
+  }
+  .deco.deux {
+    background: var(--photos-sable);
+  }
+  .carte-photos :global(.carte-logo) {
+    width: 136px;
+    height: 48px;
+  }
+  .carte-titre {
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 600;
+  }
+  .carte-texte {
+    font-size: 14px;
+    line-height: 21px;
+    opacity: 0.92;
+  }
+  .carte-boutons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .lien-studio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+    padding-top: 16px;
+    border-top: 1px solid var(--blanc-28);
+  }
+  .lien-studio-texte {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .lien-studio strong {
+    font-size: 15px;
+    line-height: 21px;
+    font-weight: 600;
+  }
+  .lien-studio-texte span {
+    color: var(--blanc-90);
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .lien-studio-fleche {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--contour-sur-sombre);
+    border-radius: 50%;
+  }
+  .lien-studio-fleche :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .lien-studio:hover .lien-studio-fleche {
+    background: var(--survol-sur-sombre);
+  }
+
+  /* ---------- Design ---------- */
+  .design {
+    border-top: 2px solid var(--blanc);
+    background: var(--gris-design);
+    color: var(--ink);
+  }
+  .design :global(.design-logo) {
+    width: 100%;
+    height: 100%;
+  }
+  .d-tuile {
+    display: block;
+    overflow: hidden;
+    color: var(--blanc);
+  }
+  .phare {
+    z-index: 1;
+  }
+  /* Affiche NTIK : sur ordinateur, bloc lilas en haut et affiche calée en bas de la tuile */
+  .ntik {
+    background: var(--design-tuile);
+  }
+  /* Petite tuile sur téléphone : image de 115 px remontée de 5 px (maquette) */
+  .ntik :global(.decale) {
+    top: -5px;
+    width: 115px;
+    height: 115px;
+  }
+  .ntik :global(.ntik-affiche) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--cadrage);
+  }
+  .d-voile {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: calc(20 * var(--u));
+    background: var(--design-voile);
+  }
+  .d-voile strong {
+    font-size: calc(28 * var(--u));
+    line-height: 1.1;
+    font-weight: 600;
+  }
+  .d-voile span {
+    font-size: calc(14 * var(--u));
+    opacity: 0.9;
+  }
+  .progression {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .barre {
+    flex: 1;
+    height: 3px;
+    margin-bottom: 8px;
+    background: var(--gris-fleche);
+  }
+  .barre span {
+    display: block;
+    width: 60%;
+    height: 3px;
+    background: var(--design);
+  }
+  .compte {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    color: var(--gris-sur-sombre);
+    font-size: 15px;
+    line-height: 1;
+  }
+  .compte .actif {
+    color: var(--ink);
+    font-size: calc(26 * var(--u));
+    font-weight: 600;
+  }
+  .design-titre {
+    font-size: calc(18 * var(--u));
+    line-height: 1.28;
+    font-weight: 700;
+  }
+  .design-titre span {
+    color: var(--design);
+  }
+  .design-texte {
+    color: var(--etiquette);
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  /* ---------- Store : bandeau bientôt disponible ---------- */
+  .store {
+    border-top: 2px solid var(--blanc);
+    background: var(--blanc);
+    color: var(--ink);
+  }
+  .store-haut {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .store-haut :global(.store-logo) {
+    display: block;
+    width: calc(115 * var(--u));
+    height: calc(48 * var(--u));
+  }
+  .store-titre {
+    font-size: calc(22 * var(--u));
+    line-height: calc(28 * var(--u));
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .store-bientot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: var(--gris-bientot);
+    font-size: calc(58 * var(--u));
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .store-boutons {
+    display: flex;
+    gap: 10px;
+  }
+  .store-boutons .action {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .store-boutons .vert {
+    flex: 1.4;
+  }
+  .store-boutons .ligne {
+    flex: 1;
+  }
+
+  /* ---------- Ordinateur : maquette desktop ---------- */
+  @media (min-width: 1024px) {
+    .panneau {
+      border-top-left-radius: calc(180 * var(--u));
+    }
+    .slogan {
+      font-size: calc(112 * var(--u));
+      line-height: calc(104 * var(--u));
+    }
+    .forme-panneau {
+      border-top-left-radius: calc(180 * var(--u));
+    }
+    /* Ordinateur : slogan à 56, 178 et panneau à 200, 100 */
+    .blanc-sur-panneau {
+      top: calc(78 * var(--u));
+      left: calc(-144 * var(--u));
+    }
+    .heros-texte h1 {
+      font-size: calc(20 * var(--u));
+      line-height: calc(28 * var(--u));
+    }
+
+    .sombre-texte {
+      gap: 18px;
+    }
+    .sombre-texte :global(.sombre-logo) {
+      width: calc(253 * var(--u));
+      height: calc(104 * var(--u));
+    }
+    .sombre-texte :global(.sombre-logo.sky) {
+      width: calc(255 * var(--u));
+    }
+    .sombre-texte p {
+      font-size: 18px;
+      line-height: 28px;
+    }
+    .sombre-boutons {
+      flex-direction: row;
+      justify-content: center;
+      gap: 16px;
+    }
+    .sombre-boutons .action {
+      width: calc(264 * var(--u));
+    }
+
+    .carre {
+      --u: min(100cqw / 1280, 1px);
+      left: calc(var(--cx) / 1280 * 100%);
+    }
+    .carte-photos {
+      gap: calc(16 * var(--u));
+      padding: calc(36 * var(--u));
+    }
+    .deco {
+      width: calc(36 * var(--u));
+      height: calc(36 * var(--u));
+    }
+    .deco.un {
+      top: calc(-36 * var(--u));
+      right: calc(-36 * var(--u));
+    }
+    .deco.deux {
+      top: calc(-72 * var(--u));
+      right: calc(-72 * var(--u));
+    }
+    .carte-photos :global(.carte-logo) {
+      width: calc(170 * var(--u));
+      height: calc(60 * var(--u));
+    }
+    .carte-titre {
+      font-size: calc(36 * var(--u));
+      line-height: 1.17;
+      letter-spacing: -0.01em;
+    }
+    .carte-texte {
+      font-size: 16px;
+      line-height: 25px;
+    }
+    /* La carte rétrécit avec l'écran, pas les boutons : sous 1100 px environ, le second passe dessous */
+    .carte-boutons {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .lien-studio {
+      gap: 16px;
+      margin-top: 6px;
+      padding-top: 20px;
+    }
+    .lien-studio strong {
+      font-size: 16px;
+      line-height: 22px;
+    }
+    .lien-studio-texte span {
+      font-size: 13px;
+      line-height: 20px;
+    }
+    .lien-studio-fleche {
+      width: 44px;
+      height: 44px;
+    }
+
+    .d-voile {
+      padding: calc(28 * var(--u));
+    }
+    .d-voile strong {
+      font-size: calc(36 * var(--u));
+    }
+    .d-voile span {
+      font-size: 16px;
+    }
+    .compte .actif {
+      font-size: calc(36 * var(--u));
+    }
+    .design-titre {
+      font-size: calc(20 * var(--u));
+      line-height: 1.3;
+    }
+    .design-titre span {
+      display: block;
+    }
+    .design-texte {
+      font-size: 15px;
+      line-height: 23px;
+    }
+    .ntik :global(.ntik-affiche) {
+      top: auto;
+      height: calc(207 * var(--u));
+    }
+
+    .store-haut {
+      align-items: center;
+    }
+    .store-haut :global(.store-logo) {
+      width: calc(249 * var(--u));
+      height: calc(104 * var(--u));
+    }
+    .store-titre {
+      font-size: calc(28 * var(--u));
+      line-height: calc(36 * var(--u));
+      text-align: center;
+    }
+    .store-bientot {
+      flex-direction: row;
+      justify-content: center;
+      gap: calc(22 * var(--u));
+      font-size: calc(92 * var(--u));
+      line-height: 1;
+    }
+    .store-boutons {
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .store-boutons .action {
+      flex: none;
+      padding: 0 24px;
+      font-size: 15px;
+    }
+    .store-boutons .vert {
+      width: calc(303 * var(--u));
+    }
+    .store-boutons .ligne {
+      width: calc(300 * var(--u));
+    }
+  }
+</style>

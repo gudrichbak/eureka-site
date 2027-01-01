@@ -1,0 +1,349 @@
+---
+// Bloc « Parlez-nous de votre projet » : texte et WhatsApp, puis le formulaire de devis.
+// Téléphone : tout l'un sous l'autre, sur fond gris clair.
+// Ordinateur, trois dispositions (maquettes) :
+//  - « centre » (pages pôles et Studio) : titre centré, formulaire de 720 px, boutons Envoyer et WhatsApp côte à côte ;
+//  - « carte » (accueil) : encadré gris aux coins ronds sur fond blanc, texte et garanties à gauche.
+// Le titre est en capitales, centré sur téléphone.
+// Envoi : e-mail à Eureka par /api/formulaire, puis bouton WhatsApp prérempli (voir RetourFormulaire).
+import EnteteBloc from './EnteteBloc.astro';
+import Icone from './Icone.astro';
+import RetourFormulaire from './RetourFormulaire.astro';
+import { TEXTES, type Langue } from '../../i18n/textes';
+import { CONTACT } from '../../config';
+
+interface Props {
+  langue: Langue;
+  titre: string;
+  texte: string;
+  /** Couleur du pôle (variable CSS) : sert à repérer les pages pôles */
+  couleur?: string;
+  typeLabel: string;
+  types: string[];
+  lieu?: boolean;
+  date?: boolean;
+  /** Préfixe unique des champs, pour les étiquettes */
+  id: string;
+  /** Texte du bouton d'envoi, si différent de « Envoyer la demande » */
+  envoyer?: string;
+  /** Téléphone : le titre garde deux lignes de haut (pages pôles et Studio, maquettes) */
+  titreHaut?: boolean;
+  /** Téléphone : titre plus court (facultatif) */
+  titreMobile?: string;
+  /** Disposition sur ordinateur (voir plus haut). Par défaut : « centre ». */
+  disposition?: 'centre' | 'carte';
+  /** Ordinateur : texte plus long, à la place de `texte` */
+  texteOrdi?: string;
+  /** Ordinateur, disposition « carte » : petites garanties cochées sous le bouton WhatsApp */
+  garanties?: string[];
+}
+const {
+  langue,
+  titre,
+  titreMobile,
+  texte,
+  couleur,
+  typeLabel,
+  types,
+  lieu = false,
+  date = false,
+  id,
+  envoyer,
+  titreHaut = Boolean(couleur),
+  disposition = 'centre',
+  texteOrdi,
+  garanties = [],
+} = Astro.props;
+const t = TEXTES[langue];
+const f = t.formulaire;
+// Nom du formulaire dans l'e-mail reçu par Eureka (toujours en français)
+const page =
+  id === 'accueil' ? 'Accueil' : TEXTES.fr.nav[id as keyof typeof TEXTES.fr.nav] ?? id.charAt(0).toUpperCase() + id.slice(1);
+const formulaire = `${TEXTES.fr.formulaire.objet} - ${page}`;
+const whatsapp = `https://wa.me/${CONTACT.whatsapp}`;
+const envoi = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${f.objet} - ${titre}`)}`;
+---
+
+<section class:list={['devis', disposition, { 'titre-haut': titreHaut }]} id="devis">
+  <div class="encadre">
+    <div class="gauche">
+      <EnteteBloc titre={titre} titreMobile={titreMobile} grand />
+      {
+        texteOrdi ? (
+          <>
+            <p class="texte mobile">{texte}</p>
+            <p class="texte ordi">{texteOrdi}</p>
+          </>
+        ) : (
+          <p class="texte">{texte}</p>
+        )
+      }
+      <a class="action whatsapp" href={whatsapp}>
+        <Icone nom="message" />
+        {t.pages.contact.bouton1}
+      </a>
+      {
+        garanties.length > 0 && (
+          <ul class="garanties ordi">
+            {garanties.map((g) => (
+              <li>
+                <Icone nom="coche" />
+                {g}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
+      <div class="rangee">
+        <div>
+          <label for={`${id}-nom`}>{f.nom}</label>
+          <input maxlength="120" id={`${id}-nom`} name={f.nom} type="text" autocomplete="name" required />
+        </div>
+        <div>
+          <label for={`${id}-tel`}>{f.telephone}</label>
+          <input maxlength="30" id={`${id}-tel`} name={f.telephone} type="tel" autocomplete="tel" required />
+        </div>
+      </div>
+      <div class="rangee">
+        <div>
+          <label for={`${id}-type`}>{typeLabel}</label>
+          <select id={`${id}-type`} name={typeLabel}>
+            {types.map((type) => <option>{type}</option>)}
+          </select>
+        </div>
+        {
+          lieu && (
+            <div>
+              <label for={`${id}-lieu`}>{f.lieu}</label>
+              <input maxlength="120" id={`${id}-lieu`} name={f.lieu} type="text" />
+            </div>
+          )
+        }
+        {
+          date && (
+            <div>
+              <label for={`${id}-date`}>{f.date}</label>
+              <input id={`${id}-date`} name={f.date} type="date" />
+            </div>
+          )
+        }
+      </div>
+      <div>
+        <label for={`${id}-msg`}>{f.message}</label>
+        <textarea maxlength="3000" id={`${id}-msg`} name={f.message} rows="4"></textarea>
+      </div>
+      <div class="boutons">
+        <button type="submit" class="action envoyer">
+          {envoyer ?? f.envoyer}
+          <Icone nom="fleche" />
+        </button>
+        {
+          disposition === 'centre' && (
+            <a class="action contour ordi" href={whatsapp}>
+              <Icone nom="message" />
+              {t.pages.contact.bouton1}
+            </a>
+          )
+        }
+      </div>
+      <RetourFormulaire langue={langue} formulaire={formulaire} />
+    </form>
+  </div>
+</section>
+
+<style>
+  .devis {
+    padding: 20px var(--marge);
+    background: var(--gris-clair);
+    color: var(--ink);
+  }
+  .encadre {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+  }
+  /* Pages pôles et Studio, téléphone : le titre garde deux lignes de haut, comme sur la maquette */
+  @media (max-width: 1023px) {
+    .titre-haut .gauche :global(h2) {
+      min-height: 70px;
+    }
+  }
+  .gauche {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  /* Titre en capitales (maquettes du 30/12), centré sur téléphone */
+  .gauche :global(h2) {
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .texte {
+    color: var(--etiquette);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-2);
+    height: 48px;
+    padding: 0 var(--espace-4);
+    border: 1.5px solid transparent;
+    border-radius: var(--rayon-s);
+    background: var(--noir);
+    color: var(--blanc);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .action:hover {
+    opacity: 0.88;
+  }
+  /* Bouton à contour noir (WhatsApp, ordinateur) */
+  .contour {
+    border-color: var(--ink);
+    background: transparent;
+    color: var(--ink);
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+  }
+  .rangee,
+  .boutons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-s);
+    background: var(--blanc);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+  }
+  textarea {
+    height: 96px;
+    padding: 12px 14px;
+    resize: vertical;
+  }
+  .garanties {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: var(--espace-2);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .garanties li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .garanties :global(svg) {
+    flex-shrink: 0;
+    color: var(--store);
+  }
+
+  @media (min-width: 768px) {
+    .devis {
+      padding: 48px 40px;
+    }
+    .whatsapp,
+    .boutons {
+      align-self: flex-start;
+    }
+  }
+  @media (min-width: 1024px) {
+    .devis {
+      padding: 48px 48px;
+    }
+    .texte {
+      font-size: 16px;
+      line-height: 26px;
+    }
+    .garanties {
+      display: flex;
+    }
+
+    /* Pages pôles : titre centré, formulaire de 720 px, champs deux par deux (trois pour Skypixel) */
+    .centre .encadre {
+      align-items: center;
+      gap: 40px;
+    }
+    .centre .gauche {
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .centre .whatsapp {
+      display: none;
+    }
+    .centre form {
+      width: 720px;
+      max-width: 100%;
+    }
+    .centre .rangee {
+      display: grid;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      gap: 12px;
+    }
+    .centre .boutons {
+      flex-direction: row;
+      align-self: center;
+      gap: 12px;
+      margin-top: var(--espace-3);
+    }
+
+    /* Accueil : encadré gris aux coins ronds sur fond blanc */
+    .carte {
+      padding: 48px calc(96px + max(0px, (100% - 1280px) / 2));
+      background: var(--blanc);
+    }
+    .carte .encadre {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 72px;
+      padding: 56px;
+      border-radius: 24px;
+      background: var(--gris-clair);
+    }
+    .carte .gauche {
+      flex: 0 0 380px;
+    }
+    .carte .gauche :global(h2) {
+      line-height: 48px;
+      text-align: start;
+    }
+    .carte .whatsapp {
+      border-color: var(--ink);
+      background: transparent;
+      color: var(--ink);
+    }
+    .carte form {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+</style>

@@ -1,0 +1,540 @@
+---
+// Page d'un pôle (Films, Photos, Design, Skypixel), d'après les maquettes High-fi.
+// Textes : src/content/poles/<pole>-<langue>.yaml ; prix : src/content/formules/<pole>.yaml ;
+// galerie : les fiches de src/content/realisations/ du pôle (hors brouillons).
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Site from '../../layouts/Site.astro';
+import OuverturePole from './OuverturePole.astro';
+import EnteteBloc from './EnteteBloc.astro';
+import BlocDevis from './BlocDevis.astro';
+import Tarifs from './Tarifs.astro';
+import tarifsFilms from '../../assets/realisations/films-03.jpg';
+import tarifsPhotos from '../../assets/realisations/photos-mariee-gele.jpg';
+import tarifsDesign from '../../assets/images/accueil/design.jpg';
+import tarifsSkypixel from '../../assets/realisations/skypixel-04.jpg';
+import Carrousel from './Carrousel.astro';
+import Confiance from './Confiance.astro';
+import Video from './Video.astro';
+import { VIDEOS } from '../../config';
+import posterFilmsPage from '../../assets/images/videos/films-page.jpg';
+import posterFilmsMobile from '../../assets/images/videos/films-mobile.jpg';
+import { TEXTES, type Langue } from '../../i18n/textes';
+
+type Pole = 'films' | 'photos' | 'design' | 'skypixel';
+interface Props {
+  langue: Langue;
+  pole: Pole;
+}
+const { langue, pole } = Astro.props;
+const t = TEXTES[langue];
+const haut = t.pages[pole];
+
+
+const [fiche] = await getCollection('poles', (f) => f.data.pole === pole && f.data.langue === langue);
+if (!fiche) throw new Error(`Texte manquant : src/content/poles/${pole}-${langue}.yaml`);
+const d = fiche.data;
+
+const [prix] = await getCollection('formules', (f) => f.data.pole === pole);
+const formules = prix?.data.formules ?? [];
+// Photo du bandeau « TARIFS », reprise des maquettes
+const imagesTarifs = { films: tarifsFilms, photos: tarifsPhotos, design: tarifsDesign, skypixel: tarifsSkypixel };
+
+// Services : la photo de chaque service remplit son grand numéro (image de fond découpée par le texte)
+const services = await Promise.all(
+  d.services.liste.map(async (s) => ({
+    ...s,
+    fond: s.image ? (await getImage({ src: s.image, width: 480, format: 'webp' })).src : undefined,
+  })),
+);
+
+const realisations = (
+  await getCollection('realisations', (r) => r.data.pole === pole && r.data.page_pole && !r.data.brouillon)
+).sort(
+  (a, b) => a.data.ordre - b.data.ordre || b.data.annee - a.data.annee,
+);
+const projets = realisations.map((r) => ({
+  titre: langue === 'fr' ? r.data.titre_fr : r.data.titre_en,
+  image: r.data.image,
+  video: r.data.video,
+  cadrage: r.data.cadrage,
+  contenir: r.data.contenir,
+}));
+// Cadrage des images des carrousels, repris des maquettes
+const cadrages: Record<Pole, string> = { films: '50% 50%', photos: '50% 28%', design: '50% 30%', skypixel: '50% 50%' };
+
+// Pôles dont la partie « Réalisations » est masquée pour l'instant (pas encore de projets à montrer)
+const SANS_REALISATIONS: Pole[] = ['skypixel'];
+const avecRealisations = !SANS_REALISATIONS.includes(pole);
+
+// Couleurs du pôle : fond, texte sur blanc, texte sur sombre
+const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte); --couleur-clair: var(--${pole}-clair)`;
+---
+
+<Site langue={langue} page={pole}>
+  {
+    pole === 'films' ? (
+      <section class="plan films-haut">
+        <Video ordi={VIDEOS.pageFilms.ordi} mobile={VIDEOS.pageFilms.mobile} image={posterFilmsPage} imageMobile={posterFilmsMobile} prioritaire />
+        <div class="voile" />
+        <div class="cadre" style="--haut: 720; --mhaut: 720">
+          <div class="pos films-texte" style="--x: 0; --y: 304; --w: 1280; --mx: 24; --my: 266; --mw: 342">
+            <h1>{haut.titre}</h1>
+            <p>{haut.sousTitre}</p>
+          </div>
+          <div class="pos films-boutons" style="--x: 0; --b: 64; --w: 1280; --mx: 24; --mb: 40; --mw: 342">
+            <a class="action plein" href="#realisations">{haut.bouton1}</a>
+            <a class="action verre" href="#devis">{haut.bouton2}</a>
+          </div>
+        </div>
+      </section>
+    ) : (
+      <OuverturePole langue={langue} pole={pole} realisations={avecRealisations} />
+    )
+  }
+
+  <div class="pole" style={style}>
+    <!-- Nos services : une rangée par service, numéro et texte en alternance sur ordinateur -->
+    <!-- Téléphone : titre centré en capitales, couleur du pôle ; Films a en plus de grands numéros (maquettes) -->
+    <section class:list={['bloc services-bloc', { 'grands-chiffres': pole === 'films' }]} style={`--titre-pole: var(--${pole}-texte)`}>
+      <EnteteBloc titre={d.services.titre} />
+      <ol class:list={['services', { grands: pole === 'design' || pole === 'skypixel' }]}>
+        {
+          services.map((s, i) => (
+            <li class="service">
+              <span class="chiffre" aria-hidden="true" style={s.fond ? `background-image: url(${s.fond})` : undefined}>
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div class="service-texte">
+                <h3>{s.nom}</h3>
+                <span class="trait" />
+                <p>{s.texte}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <!-- « Un besoin spécifique ? Parlons-en » : mène au formulaire (maquettes) -->
+      <a class="besoin" href="#devis">{t.besoin} {t.parlons}</a>
+    </section>
+
+    <!-- Réalisations : carrousel, avec filtres sur téléphone (masqué pour les pôles de SANS_REALISATIONS) -->
+    {
+      avecRealisations && (
+        <Carrousel
+          id="realisations"
+          titre={d.realisations.titre}
+          projets={projets}
+          precedent={t.accueilPage.precedent}
+          suivant={t.accueilPage.suivant}
+          visionneuse={t.accueilPage.visionneuse}
+          logo
+          couleur={`var(--${pole})`}
+          cadrage={cadrages[pole]}
+          lecture={pole === 'films'}
+          portrait={pole === 'design'}
+          gris
+        />
+      )
+    }
+
+    <!-- Formules : bloc noir, bandeau photo « TARIFS » et 3 cartes (maquettes) -->
+    <Tarifs
+      langue={langue}
+      id="tarifs"
+      titre={d.tarifs.titre}
+      texte={d.tarifs.texte}
+      couleur={`var(--${pole}-texte)`}
+      image={imagesTarifs[pole]}
+      alt={d.tarifs.image}
+      cadrage={pole === 'photos' ? '50% 30%' : undefined}
+      formules={formules}
+    />
+    <!-- Notre méthode -->
+    <section class="bloc methode">
+      <EnteteBloc titre={d.methode.titre} />
+      <ol class="etapes">
+        {
+          d.methode.etapes.map((e, i) => (
+            <li>
+              <span class="numero">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <strong>{e.nom}</strong>
+                <span>{e.texte}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+  </div>
+
+  <Confiance langue={langue} />
+
+  <BlocDevis
+    langue={langue}
+    id={pole}
+    titre={d.devis.titre}
+    texte={t.devisTexte}
+    couleur={`var(--${pole}-texte)`}
+    typeLabel={d.devis.type}
+    types={d.devis.types}
+    lieu={d.devis.lieu}
+    date={d.devis.date}
+  />
+</Site>
+
+
+<style>
+  /* Haut de la page Films : vidéo plein écran (maquette HF-Films) */
+  .films-haut {
+    background: var(--sombre);
+    color: var(--blanc);
+    text-align: center;
+  }
+  .voile {
+    position: absolute;
+    inset: 0;
+    background: var(--voile-sombre);
+  }
+  .films-texte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .films-texte h1 {
+    margin-top: 6px;
+    font-size: calc(32 * var(--u));
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  .films-texte p {
+    font-size: 16px;
+    line-height: 24px;
+    opacity: 0.9;
+  }
+  .films-boutons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    border: 1.5px solid transparent;
+    border-radius: var(--rayon-s);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .action:hover {
+    opacity: 0.88;
+  }
+  .plein {
+    background: var(--films);
+    color: var(--blanc);
+  }
+  .verre {
+    border-color: var(--contour-sur-sombre);
+    color: var(--blanc);
+  }
+  @media (min-width: 1024px) {
+    .films-texte {
+      gap: 20px;
+    }
+    .films-texte h1 {
+      max-width: 900px;
+      margin-top: 8px;
+      font-size: calc(48 * var(--u));
+      line-height: 1.17;
+      letter-spacing: -0.01em;
+    }
+    .films-texte p {
+      font-size: 18px;
+      line-height: 28px;
+    }
+    .films-boutons {
+      flex-direction: row;
+      justify-content: center;
+      gap: 16px;
+    }
+    .films-boutons .action {
+      width: calc(264 * var(--u));
+    }
+  }
+
+  .bloc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    padding: 20px var(--marge);
+  }
+  .gris {
+    background: var(--gris-clair);
+  }
+
+  /* Services : grand numéro rempli par une photo, puis nom, trait et texte */
+  .services-bloc {
+    gap: var(--espace-3);
+  }
+  .besoin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+    padding: 16px 18px;
+    border-radius: var(--rayon-s);
+    background: var(--couleur);
+    color: var(--blanc);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .besoin:hover {
+    opacity: 0.88;
+  }
+  .services {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .service {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 0;
+  }
+  .service + .service {
+    border-top: 1px solid var(--ligne);
+  }
+  .chiffre {
+    flex-shrink: 0;
+    width: 75px;
+    background-color: var(--couleur);
+    background-position: center;
+    background-size: cover;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.38px var(--contour-chiffre);
+    font-size: 48px;
+    line-height: 0.86;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .service-texte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+    max-width: 350px;
+  }
+  .service h3 {
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  .trait {
+    width: 56px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--couleur);
+  }
+  .service p {
+    color: var(--etiquette);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Téléphone (maquettes) : titre centré en capitales ; Films : numéros de 72 px, noms en 24 px */
+  @media (max-width: 1023px) {
+    .services-bloc :global(.entete) {
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .services-bloc :global(.entete h2) {
+      color: var(--titre-pole);
+      font-size: 26px;
+      line-height: 32px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .grands-chiffres .chiffre {
+      align-self: flex-start;
+      width: auto;
+      -webkit-text-stroke-width: 0.45px;
+      font-size: 72px;
+    }
+    .grands-chiffres .service h3 {
+      font-size: 24px;
+    }
+  }
+
+  /* Méthode (maquettes du 30/12) : fond gris, grands numéros gris, sans filet de couleur */
+  .methode {
+    gap: 24px;
+    background: var(--gris-clair);
+  }
+  .methode :global(.entete h2) {
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .etapes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .etapes li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 0;
+  }
+  .etapes li div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .numero {
+    color: var(--gris-chapo);
+    font-size: 36px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .etapes strong {
+    font-size: 20px;
+    line-height: normal;
+    font-weight: 600;
+  }
+  .etapes li span:not(.numero) {
+    color: var(--etiquette);
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  /* Tablette */
+  @media (min-width: 768px) {
+    .bloc {
+      gap: var(--espace-5);
+      padding: 48px 40px;
+    }
+    .etapes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--espace-5);
+    }
+    .etapes li {
+      padding: 0;
+    }
+  }
+
+  /* Ordinateur */
+  @media (min-width: 1024px) {
+    .bloc {
+      gap: 40px;
+      padding: 48px 48px;
+    }
+    .methode {
+      gap: 48px;
+    }
+    /* Maquettes du 31/12 : « Notre méthode » en capitales et centré aussi sur ordinateur */
+    .methode :global(.entete) {
+      align-items: center;
+      text-align: center;
+    }
+    .methode :global(.entete h2) {
+      font-size: 40px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .numero {
+      color: var(--etiquette);
+      font-size: 72px;
+      line-height: 72px;
+      font-weight: 600;
+    }
+    /* Sur grand écran, les services gardent la largeur de la maquette (1280 px) :
+       le numéro reste près de son texte au lieu de partir au bout de l'écran */
+    .services-bloc {
+      gap: var(--espace-4);
+      padding-block: 48px;
+      padding-inline: max(48px, calc((100% - 1184px) / 2));
+    }
+    /* « Ce que nous faisons » : centré, en capitales, couleur du pôle (maquette) */
+    .services-bloc :global(.entete) {
+      align-items: center;
+      gap: 12px;
+      padding: 0 64px;
+      text-align: center;
+    }
+    .besoin {
+      align-self: center;
+      margin-top: 16px;
+      padding: 18px 28px;
+      font-size: 16px;
+    }
+    .services-bloc :global(.entete h2) {
+      color: var(--titre-pole);
+      font-size: 40px;
+      line-height: 48px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .service {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 64px;
+      padding: 48px 64px;
+    }
+    /* Rangées impaires : texte à gauche, numéro à droite ; paires : l'inverse */
+    .service:nth-child(odd) .chiffre {
+      order: 1;
+    }
+    .chiffre {
+      width: 220.5px;
+      -webkit-text-stroke-width: 0.79px;
+      font-size: 126px;
+      text-align: center;
+    }
+    /* Design et Skypixel : numéros plus grands (maquettes) */
+    .grands .chiffre {
+      width: 294px;
+      -webkit-text-stroke-width: 1px;
+      font-size: 168px;
+    }
+    .service-texte {
+      max-width: 460px;
+    }
+    .service h3 {
+      font-size: 36px;
+    }
+    .service p {
+      font-size: 15px;
+    }
+    .etapes {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    /* Étapes centrées sous le titre (demande du 01/01) */
+    .etapes li,
+    .etapes li div {
+      align-items: center;
+      text-align: center;
+    }
+  }
+</style>

@@ -5,17 +5,47 @@ import '@fontsource/poppins/latin-300.css';
 import '@fontsource/poppins/latin-600.css';
 import '../styles/global.css';
 import type { Langue } from '../i18n/textes';
+import { CONTACT, RESEAUX } from '../config';
+import logo from '../assets/logos/eureka-noir.png';
 
 interface Props {
   langue: Langue;
   titre: string;
   description: string;
   indexer?: boolean;
+  /** Adresse de la même page dans chaque langue, pour Google */
+  versions?: Record<Langue, string>;
 }
-const { langue, titre, description, indexer = true } = Astro.props;
+const { langue, titre, description, indexer = true, versions = { fr: '/', en: '/en/' } } = Astro.props;
 const url = (chemin: string) => new URL(chemin, Astro.site).href;
 const canonique = url(Astro.url.pathname);
 const partage = url('/partage.png');
+// Aperçus : Cloudflare construit chaque branche et donne son nom (WORKERS_CI_BRANCH).
+// Toute branche autre que main (dev, feat/...) est un aperçu : on demande aux moteurs de ne pas l'indexer.
+// Construction sur l'ordinateur (pas de nom de branche) : rien ne change.
+const branche = process.env.WORKERS_CI_BRANCH;
+const apercu = Boolean(branche) && branche !== 'main';
+
+// Carte d'identité pour Google (données structurées schema.org), sur la page d'accueil seulement.
+// Tout vient de src/config.ts : changer un numéro ou un réseau là-bas met aussi cette carte à jour.
+// Les horaires n'y sont pas tant qu'ils restent « à confirmer » dans config.ts.
+const accueil = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
+const carteGoogle = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Eureka',
+  url: url(langue === 'fr' ? '/' : '/en/'),
+  logo: url(logo.src),
+  image: partage,
+  description,
+  email: CONTACT.email,
+  telephone: CONTACT.telephones.map((t) => t.lien),
+  address: { '@type': 'PostalAddress', addressLocality: 'Brazzaville', addressCountry: 'CG' },
+  areaServed: { '@type': 'Country', name: 'Congo' },
+  sameAs: RESEAUX.map((r) => r.url).filter(Boolean),
+};
+// « < » échappé : le texte ne peut pas fermer la balise par accident
+const carteGoogleJson = JSON.stringify(carteGoogle).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -31,10 +61,11 @@ const partage = url('/partage.png');
     {
       indexer ? (
         <>
+          {apercu && <meta name="robots" content="noindex" />}
           <link rel="canonical" href={canonique} />
-          <link rel="alternate" hreflang="fr" href={url('/')} />
-          <link rel="alternate" hreflang="en" href={url('/en/')} />
-          <link rel="alternate" hreflang="x-default" href={url('/')} />
+          <link rel="alternate" hreflang="fr" href={url(versions.fr)} />
+          <link rel="alternate" hreflang="en" href={url(versions.en)} />
+          <link rel="alternate" hreflang="x-default" href={url(versions.fr)} />
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content="Eureka" />
           <meta property="og:locale" content={langue === 'fr' ? 'fr_FR' : 'en_US'} />
@@ -45,6 +76,8 @@ const partage = url('/partage.png');
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
           <meta name="twitter:card" content="summary_large_image" />
+          {/* Données lues par Google, pas du JavaScript : la règle de sécurité (script-src) ne les bloque pas */}
+          {accueil && <script type="application/ld+json" is:inline set:html={carteGoogleJson} />}
         </>
       ) : (
         <meta name="robots" content="noindex" />

@@ -8,6 +8,99 @@
   --store: #3d684b;
 
   --ink: #141317;
+  /* Version du doré Photos assez foncée pour porter du texte blanc */
+  --photos-texte: #86672f;
+  --whatsapp: #25d366;
+  /* Pages pôles (High-fi) : couleur du pôle pour un texte sur fond blanc, puis sur fond sombre */
+  --films-texte: #70283a;
+  --films-clair: #d98a9d;
+  --photos-clair: #d4ae6e;
+  --design-texte: #665078;
+  --design-clair: #b9a2cc;
+  --skypixel-texte: #0f6c78;
+  --skypixel-clair: #5cc3d1;
+  --store-texte: #3d684b;
+  /* Teintes très pâles des pôles : grands mots en filigrane et aplats des hauts de page clairs */
+  --photos-pale: #f6f1e8;
+  --photos-sable: #d9c4a0;
+  --photos-lin: #eadfcb;
+  --design-pale: #efeaf3;
+  --design-ombre: #e7e1ee;
+  /* Bandeau violet posé sur une photo (accueil, projet phare Design) */
+  --design-voile: rgb(102 80 120 / 0.92);
+  --skypixel-pale: #f3f8f9;
+  --skypixel-fond: #d6eaed;
+  --store-fond: #e5ede8;
+  /* Bordeaux Films très léger : pastilles et fond du formulaire de la page Contact */
+  --films-pale: rgb(112 40 58 / 0.08);
+  --noir: #000000;
+
+  /* Site V1 : surfaces et textes, repris des maquettes High-fi */
+  --blanc: #ffffff;
+  --gris-clair: #f2f2f4;
+  --ligne: #e3e3e8;
+  --sombre: #1e1d22;
+  --sombre-ligne: #34323a;
+  --gris-sur-sombre: #b9b5bf;
+  --voile-sombre: rgb(0 0 0 / 0.38);
+  --ligne-sur-sombre: rgb(255 255 255 / 0.14);
+  --contour-sur-sombre: rgb(255 255 255 / 0.8);
+  --contour-doux-sur-sombre: rgb(255 255 255 / 0.6);
+  --survol-sur-sombre: rgb(255 255 255 / 0.16);
+  /* En-tête sur fond clair */
+  --survol-sur-clair: rgb(20 19 23 / 0.08);
+  --contour-sur-clair: rgb(20 19 23 / 0.2);
+  /* Fonds gris des sections Design et Store de l'accueil, points et flèches inactifs des carrousels */
+  --gris-design: #eef0f2;
+  /* Panneau bordeaux de la page Contact (« Parlons-en ») */
+  --heros-panneau: #70283a;
+  /* Fonds des cartes de logos clients, repris des logos eux-mêmes */
+  --client-beige: #f5f0ea;
+  --client-bleu: #1760ff;
+  --client-azur: #0565b4;
+  /* Barre entre les deux numéros, tuile lilas de l'affiche NTIK, grands mots « Bientôt disponible » */
+  --gris-barre: #8c8893;
+  /* Contour blanc du point bordeaux sur fond bordeaux (page Contact) */
+  --blanc-70: rgb(255 255 255 / 0.7);
+  /* Phrase sous le titre « équipe » sur téléphone (À propos) */
+  --gris-chapo: #8a8790;
+  /* Voile derrière la fenêtre de confirmation des formulaires */
+  --voile-fenetre: rgb(20 19 23 / 0.55);
+  --design-tuile: #a99bb5;
+  --gris-bientot: #e7e8e8;
+  --gris-store: #f0f1f1;
+  --gris-fleche: #d5d4da;
+  /* Contour des grands numéros des services */
+  --contour-chiffre: rgb(20 19 23 / 0.16);
+  /* Offres, avis et page Studio */
+  --gris-guillemet: #c9c7ce;
+  --texte-avis: #3b3940;
+  --blanc-75: rgb(255 255 255 / 0.75);
+  --contour-leger-sur-sombre: rgb(255 255 255 / 0.4);
+  /* Formules sur fond noir (pôles et studio) */
+  --carte-tarif: #1c1b20;
+  --contour-tarif: rgb(255 255 255 / 0.08);
+  --ligne-tarif: rgb(255 255 255 / 0.12);
+  --voile-tarifs: rgb(20 19 23 / 0.25);
+  --blanc-45: rgb(255 255 255 / 0.45);
+  --blanc-72: rgb(255 255 255 / 0.72);
+  --blanc-80: rgb(255 255 255 / 0.8);
+  --blanc-82: rgb(255 255 255 / 0.82);
+  --blanc-90: rgb(255 255 255 / 0.9);
+  --blanc-20: rgb(255 255 255 / 0.2);
+  --blanc-28: rgb(255 255 255 / 0.28);
+  /* Bloc « offres. » de l'accueil */
+  --jaune-offres: #ffd701;
+  /* Visionneuse plein écran des réalisations */
+  --voile-visionneuse: rgb(12 11 14 / 0.94);
+  --fond-fleche-visionneuse: rgb(20 19 23 / 0.5);
+  --blanc-35: rgb(255 255 255 / 0.35);
+  --ligne-offre-sombre: #3a383f;
+  /* Page Studio */
+  --or-studio: #d9b26a;
+  --voile-studio-ordi: rgb(20 19 23 / 0.46);
+  --voile-studio-mobile: rgb(20 19 23 / 0.5);
+
   --espace-1: 4px;
   --espace-2: 8px;
   --espace-3: 16px;
@@ -45,10 +138,13 @@ body {
   color: var(--texte);
   font-family: var(--police);
   font-size: 16px;
-  line-height: 24px;
+  /* Interligne « normal » de Poppins, comme sur les maquettes : 24 px en 16 px, 21 px en 14 px */
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 h1,
+h2,
+h3,
 p,
 ul {
   margin: 0;
@@ -67,6 +163,14 @@ a {
 :focus-visible {
   outline: 3px solid var(--skypixel);
   outline-offset: 3px;
+}
+/* Champs de saisie des formulaires : pas de contour bleu (demande du porteur du projet).
+   Le bord du champ fonce à la place, pour que l'on voie toujours où l'on écrit. */
+input:not([type='checkbox']):not([type='radio']):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--ink);
 }
 
 /* 3. Boutons */
@@ -92,6 +196,70 @@ a {
   background: var(--bouton-fond);
   border-color: var(--bouton-fond);
   color: var(--bouton-texte);
+}
+
+/* 4. Plans à cotes fixes, repris tels quels des maquettes
+   Les maquettes sont dessinées sur 390 px (téléphone) et 1280 px (ordinateur).
+   --u vaut 1 px quand l'écran a la largeur de la maquette : plus étroit, tout rétrécit
+   dans les mêmes proportions, donc rien ne bouge ni ne se recoupe.
+   Dans une section .plan, un .cadre porte sa hauteur (--mhaut sur téléphone, --haut sur ordinateur)
+   et chaque élément .pos ses cotes de maquette : --mx --my --mw --mh (téléphone), --x --y --w --h (ordinateur).
+   --mr --mb / --r --b servent à caler un élément sur la droite ou le bas. Une cote absente vaut « auto ». */
+.plan {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+}
+.cadre {
+  --u: min(100cqw / 390, 1.4px);
+  position: relative;
+  width: calc(390 * var(--u));
+  height: calc(var(--mhaut) * var(--u));
+  margin-inline: auto;
+}
+.pos {
+  position: absolute;
+  top: calc(var(--my) * var(--u));
+  right: calc(var(--mr) * var(--u));
+  bottom: calc(var(--mb) * var(--u));
+  left: calc(var(--mx) * var(--u));
+  width: calc(var(--mw) * var(--u));
+  height: calc(var(--mh) * var(--u));
+}
+@media (min-width: 1024px) {
+  .cadre {
+    --u: min(100cqw / 1280, 1px);
+    width: calc(1280 * var(--u));
+    height: calc(var(--haut) * var(--u));
+  }
+  .pos {
+    top: calc(var(--y) * var(--u));
+    right: calc(var(--r) * var(--u));
+    bottom: calc(var(--b) * var(--u));
+    left: calc(var(--x) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+  }
+}
+/* Une image ou une vidéo qui remplit son cadre, recadrée comme sur la maquette (--cadrage) */
+.remplit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cadrage, 50% 50%);
+}
+/* Éléments propres au téléphone ou à l'ordinateur */
+@media (max-width: 1023px) {
+  .ordi {
+    display: none !important;
+  }
+}
+@media (min-width: 1024px) {
+  .mobile {
+    display: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
