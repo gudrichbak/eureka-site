@@ -1,7 +1,8 @@
 // Carrousels de réalisations (accueil et pages des pôles), maquettes du 31/12.
 // - La bande défile seule en CSS ; sa durée dépend de sa longueur, pour garder la vitesse de la maquette.
 // - Les flèches avancent ou reculent d'une carte (on décale le moment de lecture de l'animation).
-// - Un clic sur une carte ouvre la visionneuse : flèches, touches ← →, glissement du doigt, Échap pour fermer.
+// - Un clic sur une carte ouvre la visionneuse : flèches, touches ← →, glissement du doigt
+//   (gauche/droite ou haut/bas), Échap pour fermer.
 
 export function lancerCarrousels() {
   document.querySelectorAll<HTMLElement>('[data-carrousel]').forEach((bloc) => {
@@ -86,14 +87,36 @@ export function lancerCarrousels() {
       if (e.key === 'ArrowRight') montrer(courant + 1);
       if (e.key === 'ArrowLeft') montrer(courant - 1);
     });
-    let depart: number | null = null;
-    dialogue.addEventListener('touchstart', (e) => (depart = e.touches[0]?.clientX ?? null), { passive: true });
+    // Glissement du doigt : vers la gauche ou vers le haut = image suivante,
+    // vers la droite ou vers le bas = image précédente (comme un fil Instagram).
+    let depart: { x: number; y: number } | null = null;
+    const reduire = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const glisser = (sens: 1 | -1, vertical: boolean) => {
+      montrer(courant + sens);
+      if (reduire.matches) return;
+      // La nouvelle image arrive du côté où le doigt l'a poussée
+      const decalage = `${sens * 48}px`;
+      media.animate(
+        [{ transform: vertical ? `translateY(${decalage})` : `translateX(${decalage})`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+        { duration: 260, easing: 'ease-out' },
+      );
+    };
+    dialogue.addEventListener(
+      'touchstart',
+      (e) => {
+        const t = e.touches[0];
+        depart = e.touches.length === 1 && t ? { x: t.clientX, y: t.clientY } : null;
+      },
+      { passive: true },
+    );
     dialogue.addEventListener('touchend', (e) => {
-      const fin = e.changedTouches[0]?.clientX;
-      if (depart === null || fin === undefined) return;
-      const ecart = fin - depart;
+      const t = e.changedTouches[0];
+      if (!depart || !t) return;
+      const dx = t.clientX - depart.x;
+      const dy = t.clientY - depart.y;
       depart = null;
-      if (Math.abs(ecart) > 40) montrer(courant + (ecart < 0 ? 1 : -1));
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 50) glisser(dy < 0 ? 1 : -1, true);
+      else if (Math.abs(dx) > 40) glisser(dx < 0 ? 1 : -1, false);
     });
   });
 }
