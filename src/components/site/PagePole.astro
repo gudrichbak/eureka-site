@@ -530,5 +530,11 @@ const style = `--couleur: var(--${pole}); --couleur-texte: var(--${pole}-texte);
     .etapes {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+    /* Étapes centrées sous le titre (demande du 01/01) */
+    .etapes li,
+    .etapes li div {
+      align-items: center;
+      text-align: center;
+    }
   }
 </style>
