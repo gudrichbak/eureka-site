@@ -195,6 +195,8 @@ const copies = [false, true];
   }
   .fenetre {
     overflow: hidden;
+    /* Glissement horizontal au doigt géré par bande.ts ; le vertical fait défiler la page */
+    touch-action: pan-y;
   }
   .piste {
     display: flex;
@@ -205,7 +207,8 @@ const copies = [false, true];
   }
   /* Pause au survol, et quand une carte a le focus du clavier */
   .piste:hover,
-  .piste:focus-within {
+  .piste:focus-within,
+  .piste.tenue {
     animation-play-state: paused;
   }
   @keyframes defiler {
