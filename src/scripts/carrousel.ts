@@ -1,8 +1,11 @@
 // Carrousels de réalisations (accueil et pages des pôles), maquettes du 31/12.
 // - La bande défile seule en CSS ; sa durée dépend de sa longueur, pour garder la vitesse de la maquette.
+// - On peut aussi la faire glisser au doigt ; ses images sont chargées avant d'arriver (voir bande.ts).
 // - Les flèches avancent ou reculent d'une carte (on décale le moment de lecture de l'animation).
 // - Un clic sur une carte ouvre la visionneuse : flèches, touches ← →, glissement du doigt
 //   (gauche/droite ou haut/bas), Échap pour fermer.
+
+import { chargerImages, glisserBande } from './bande';
 
 export function lancerCarrousels() {
   document.querySelectorAll<HTMLElement>('[data-carrousel]').forEach((bloc) => {
@@ -12,6 +15,8 @@ export function lancerCarrousels() {
     if (!fenetre || !piste || !dialogue) return;
     const cartes = [...piste.querySelectorAll<HTMLButtonElement>('.carte:not([data-copie])')];
     const ordi = window.matchMedia('(min-width: 1024px)');
+    chargerImages(fenetre);
+    glisserBande(fenetre, piste);
 
     // Durée d'un tour = longueur d'une copie de la bande / vitesse de la maquette
     const regler = () => {

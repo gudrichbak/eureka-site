@@ -2,10 +2,17 @@
 // Le défilement continu est fait en CSS ; ici on décale simplement son moment de lecture.
 // Si l'animation est coupée (réglage « réduire les animations »), les flèches font glisser la bande.
 
+import { chargerImages, glisserBande } from './bande';
+
 export function lancerConfiance() {
   document.querySelectorAll<HTMLElement>('[data-confiance]').forEach((bloc) => {
     const piste = bloc.querySelector<HTMLElement>('[data-piste]');
     if (!piste) return;
+    const fenetre = bloc.querySelector<HTMLElement>('.fenetre');
+    if (fenetre) {
+      chargerImages(fenetre);
+      glisserBande(fenetre, piste);
+    }
     let decalage = 0;
 
     // Largeur d'un logo et de l'espace qui le suit

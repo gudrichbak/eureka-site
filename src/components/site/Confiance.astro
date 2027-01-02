@@ -95,6 +95,8 @@ const tours = [false, true];
 
   .fenetre {
     overflow: hidden;
+    /* Glissement horizontal au doigt géré par bande.ts ; le vertical fait défiler la page */
+    touch-action: pan-y;
   }
   .piste {
     --duree: 35s;
@@ -106,7 +108,8 @@ const tours = [false, true];
     width: max-content;
     animation: defiler var(--duree) linear infinite;
   }
-  .piste:hover {
+  .piste:hover,
+  .piste.tenue {
     animation-play-state: paused;
   }
   @keyframes defiler {
