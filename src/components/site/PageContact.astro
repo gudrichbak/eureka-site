@@ -107,16 +107,6 @@ const reseaux = RESEAUX;
     <div class="message-texte">
       <h2>{c.messageTitre}</h2>
       <p>{c.messageTexte}</p>
-      <ul>
-        {
-          c.atouts.map((a) => (
-            <li>
-              <Icone nom="coche" />
-              {a}
-            </li>
-          ))
-        }
-      </ul>
     </div>
     <form action={envoi} method="post" enctype="text/plain" data-envoi data-whatsapp={CONTACT.whatsapp}>
       <!-- Ordinateur : champs deux par deux -->
@@ -344,20 +334,6 @@ const reseaux = RESEAUX;
     font-size: 15px;
     line-height: 22px;
   }
-  .message ul {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin: var(--espace-2) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .message li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
   form,
   .champs {
     display: flex;
@@ -485,7 +461,7 @@ const reseaux = RESEAUX;
       width: 64px;
       height: 64px;
     }
-    /* Tout est centré : texte, atouts sur une ligne, formulaire de 720 px aux champs deux par deux */
+    /* Tout est centré : texte, puis formulaire de 720 px aux champs deux par deux */
     .message {
       align-items: center;
       gap: 40px;
@@ -502,18 +478,6 @@ const reseaux = RESEAUX;
       max-width: 560px;
       font-size: 16px;
       line-height: 26px;
-    }
-    .message ul {
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px 28px;
-      margin-top: var(--espace-1);
-      font-size: 15px;
-      line-height: 24px;
-    }
-    .message li {
-      gap: 8px;
     }
     form {
       width: 720px;
